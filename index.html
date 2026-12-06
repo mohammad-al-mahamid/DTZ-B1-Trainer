@@ -135,6 +135,7 @@ textarea:focus-visible{outline:3px solid var(--hi)}
 .bigplay{width:72px;height:72px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
 .bigplay:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
 .chips.small .chip{min-height:40px;font-size:15px}
+.pic{display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1.5px solid var(--line)}
 .scene{background:var(--hi);color:var(--hiink);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .pts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.pts span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700}
 a{color:var(--blue)}
@@ -1078,6 +1079,59 @@ function renderListen(){
 }
 function renderListenPlays(){const p=$("hBody").querySelector(".play .pill");if(p)p.textContent=hPlays===1?"1× gehört":hPlays+"× gehört"}
 
+/* ---------- BILDER FÜR SPRECHEN TEIL 2 ---------- */
+const SK=["#f2c9a0","#c68b59","#8d5524","#e0ac69","#ffdbac"];
+function P(x,y,c,o={}){const s=o.s||1,sk=SK[o.k||0],hair=o.h||"#3b2a20",legs=o.l||"#2f3e66";
+  const sit=o.sit;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+  ${sit?`<rect x="-12" y="-24" width="30" height="10" rx="5" fill="${legs}"/><rect x="10" y="-24" width="9" height="24" rx="4" fill="${legs}"/>`:`<rect x="-11" y="-30" width="9" height="30" rx="4" fill="${legs}"/><rect x="2" y="-30" width="9" height="30" rx="4" fill="${legs}"/>`}
+  <rect x="-15" y="${sit?-62:-68}" width="30" height="42" rx="13" fill="${c}"/>
+  <circle cx="0" cy="${sit?-75:-81}" r="12" fill="${sk}"/>
+  <path d="M-12 ${sit?-77:-83} a12 12 0 0 1 24 0 q-12 -6 -24 0z" fill="${hair}"/>
+  ${o.hat?`<rect x="-11" y="${sit?-98:-104}" width="22" height="14" rx="5" fill="#fff"/><ellipse cx="0" cy="${sit?-98:-104}" rx="14" ry="7" fill="#fff"/>`:""}
+  <path d="M-4 ${sit?-71:-77} q4 4 8 0" stroke="#5a3a2a" stroke-width="1.6" fill="none"/>
+  ${o.extra||""}</g>`}
+const PICS={
+"Einkaufen":`<rect width="400" height="250" fill="#cfe8ff"/><rect y="180" width="400" height="70" fill="#e6d3ad"/>
+ ${P(250,160,"#3a7d44",{k:1,s:.95})}
+ <rect x="170" y="70" width="190" height="12" fill="#7a4b2a"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${170+i*23.75}" y="40" width="23.75" height="32" fill="${i%2?"#fff":"#d33b3b"}"/>`).join("")}
+ <rect x="172" y="82" width="8" height="100" fill="#7a4b2a"/><rect x="350" y="82" width="8" height="100" fill="#7a4b2a"/>
+ <rect x="165" y="130" width="200" height="52" rx="4" fill="#a8693a"/><rect x="165" y="126" width="200" height="8" fill="#8a5530"/>
+ ${[[185,"#d6402b"],[205,"#d6402b"],[195,"#e2452f"],[240,"#f29b26"],[258,"#f29b26"],[249,"#f5a83a"],[295,"#7cb342"],[313,"#7cb342"],[304,"#8bc34a"],[340,"#d6402b"]].map(([x,c],i)=>`<circle cx="${x}" cy="${i%3==2?112:120}" r="9" fill="${c}"/>`).join("")}
+ ${P(95,215,"#b03a7a",{k:3,h:"#1e1e1e",s:1.15,extra:`<path d="M14 -40 l18 14 v22 h-22z" fill="#e8c26b"/><rect x="20" y="-34" width="8" height="8" rx="4" fill="#7cb342"/>`})}`,
+"Wohnen":`<rect width="400" height="250" fill="#d9ecff"/><rect y="200" width="400" height="50" fill="#9ccc65"/>
+ <rect x="250" y="80" width="130" height="125" fill="#f3e2c7"/><path d="M240 85 L315 35 L390 85z" fill="#b5483b"/><rect x="300" y="140" width="34" height="65" fill="#7a4b2a"/><rect x="265" y="100" width="26" height="26" fill="#bfe3ff" stroke="#fff" stroke-width="3"/><rect x="345" y="100" width="26" height="26" fill="#bfe3ff" stroke="#fff" stroke-width="3"/>
+ <rect x="20" y="110" width="110" height="80" rx="6" fill="#eeeeee"/><rect x="130" y="135" width="45" height="55" rx="6" fill="#dcdcdc"/><rect x="140" y="142" width="26" height="20" rx="3" fill="#bfe3ff"/><circle cx="55" cy="192" r="13" fill="#333"/><circle cx="150" cy="192" r="13" fill="#333"/><circle cx="55" cy="192" r="5" fill="#aaa"/><circle cx="150" cy="192" r="5" fill="#aaa"/>
+ ${[[60,165],[90,165],[75,140]].map(([x,y])=>`<rect x="${x}" y="${y}" width="28" height="24" fill="#c8955c"/><rect x="${x}" y="${y+10}" width="28" height="4" fill="#e8c88f"/>`).join("")}
+ ${P(205,218,"#2f6fb5",{k:2,s:1.1,extra:`<rect x="-20" y="-62" width="40" height="30" fill="#c8955c"/><rect x="-20" y="-50" width="40" height="5" fill="#e8c88f"/>`})}
+ ${P(245,218,"#d9534f",{k:2,s:.7,h:"#1e1e1e",extra:`<rect x="-12" y="-50" width="24" height="18" fill="#c8955c"/>`})}
+ ${P(280,218,"#8e44ad",{k:2,s:1.05,h:"#1e1e1e",extra:`<rect x="10" y="-52" width="22" height="20" fill="#c8955c"/>`})}
+ ${P(185,218,"#f0b429",{k:2,s:.6})}`,
+"Arbeit":`<rect width="400" height="250" fill="#f6d9a8"/><rect x="20" y="25" width="120" height="90" fill="#1b2349"/><circle cx="105" cy="55" r="14" fill="#f6f1c7"/><circle cx="112" cy="51" r="13" fill="#1b2349"/>${[[40,45],[60,80],[85,40],[50,100],[125,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join("")}<rect x="20" y="25" width="120" height="90" fill="none" stroke="#7a4b2a" stroke-width="6"/><rect x="77" y="25" width="6" height="90" fill="#7a4b2a"/>
+ <rect y="200" width="400" height="50" fill="#b07a4f"/>
+ <rect x="250" y="70" width="140" height="130" rx="10" fill="#8d8d8d"/><path d="M275 190 v-50 a45 45 0 0 1 90 0 v50z" fill="#3a2a22"/><path d="M285 190 v-45 a35 35 0 0 1 70 0 v45z" fill="#ff8f2a"/><path d="M295 190 v-38 a25 25 0 0 1 50 0 v38z" fill="#ffd45a"/>
+ <rect x="20" y="140" width="110" height="8" fill="#7a4b2a"/><rect x="20" y="180" width="110" height="8" fill="#7a4b2a"/>${[35,62,90,115].map(x=>`<ellipse cx="${x}" cy="132" rx="12" ry="8" fill="#c98a3d"/><ellipse cx="${x}" cy="172" rx="11" ry="7" fill="#d89b4a"/>`).join("")}
+ ${P(195,215,"#ffffff",{k:1,s:1.2,hat:1,l:"#555",extra:`<rect x="-15" y="-55" width="30" height="35" rx="4" fill="#e9e9e9"/><rect x="10" y="-60" width="46" height="6" rx="2" fill="#666"/>${[18,32,46].map(x=>`<ellipse cx="${x}" cy="-64" rx="7" ry="5" fill="#c98a3d"/>`).join("")}`})}`,
+"Freizeit mit Kindern":`<rect width="400" height="250" fill="#bde3ff"/><circle cx="350" cy="45" r="24" fill="#ffd43b"/><rect y="170" width="400" height="80" fill="#7cc35a"/>
+ <rect x="45" y="80" width="14" height="100" fill="#7a4b2a"/><circle cx="52" cy="70" r="42" fill="#3f9a45"/><circle cx="25" cy="95" r="26" fill="#3f9a45"/><circle cx="80" cy="95" r="28" fill="#4caf50"/>
+ <path d="M60 225 l70 -8 l20 22 l-72 8z" fill="#e85d75"/>${P(100,232,"#f0b429",{k:4,sit:1,h:"#c48a3a"})}
+ ${P(210,205,"#2f6fb5",{k:4,s:1.15,h:"#7a5230"})}${P(280,210,"#e74c3c",{k:4,s:.72,h:"#c48a3a"})}${P(330,212,"#8e44ad",{k:4,s:.65,h:"#7a5230"})}
+ <circle cx="252" cy="200" r="10" fill="#fff" stroke="#222" stroke-width="2"/><path d="M248 196 l4 -3 l4 3 l-1 5 h-6z" fill="#222"/>`,
+"Beim Arzt":`<rect width="400" height="250" fill="#e8f1ef"/><rect y="200" width="400" height="50" fill="#c9d6d3"/><rect x="0" y="120" width="400" height="6" fill="#b5c7c3"/>
+ <circle cx="200" cy="50" r="22" fill="#fff" stroke="#555" stroke-width="3"/><path d="M200 50 v-14 M200 50 h10" stroke="#333" stroke-width="3"/>
+ <rect x="330" y="70" width="55" height="130" fill="#9bb7d4"/><circle cx="375" cy="140" r="3" fill="#555"/><text x="357" y="95" font-size="12" text-anchor="middle" fill="#123" font-family="sans-serif">Praxis</text>
+ <rect x="20" y="160" width="20" height="40" fill="#b07a4f"/><circle cx="30" cy="145" r="20" fill="#4caf50"/>
+ ${[70,130,190,250].map(x=>`<rect x="${x-18}" y="172" width="40" height="8" rx="3" fill="#3d6f8f"/><rect x="${x-18}" y="140" width="6" height="40" fill="#3d6f8f"/><rect x="${x-16}" y="180" width="4" height="20" fill="#555"/><rect x="${x+16}" y="180" width="4" height="20" fill="#555"/>`).join("")}
+ ${P(70,195,"#7f8c8d",{k:0,sit:1,h:"#ccc",s:1.1})}
+ ${P(130,195,"#c0392b",{k:3,sit:1,h:"#1e1e1e",s:1.1,extra:`<rect x="-4" y="-58" width="26" height="20" fill="#f7f1e3" stroke="#999"/><rect x="0" y="-53" width="16" height="3" fill="#999"/><rect x="0" y="-47" width="12" height="3" fill="#999"/>`})}
+ ${P(250,195,"#2980b9",{k:1,sit:1,s:1.1,extra:`<path d="M-12 -46 h24" stroke="#fff" stroke-width="3"/>`})}`,
+"Feste feiern":`<rect width="400" height="250" fill="#5b2a4e"/><path d="M0 30 Q100 60 200 30 T400 30" stroke="#d9b36c" stroke-width="2" fill="none"/>${Array.from({length:12},(_,i)=>`<circle cx="${16+i*33}" cy="${36+((i%2)?6:0)+(i%4===1?6:0)}" r="5" fill="${["#ffd43b","#ff8fa3","#8fd3ff"][i%3]}"/>`).join("")}
+ ${[[60,"#e67e22",0],[115,"#16a085",2],[170,"#c0392b",1],[230,"#2980b9",3],[285,"#8e44ad",2],[340,"#f1c40f",4]].map(([x,c,k])=>P(x,180,c,{k,sit:1,h:k===4?"#c48a3a":"#1e1e1e"})).join("")}
+ <rect x="20" y="160" width="360" height="22" rx="4" fill="#f5f0e6"/><rect x="20" y="182" width="360" height="68" fill="#7a3d2a"/>
+ ${[60,115,170,230,285,340].map(x=>`<ellipse cx="${x}" cy="164" rx="16" ry="5" fill="#fff" stroke="#ddd"/>`).join("")}
+ <ellipse cx="200" cy="160" rx="30" ry="10" fill="#e0a040"/><ellipse cx="140" cy="160" rx="16" ry="7" fill="#7cb342"/><ellipse cx="258" cy="160" rx="16" ry="7" fill="#d6402b"/>`};
+const pic=t=>PICS[t]?`<svg class="pic" viewBox="0 0 400 250" role="img" aria-label="Bild zum Thema ${esc(t)}">${PICS[t]}</svg>`:"";
+
 /* ---------- SPRECHEN ---------- */
 let spT="1",spI=0;
 function renderSpeak(){
@@ -1098,7 +1152,7 @@ function renderSpeak(){
   const L=spT==="2"?SP2:SP3,it=L[spI%L.length];
   B.innerHTML=`<div class="chips small">${L.map((x,i)=>`<button class="chip" aria-pressed="${i===spI}" data-i="${i}">${esc(x.t)}</button>`).join("")}</div>
    <div class="grid2"><div class="q"><div class="meta"><span>${spT==="2"?"Teil 2 · etwa 3 Minuten":"Teil 3 · etwa 5 Minuten zu zweit"}</span><span class="timer" id="sTim"></span></div>
-   ${spT==="2"?`<div class="scene" lang="de"><b>Das Bild zeigt:</b> ${esc(it.b)}</div><ol class="lp">${it.f.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ol>`
+   ${spT==="2"?`${pic(it.t)}<details class="red"><summary>Bild beschreiben: Hilfe</summary><p lang="de" style="margin:0 0 12px">${esc(it.b)}</p></details><ol class="lp">${it.f.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ol>`
    :`<h2 style="font-size:26px;margin:0 0 8px">${esc(it.t)}</h2><p lang="de" style="margin:0 0 10px">${esc(it.s)}</p><div class="pts">${it.p.map(x=>`<span lang="de">${esc(x)}</span>`).join("")}</div>`}
    <p class="note">Sprich laut, ohne zu lesen. Starte den Timer. Danach hörst du ein Beispiel.</p>
    <details class="red" open><summary>Redemittel</summary><ul>${(spT==="2"?SPR2:SPR3).map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ul></details></div>
