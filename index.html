@@ -26,7 +26,8 @@ button,select{font:inherit;color:inherit}
 .top h1{font-size:clamp(28px,4vw,40px);font-weight:800;color:#fff}
 .count{display:flex;align-items:baseline;gap:8px;background:var(--hi);color:var(--hiink);border-radius:10px;padding:6px 14px;font-weight:700}
 .count b{font:800 28px/1 Archivo,sans-serif}
-nav{display:flex;gap:4px;max-width:1100px;margin:14px auto 0;overflow-x:auto}
+nav{display:flex;gap:4px;max-width:1100px;margin:14px auto 0;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
 nav button{background:transparent;border:0;color:#dfe6ff;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:700;min-height:48px;cursor:pointer;flex:none}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{max-width:1100px;margin:0 auto;padding:22px max(5vw,16px) 60px}
@@ -69,7 +70,7 @@ select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;backgro
 .chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;font-weight:700}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .q{background:var(--bg);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--blue);padding:24px clamp(18px,4vw,40px)}
-.q .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;margin-bottom:12px}
+.q .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;color:var(--mute);font-size:15px;margin-bottom:12px}
 .q .s{font:700 clamp(22px,3.4vw,32px)/1.3 Archivo,sans-serif;letter-spacing:-.01em}
 .gap{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--blue);text-align:center;color:var(--blue)}
 .opts{display:grid;gap:10px;margin-top:20px}
@@ -96,7 +97,50 @@ select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;backgro
 .day.exam{background:var(--hi);color:var(--hiink)}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 .save{font-size:13px;color:var(--mute)}
-@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.planhead{font-size:20px;margin:0 0 14px}
+.pday{border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--bg)}
+.pday.today{border-color:var(--blue);box-shadow:4px 4px 0 var(--blue)}
+.pday.past{opacity:.75}
+.pday summary{display:flex;gap:12px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none;min-height:52px}
+.pday summary::-webkit-details-marker{display:none}
+.pd{font:800 20px/1 Archivo,sans-serif;min-width:6.5em}
+.pl{flex:1;color:var(--blue);font-weight:700}
+.pc{font-variant-numeric:tabular-nums;background:var(--paper);border-radius:999px;padding:4px 12px;font-weight:700}
+.pday ul{list-style:none;margin:0;padding:0 18px 12px}
+.pday li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pday li label{display:grid;grid-template-columns:28px 4.6em 6.4em minmax(0,1fr);gap:8px;align-items:center;flex:1;cursor:pointer}
+.pday input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
+.pm{white-space:nowrap;color:var(--mute);font-size:15px}.pa{font-weight:700}
+.mini{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;cursor:pointer;flex:none}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:10px;margin-bottom:22px}
+.tcard{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.tcard b{font:700 17px/1.2 Archivo,sans-serif}.tcard span{font-size:14px;color:var(--mute)}.tcard .st{color:var(--blue)}
+.tcard.sel{border-color:var(--blue);background:var(--paper)}
+.lp{margin:0 0 6px;padding-left:1.4em}.lp li{margin:3px 0}
+textarea{width:100%;min-height:300px;margin-top:14px;font:18px/1.6 "Atkinson Hyperlegible",sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--hi)}
+.wbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 4px;font-weight:700}
+.acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.timer{display:inline-flex;align-items:center;gap:6px}.timer .tt{font:800 20px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);min-width:3.2em;text-align:right}
+.timer.over .tt{color:var(--bad)}.timer .mini{min-height:36px;padding:0 10px}
+.letter{white-space:pre-wrap;font:17px/1.6 "Atkinson Hyperlegible",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+.letter.src{background:var(--paper);margin:0 0 16px}
+.fb{white-space:pre-wrap;margin-top:8px;line-height:1.6}
+.chk{list-style:none;padding:0;margin:8px 0 0}.chk li{margin:6px 0}.chk input{width:20px;height:20px;accent-color:var(--blue);vertical-align:middle}
+.redgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:10px}
+.red{border:1.5px solid var(--line);border-radius:12px;padding:0 14px;margin-top:10px}.red summary{padding:12px 0;font-weight:700;cursor:pointer}.red ul{margin:0 0 12px;padding-left:1.2em}
+.lq{display:grid;gap:14px}.lit{box-shadow:none;border-width:1.5px;border-color:var(--line)}
+.s2{font-size:18px;line-height:1.55}
+.play{display:flex;gap:16px;align-items:center}
+.bigplay{width:72px;height:72px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.bigplay:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.chips.small .chip{min-height:40px;font-size:15px}
+.pic{display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1.5px solid var(--line)}
+.scene{background:var(--hi);color:var(--hiink);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.pts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.pts span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700}
+a{color:var(--blue)}
+@media(max-width:600px){.pday li label{grid-template-columns:28px 4.2em minmax(0,1fr)}.pday li .pa{display:none}.acts3{grid-template-columns:minmax(0,1fr)}.pd{min-width:5.5em;font-size:18px}}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.box{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:260px}.hrow{grid-template-columns:7.5em minmax(0,1fr) 3.2em}nav button{padding:12px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -108,13 +152,24 @@ select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;backgro
     <div class="count"><b id="cdN">12</b><span id="cdL">Tage bis zur Prüfung am 18.12.</span></div>
   </div>
   <nav role="tablist">
-    <button role="tab" id="t-words" aria-selected="true" data-v="words">Wörter</button>
-    <button role="tab" id="t-gram" aria-selected="false" data-v="gram">Grammatik</button>
-    <button role="tab" id="t-stats" aria-selected="false" data-v="stats">Fortschritt</button>
+    <button role="tab" aria-selected="true" data-v="plan">Plan</button>
+    <button role="tab" aria-selected="false" data-v="words">Wörter</button>
+    <button role="tab" aria-selected="false" data-v="gram">Grammatik</button>
+    <button role="tab" aria-selected="false" data-v="write">Schreiben</button>
+    <button role="tab" aria-selected="false" data-v="read">Lesen</button>
+    <button role="tab" aria-selected="false" data-v="listen">Hören</button>
+    <button role="tab" aria-selected="false" data-v="speak">Sprechen</button>
+    <button role="tab" aria-selected="false" data-v="stats">Fortschritt</button>
   </nav>
 </header>
 <main>
-  <section class="view on" id="v-words">
+  <section class="view on" id="v-plan">
+    <p class="planhead" id="planHead"></p>
+    <div id="planList"></div>
+    <p class="note">Probeprüfungen (12. und 16.12.): Nutze die offiziellen Übungstests von g.a.s.t. als PDF, mit allen Teilen und Hörtexten: <a href="https://www.gast.de/fileadmin/gast.de/GAST/5_DTZ/PDF/gast_DTZ_UEbungssatz_1.pdf">Übungssatz 1</a> · <a href="https://www.gast.de/fileadmin/gast.de/GAST/5_DTZ/PDF/gast_DTZ_UEbungssatz_2.pdf">Übungssatz 2</a>. Die Hörtexte stehen hinten im PDF: Lass sie dir von jemandem vorlesen oder lies sie nach dem Lösen mit.</p>
+  </section>
+
+  <section class="view" id="v-words">
     <div class="box" id="box"></div>
     <div class="bar">
       <div class="grp">
@@ -134,6 +189,27 @@ select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;backgro
     <div class="chips" id="gchips"></div>
     <div class="prog"><i id="gprog" style="width:0"></i></div>
     <div id="gWrap"></div>
+  </section>
+
+  <section class="view" id="v-write">
+    <div class="tlist" id="wList"></div>
+    <div id="wTask" style="scroll-margin-top:12px"></div>
+    <h2 style="font-size:24px;margin:28px 0 12px">Redemittel für Briefe</h2>
+    <div class="redgrid" id="wRed"></div>
+  </section>
+
+  <section class="view" id="v-read">
+    <div class="chips" id="lChips"></div>
+    <div id="lBody"></div>
+  </section>
+
+  <section class="view" id="v-listen">
+    <div id="hBody"></div>
+  </section>
+
+  <section class="view" id="v-speak">
+    <div class="chips" id="sChips"></div>
+    <div id="sBody"></div>
   </section>
 
   <section class="view" id="v-stats">
@@ -482,9 +558,10 @@ const bump=(k)=>{const d=today();S.days[d]=S.days[d]||{w:0,g:0};S.days[d][k]++};
 const tabs=[...document.querySelectorAll("nav button")];
 function show(v){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
- if(v==="stats")renderStats();}
+ const sel=tabs.find(b=>b.dataset.v===v);if(sel&&sel.scrollIntoView)sel.scrollIntoView({block:"nearest",inline:"nearest"});
+ if(v==="stats")renderStats();if(v==="plan")renderPlan();if(v==="write")renderWrite();if(v==="read")renderRead();if(v==="listen")renderListen();if(v==="speak")renderSpeak();}
 tabs.forEach(b=>b.addEventListener("click",()=>{show(b.dataset.v);history.replaceState(null,"","#"+b.dataset.v)}));
-const h=location.hash.slice(1);if(["words","gram","stats"].includes(h))show(h);
+
 
 /* ---------- SPEECH ---------- */
 const clean=s=>s.replace(/\(.*?\)/g,"").replace(/ \/ /g,", ");
@@ -646,9 +723,450 @@ function renderStats(){
   document.getElementById("days").innerHTML=cells.join("");
 }
 
+/* ---------- DATA: SCHREIBEN ---------- */
+const RED=[
+["Anrede",["Sehr geehrte Damen und Herren, (formell, Person unbekannt)","Sehr geehrter Herr Krause, / Sehr geehrte Frau Becker, (formell)","Liebe Frau Becker, (halbformell, Lehrerin, Nachbarin)","Lieber Jonas, / Liebe Sara, (informell, Freunde)"]],
+["Einleitung",["Ich schreibe Ihnen, weil …","Ich habe Ihre Anzeige gelesen und …","Vielen Dank für deine Einladung!","Leider muss ich Ihnen mitteilen, dass …"]],
+["Bitten und Fragen",["Könnten Sie bitte …?","Ich möchte Sie bitten, … zu …","Bitte teilen Sie mir mit, ob / wann …","Ich möchte gern wissen, …","Wäre es möglich, …?"]],
+["Beschwerde",["Leider funktioniert … seit … nicht.","Ich bin mit … nicht zufrieden.","Ich habe schon …, aber …","Ich erwarte, dass Sie … bis … reparieren."]],
+["Entschuldigung und Absage",["Es tut mir sehr leid, dass …","Leider kann ich nicht kommen, weil …","Ich muss den Termin leider absagen.","Bitte entschuldigen Sie, dass …"]],
+["Vorschlag",["Ich schlage vor, dass …","Hast du vielleicht am … Zeit?","Wie wäre es mit …?","Passt Ihnen / dir … ?"]],
+["Schluss",["Ich freue mich auf Ihre Antwort.","Vielen Dank im Voraus.","Vielen Dank für Ihr Verständnis.","Ich hoffe, wir sehen uns bald!"]],
+["Gruß",["Mit freundlichen Grüßen (formell)","Viele Grüße (halbformell)","Liebe Grüße / Bis bald (informell)"]]];
+const WT=[
+{id:"w1",t:"Heizung kaputt",typ:"formell",an:"Vermieter Herr Krause",sit:"Die Heizung in Ihrer Wohnung funktioniert seit einer Woche nicht. Schreiben Sie an Ihren Vermieter, Herrn Krause.",lp:["Grund für Ihr Schreiben","Seit wann gibt es das Problem und was ist genau kaputt?","Was haben Sie schon gemacht?","Bitte um Reparatur: bis wann?"],
+m:`Sehr geehrter Herr Krause,
+
+ich wohne in Ihrem Haus in der Lindenstraße 12 im zweiten Stock. Ich schreibe Ihnen, weil unsere Heizung seit einer Woche nicht funktioniert. Die Heizkörper im Wohnzimmer und im Kinderzimmer bleiben kalt, und in der Wohnung ist es nur 15 Grad warm. Ich habe schon zweimal den Hausmeister angerufen, aber er hat leider nicht zurückgerufen. Meine Kinder sind jetzt erkältet. Deshalb bitte ich Sie, die Heizung so schnell wie möglich reparieren zu lassen, am besten bis Freitag. Ich bin jeden Tag ab 15 Uhr zu Hause.
+
+Ich freue mich auf Ihre schnelle Antwort.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"w2",t:"Nicht im Kurs",typ:"halbformell",an:"Kursleiterin Frau Becker",sit:"Sie können nächste Woche nicht zum Deutschkurs kommen. Schreiben Sie an Ihre Kursleiterin, Frau Becker.",lp:["Warum können Sie nicht kommen?","Wie lange fehlen Sie?","Bitte um Hausaufgaben oder Unterlagen","Frage zu einem Test oder Termin"],
+m:`Liebe Frau Becker,
+
+leider kann ich nächste Woche nicht zum Deutschkurs kommen. Mein Sohn muss am Montag im Krankenhaus operiert werden, und ich möchte die ganze Woche bei ihm bleiben. Ab dem 21. Januar bin ich wieder im Kurs. Könnten Sie mir bitte die Hausaufgaben und die Arbeitsblätter per E-Mail schicken? Dann kann ich zu Hause lernen und verpasse nicht so viel. Außerdem möchte ich fragen, ob der Test am Freitag stattfindet und ob ich ihn später schreiben kann.
+
+Vielen Dank für Ihr Verständnis.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"w3",t:"Falsche Lieferung",typ:"formell",an:"Online-Shop",sit:"Sie haben im Internet eine Jacke bestellt. Die Lieferung ist angekommen, aber die Jacke hat die falsche Größe. Schreiben Sie an den Online-Shop.",lp:["Was haben Sie wann bestellt?","Was ist das Problem?","Was möchten Sie jetzt (Umtausch oder Geld zurück)?","Frage zur Rücksendung"],
+m:`Sehr geehrte Damen und Herren,
+
+am 28. November habe ich bei Ihnen eine Winterjacke in Größe L bestellt (Bestellnummer 48812). Gestern ist das Paket angekommen, aber leider ist die Jacke in Größe S. Sie ist mir viel zu klein. Ich möchte die Jacke gern umtauschen und die richtige Größe bekommen. Wenn Sie die Jacke in Größe L nicht mehr haben, möchte ich mein Geld zurück. Bitte teilen Sie mir mit, wie ich die Jacke zurückschicken soll. Muss ich die Kosten für die Rücksendung bezahlen?
+
+Ich freue mich auf Ihre Antwort.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"w4",t:"Einladung absagen",typ:"informell",an:"Freund Jonas",sit:"Ihr Freund Jonas hat Sie zu seinem Geburtstag am Samstag eingeladen. Sie können nicht kommen. Schreiben Sie ihm.",lp:["Dank für die Einladung","Warum können Sie nicht kommen?","Vorschlag für ein anderes Treffen","Wünsche zum Geburtstag"],
+m:`Lieber Jonas,
+
+vielen Dank für deine Einladung zu deinem Geburtstag am Samstag! Ich habe mich sehr gefreut. Leider kann ich nicht kommen, weil ich an diesem Wochenende arbeiten muss. Mein Kollege ist krank, und ich muss seine Schicht machen. Das finde ich wirklich schade. Hast du vielleicht nächste Woche Zeit? Ich möchte dich gern zum Essen einladen, dann können wir zusammen feiern. Passt dir Mittwochabend? Ich wünsche dir eine schöne Party und alles Gute zum Geburtstag!
+
+Viele Grüße
+Karim`},
+{id:"w5",t:"Party im Haus",typ:"halbformell",an:"Nachbarn",sit:"Sie machen am Samstag eine Party in Ihrer Wohnung. Schreiben Sie eine Nachricht an Ihre Nachbarn.",lp:["Was feiern Sie und wann?","Entschuldigung für den Lärm","Bis wann ist die Party laut?","Einladung an die Nachbarn"],
+m:`Liebe Nachbarinnen und Nachbarn,
+
+am Samstag, 20. Dezember, feiern wir in unserer Wohnung im ersten Stock den Geburtstag von meiner Frau. Die Party beginnt um 19 Uhr. Es kann leider etwas lauter werden, deshalb möchte ich mich schon jetzt dafür entschuldigen. Wir machen die Musik um 23 Uhr leiser und hören um Mitternacht auf. Wenn es Probleme gibt, klingeln Sie bitte einfach bei uns. Sie sind natürlich auch herzlich eingeladen! Wir freuen uns, wenn Sie vorbeikommen und mit uns feiern.
+
+Viele Grüße
+Familie Haddad, 1. Stock`},
+{id:"w6",t:"Schwimmkurs für Kind",typ:"formell",an:"Sportverein",sit:"Ein Sportverein bietet einen Schwimmkurs für Kinder an. Sie möchten Ihren Sohn anmelden und brauchen Informationen.",lp:["Warum schreiben Sie? (Ihr Kind, Alter)","Fragen zu Tagen und Uhrzeiten","Fragen zu den Kosten","Muss man Mitglied sein?"],
+m:`Sehr geehrte Damen und Herren,
+
+ich habe auf Ihrer Internetseite gelesen, dass Ihr Verein einen Schwimmkurs für Kinder anbietet. Mein Sohn ist acht Jahre alt und kann noch nicht gut schwimmen. Deshalb möchte ich ihn gern für den Kurs anmelden. Könnten Sie mir bitte sagen, an welchen Tagen und um wie viel Uhr der Kurs stattfindet? Mein Sohn hat bis 14 Uhr Schule. Außerdem möchte ich wissen, wie viel der Kurs kostet und ob man Mitglied im Verein sein muss. Gibt es auch eine Ermäßigung für Familien?
+
+Vielen Dank im Voraus.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"w7",t:"Urlaub beantragen",typ:"formell",an:"Chefin Frau Schulz",sit:"Sie möchten im Januar drei Tage Urlaub nehmen. Schreiben Sie an Ihre Chefin, Frau Schulz.",lp:["Wann möchten Sie Urlaub?","Warum brauchen Sie Urlaub?","Wer macht in dieser Zeit Ihre Arbeit?","Bitte um Antwort bis wann?"],
+m:`Sehr geehrte Frau Schulz,
+
+ich möchte Sie um drei Tage Urlaub bitten, und zwar vom 14. bis zum 16. Januar. Mein Bruder heiratet in meiner Heimat, und ich möchte gern mit meiner Familie zur Hochzeit fliegen. Ich weiß, dass im Januar viel zu tun ist. Deshalb habe ich schon mit meinem Kollegen Herrn Kaya gesprochen. Er kann in dieser Zeit meine Schichten übernehmen. Ich mache vorher alle wichtigen Aufgaben fertig. Könnten Sie mir bitte bis Ende nächster Woche Bescheid geben, ob das möglich ist? Dann kann ich die Flüge buchen.
+
+Vielen Dank.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"w8",t:"Arzttermin absagen",typ:"formell",an:"Arztpraxis",sit:"Sie haben nächste Woche einen Termin beim Arzt, aber Sie können nicht kommen. Schreiben Sie an die Praxis.",lp:["Welcher Termin?","Warum können Sie nicht kommen?","Bitte um einen neuen Termin (wann passt es Ihnen?)","Frage nach einem Rezept"],
+m:`Sehr geehrte Damen und Herren,
+
+ich habe am Montag, 15. Dezember, um 9 Uhr einen Termin bei Frau Dr. Weber. Leider kann ich an diesem Tag nicht kommen, weil ich eine wichtige Prüfung habe. Deshalb muss ich den Termin absagen. Könnte ich bitte einen neuen Termin bekommen? Am besten passt es mir am Mittwoch oder Donnerstag am Nachmittag. Außerdem brauche ich ein neues Rezept für meine Tabletten, weil ich nur noch wenige habe. Kann ich das Rezept vorher in der Praxis abholen?
+
+Vielen Dank für Ihre Hilfe.
+
+Mit freundlichen Grüßen
+Karim Haddad`}];
+const CHECK=["Ort und Datum oben rechts","Passende Anrede (Sehr geehrte … / Liebe …)","Alle 4 Leitpunkte beantwortet","Mindestens 2 Verbindungen: weil, dass, deshalb, aber, wenn","Höfliche Bitte: Könnten Sie … / Ich möchte …","Schlusssatz und Gruß","Mindestens 80 Wörter"];
+
+/* ---------- DATA: LESEN ---------- */
+const LS=[
+{id:"l1",t:"Wegweiser im Rathaus",intro:"Lesen Sie den Wegweiser. Wohin gehen Sie?",text:`Rathaus Neustadt – Wegweiser
+Erdgeschoss: Information · Bürgeramt (Personalausweis, Reisepass, Anmeldung, Ummeldung) · Kasse
+1. Stock: Standesamt (Heirat, Geburtsurkunde) · Fundbüro
+2. Stock: Sozialamt · Wohngeldstelle
+3. Stock: Ausländerbehörde · Jugendamt (Kitaplätze, Elternberatung)
+4. Stock: Ordnungsamt (Bewohnerparkausweis, Hundeanmeldung) · Gewerbeamt`,
+q:[["Sie haben Ihre Tasche im Bus verloren.",["1. Stock","Erdgeschoss","4. Stock"],"Verlorene Sachen sind im Fundbüro."],
+["Sie sind umgezogen und möchten Ihre neue Adresse melden.",["Erdgeschoss","2. Stock","3. Stock"],"Ummeldung macht das Bürgeramt."],
+["Sie brauchen einen Kitaplatz für Ihre Tochter.",["3. Stock","1. Stock","2. Stock"],"Kitaplätze: Jugendamt."],
+["Sie möchten einen Parkausweis für Ihre Straße.",["4. Stock","Erdgeschoss","3. Stock"],"Bewohnerparkausweis: Ordnungsamt."],
+["Sie wollen heiraten.",["1. Stock","3. Stock","Erdgeschoss"],"Heirat: Standesamt."],
+["Ihre Aufenthaltserlaubnis läuft bald ab.",["3. Stock","Erdgeschoss","2. Stock"],"Aufenthaltserlaubnis: Ausländerbehörde."]]},
+{id:"l2",t:"Anzeigen",intro:"Lesen Sie die Situation und die zwei Anzeigen. Welche Anzeige passt?",q:[
+["Sie suchen einen Deutschkurs am Abend, weil Sie tagsüber arbeiten.\n\nA: Intensivkurs B1, Montag bis Freitag 8:30–12:30 Uhr, Volkshochschule.\nB: Deutsch B1 für Berufstätige, Dienstag und Donnerstag 18–21 Uhr, Sprachschule Lingua.",["B","A"],"Abends = B (18–21 Uhr)."],
+["Ihr Kühlschrank ist kaputt. Sie haben wenig Geld.\n\nA: Gebrauchte Haushaltsgeräte mit 6 Monaten Garantie – günstig! Möbel-Börse Nord.\nB: Neue Küchen nach Maß, Beratung kostenlos. Küchenstudio Meyer.",["A","B"],"Wenig Geld = gebrauchte, günstige Geräte."],
+["Es ist Dezember. Ihre Kinder möchten am Wochenende schwimmen gehen.\n\nA: Hallenbad Süd: Samstag und Sonntag 9–18 Uhr, Familienkarte 12 €.\nB: Freibad am See: geöffnet von Mai bis September.",["A","B"],"Im Dezember ist das Freibad geschlossen."],
+["Sie möchten Ihr altes Fahrrad verkaufen.\n\nA: Fahrradwerkstatt Kette: Reparaturen schnell und günstig.\nB: Flohmarkt am Rathausplatz, jeden 1. Samstag im Monat. Standanmeldung: 0221 555 512.",["B","A"],"Verkaufen kann man auf dem Flohmarkt."],
+["Sie brauchen am Samstagabend jemanden für Ihre Kinder.\n\nA: Studentin (22) betreut Ihre Kinder, auch abends und am Wochenende. Tel. 0151 555 2343.\nB: Kita Sonnenschein: freie Plätze ab Januar, Montag bis Freitag 7–17 Uhr.",["A","B"],"Die Kita ist am Samstag zu."]]},
+{id:"l3",t:"Kurze Texte",intro:"Lesen Sie die Texte. Richtig oder falsch? Und: Was ist richtig?",q:[
+["Sehr geehrte Mieterinnen und Mieter,\nam Dienstag, 15. Dezember, wird zwischen 8 und 14 Uhr das Wasser abgestellt, weil im Keller Rohre repariert werden. Bitte füllen Sie vorher Wasser in Flaschen ab. Am Nachmittag kann das Wasser zuerst braun sein. Lassen Sie es dann zwei Minuten laufen. Bei Fragen erreichen Sie den Hausmeister, Herrn Okafor, unter 0170 555 8812.\nIhre Hausverwaltung Schmitt\n\nAussage: Am Dienstag gibt es den ganzen Tag kein Wasser.",["falsch","richtig"],"Nur von 8 bis 14 Uhr."],
+["(Gleicher Text) Was sollen die Mieter tun?",["vorher Wasser in Flaschen füllen","den Hausmeister anrufen","im Keller helfen"],"„Bitte füllen Sie vorher Wasser in Flaschen ab.“"],
+["Jeden letzten Samstag im Monat öffnet im Stadtteilzentrum West das Repair-Café. Freiwillige Helfer reparieren dort kostenlos Toaster, Lampen, Fahrräder oder Kleidung. Die Besucher bezahlen nur die Ersatzteile. „Wir wollen weniger Müll und mehr Gemeinschaft“, sagt die Organisatorin Petra Lindner. Bei Kaffee und Kuchen können die Besucher zusehen und selbst etwas lernen. Eine Anmeldung ist nicht nötig.\n\nAussage: Man muss sich für das Repair-Café anmelden.",["falsch","richtig"],"„Eine Anmeldung ist nicht nötig.“"],
+["(Repair-Café) Was kostet die Reparatur?",["Man bezahlt nur die Ersatzteile.","5 Euro pro Gerät","Kaffee und Kuchen"],"Die Helfer arbeiten kostenlos."],
+["Liebe Eltern,\nam Freitag, 18. Dezember, feiern wir in der Klasse 3b ein Weihnachtsfrühstück. Bitte geben Sie Ihrem Kind etwas für das Buffet mit, zum Beispiel Obst, Brot oder Kuchen. Bitte keine Speisen mit Nüssen, denn zwei Kinder haben eine Allergie. Der Unterricht endet an diesem Tag schon um 11:30 Uhr. Die Nachmittagsbetreuung findet normal statt.\nViele Grüße, Anna Wolf, Klassenlehrerin\n\nAussage: Am 18. Dezember ist die Schule früher aus.",["richtig","falsch"],"Der Unterricht endet um 11:30 Uhr."],
+["(Elternbrief) Was dürfen die Kinder nicht mitbringen?",["Essen mit Nüssen","Obst","Kuchen"],"Zwei Kinder haben eine Nuss-Allergie."],
+["(Elternbrief) Aussage: Am Nachmittag gibt es keine Betreuung.",["falsch","richtig"],"„Die Nachmittagsbetreuung findet normal statt.“"]]},
+{id:"l4",t:"Lückentext: Brief",intro:"Lesen Sie den Brief. Welches Wort passt in die Lücke?",text:`Sehr geehrte Damen und Herren,
+ich habe am 2. Dezember bei Ihnen eine Waschmaschine bestellt. Leider ist die Lieferung bis heute nicht (1) ___. Ich habe schon zweimal bei Ihrer Hotline angerufen, (2) ___ niemand konnte mir helfen. Ich brauche die Maschine dringend, (3) ___ ich drei kleine Kinder habe. Bitte teilen Sie mir mit, (4) ___ die Waschmaschine kommt. Wenn sie nicht bis Freitag geliefert wird, möchte ich (5) ___ Geld zurück. Ich freue mich (6) ___ Ihre schnelle Antwort.
+Mit freundlichen Grüßen
+Samir Haddad`,
+q:[["(1)",["angekommen","ankommen","kommt an"],"Perfekt: ist … angekommen."],["(2)",["aber","denn","weil"],"Gegensatz + normale Wortstellung: aber."],["(3)",["weil","deshalb","trotzdem"],"Verb am Ende (habe) → weil."],["(4)",["wann","wenn","als"],"Indirekte Frage nach der Zeit: wann."],["(5)",["mein","meine","meinen"],"das Geld, Akkusativ neutral: mein."],["(6)",["auf","über","an"],"sich freuen auf (Zukunft)."]]}];
+
+/* ---------- DATA: HÖREN ---------- */
+const HR=[
+{c:"Ansage am Telefon",a:"Guten Tag, hier ist die Praxis Doktor Yilmaz. Wir möchten Sie an Ihren Termin morgen erinnern. Leider müssen wir ihn verschieben, denn die Ärztin ist krank. Ihr neuer Termin ist am Donnerstag um zehn Uhr dreißig. Wenn das nicht passt, rufen Sie uns bitte zurück.",q:"Wann ist der neue Termin?",o:["Donnerstag um 10:30 Uhr","morgen um 10:30 Uhr","Dienstag um 13 Uhr"]},
+{c:"Ansage am Telefon",a:"Hallo Karim, hier ist Lena. Wir treffen uns heute nicht um sieben am Kino, sondern um halb acht direkt im Restaurant Roma. Der Film fällt leider aus. Bis später!",q:"Wo treffen sich Karim und Lena?",o:["im Restaurant","am Kino","bei Lena zu Hause"]},
+{c:"Ansage am Telefon",a:"Hier ist die automatische Ansage der Stadtwerke. Wegen Bauarbeiten gibt es in der Goethestraße bis Freitag kein warmes Wasser. Ab Samstag ist alles wieder normal.",q:"Was ist das Problem?",o:["Es gibt kein warmes Wasser.","Es gibt keinen Strom.","Die Straße ist gesperrt."]},
+{c:"Ansage am Telefon",a:"Guten Tag, hier ist die Werkstatt vom Autohaus Berger. Ihr Auto ist fertig. Sie können es heute bis achtzehn Uhr oder morgen ab acht Uhr abholen. Die Rechnung beträgt zweihundertfünfundvierzig Euro.",q:"Wie viel kostet die Reparatur?",o:["245 Euro","18 Euro","254 Euro"]},
+{c:"Durchsage",a:"Achtung an Gleis drei: Der Regionalexpress nach Köln, Abfahrt vierzehn Uhr zwölf, hat heute etwa zwanzig Minuten Verspätung. Grund ist eine Störung am Zug.",q:"Was ist mit dem Zug nach Köln?",o:["Er kommt etwa 20 Minuten später.","Er fällt aus.","Er fährt von Gleis 13."]},
+{c:"Durchsage",a:"Liebe Kundinnen und Kunden, nur heute: Alle Wintermäntel in der zweiten Etage sind dreißig Prozent billiger. Bitte beachten Sie: Unser Geschäft schließt heute schon um achtzehn Uhr.",q:"Was ist heute billiger?",o:["Wintermäntel","alle Schuhe","alles im Geschäft"]},
+{c:"Radio",a:"Und jetzt der Verkehr: Auf der A3 zwischen Frankfurt und Würzburg gibt es nach einem Unfall acht Kilometer Stau. Bitte fahren Sie über die A7. Und das Wetter: Morgen wird es kalt, mit Schnee in den Bergen und Temperaturen um null Grad.",q:"Was empfiehlt der Sprecher?",o:["eine andere Autobahn nehmen","zu Hause bleiben","mit dem Zug fahren"]},
+{c:"Gespräch",a:"A: Entschuldigung, wo finde ich hier die Formulare für das Kindergeld?\nB: Die gibt es nicht hier im Bürgeramt, sondern bei der Familienkasse. Aber Sie können sie auch im Internet herunterladen.\nA: Ah, gut. Vielen Dank!",q:"Die Frau bekommt das Formular im Bürgeramt.",o:["falsch","richtig"]},
+{c:"Gespräch",a:"A: Hast du am Samstag Zeit? Wir ziehen um und brauchen Hilfe.\nB: Am Vormittag muss ich arbeiten, aber ab vierzehn Uhr kann ich kommen.\nA: Super, danke! Dann bis Samstag.",q:"Der Mann hilft am Samstagnachmittag beim Umzug.",o:["richtig","falsch"]},
+{c:"Gespräch",a:"A: Guten Tag, ich möchte dieses Paket nach Spanien schicken.\nB: Gern. Normal oder als Express?\nA: Was kostet Express?\nB: Express kostet vierzig Euro, normal sechzehn Euro. Normal dauert es etwa eine Woche.\nA: Dann normal, bitte. Es ist nicht so eilig.",q:"Wie schickt der Mann das Paket?",o:["normal, für 16 Euro","als Express, für 40 Euro","er schickt es nicht"]},
+{c:"Meinung",a:"Ich finde, Kinder sollten kein eigenes Handy haben, bevor sie zwölf sind. Sie sollen lieber draußen spielen und mit Freunden sprechen.",q:"Ist die Person dafür, dass kleine Kinder ein Handy haben?",o:["nein","ja"]},
+{c:"Meinung",a:"Ich fahre jeden Tag mit dem Fahrrad zur Arbeit, auch im Winter. Das ist gesund, billig und ich stehe nie im Stau. Ich kann das allen empfehlen.",q:"Was denkt die Person über das Fahrrad?",o:["Sie findet es gut.","Sie findet es zu kalt.","Sie fährt lieber Auto."]}];
+
+/* ---------- DATA: SPRECHEN ---------- */
+const SP1={fr:["Name (und buchstabieren)","Woher kommen Sie?","Wo wohnen Sie und seit wann?","Familie","Beruf oder Arbeit","Sprachen","Hobbys"],
+tpl:`Mein Name ist ___. Ich buchstabiere: ___.
+Ich komme aus ___ und wohne seit ___ in ___.
+Ich bin ___ (verheiratet / ledig) und habe ___ Kinder.
+In meiner Heimat habe ich als ___ gearbeitet. Jetzt ___ (arbeite ich als … / suche ich Arbeit / mache ich einen Integrationskurs).
+Ich spreche ___ und ein bisschen Deutsch.
+In meiner Freizeit ___ ich gern.`,
+ex:`Mein Name ist Karim Haddad. Ich komme aus Tunesien und wohne seit zwei Jahren in Köln. Ich bin verheiratet und habe zwei Kinder, einen Sohn und eine Tochter. In meiner Heimat habe ich als Verkäufer gearbeitet. Jetzt mache ich einen Integrationskurs und suche eine Arbeit im Lager. Ich spreche Arabisch, Französisch und ein bisschen Deutsch. In meiner Freizeit spiele ich gern Fußball und gehe mit meinen Kindern in den Park.`,
+nf:["Wie lange lernen Sie schon Deutsch?","Warum lernen Sie Deutsch?","Was machen Sie gern am Wochenende?","Wie gefällt Ihnen Ihre Stadt?","Was möchten Sie später beruflich machen?"]};
+const SP2=[
+{t:"Einkaufen",b:"Eine Frau kauft auf einem Wochenmarkt Obst und Gemüse. Sie spricht mit dem Verkäufer.",f:["Was sehen Sie auf dem Bild?","Wo kaufen Sie lieber ein: auf dem Markt oder im Supermarkt? Warum?","Wie ist das Einkaufen in Ihrem Heimatland?"],
+m:"Auf dem Bild sehe ich eine Frau auf einem Markt. Sie kauft Obst und Gemüse, ich glaube, Tomaten und Äpfel. Der Verkäufer ist freundlich und lacht. Ich gehe meistens in den Supermarkt, weil er nah an meiner Wohnung ist und lange geöffnet hat. Aber am Samstag gehe ich manchmal auf den Markt, denn dort ist das Obst frischer. In meinem Heimatland kaufen viele Leute fast jeden Tag auf dem Markt ein. Dort kann man auch über den Preis sprechen. In Deutschland macht man das nicht."},
+{t:"Wohnen",b:"Eine Familie zieht um. Sie tragen Kartons in ein neues Haus.",f:["Was sehen Sie auf dem Bild?","Wie wohnen Sie?","Sind Sie schon einmal umgezogen? Wie war das?"],
+m:"Auf dem Bild sieht man eine Familie mit zwei Kindern. Sie ziehen um und tragen viele Kartons. Im Hintergrund steht ein Transporter. Ich wohne mit meiner Familie in einer Dreizimmerwohnung in der Stadt. Die Wohnung ist nicht groß, aber hell und ruhig. Letztes Jahr sind wir umgezogen. Das war sehr anstrengend, aber Freunde haben uns geholfen. In meiner Heimat wohnen oft drei Generationen zusammen in einem Haus. Hier wohnen die Familien meistens allein."},
+{t:"Arbeit",b:"Ein Mann arbeitet in einer Bäckerei. Draußen ist es noch dunkel.",f:["Was sehen Sie auf dem Bild?","Welche Arbeit machen Sie oder möchten Sie machen?","Was denken Sie über Arbeit in der Nacht oder am Wochenende?"],
+m:"Auf dem Bild arbeitet ein Mann in einer Bäckerei. Er backt Brot und Brötchen. Draußen ist es noch dunkel, also ist es sehr früh am Morgen. In meiner Heimat habe ich als Verkäufer gearbeitet. Jetzt möchte ich gern in einem Supermarkt oder in einem Lager arbeiten. Ich finde, Arbeit in der Nacht ist schwer, weil man am Tag schlafen muss und wenig Zeit für die Familie hat. Aber man verdient oft ein bisschen mehr Geld."},
+{t:"Freizeit mit Kindern",b:"Eltern spielen mit ihren Kindern im Park Fußball. Die Sonne scheint.",f:["Was sehen Sie auf dem Bild?","Was machen Sie in Ihrer Freizeit?","Was machen Familien in Ihrem Heimatland am Wochenende?"],
+m:"Auf dem Bild sehe ich eine Familie im Park. Der Vater und die Kinder spielen Fußball, die Mutter sitzt auf einer Decke. Das Wetter ist schön, ich glaube, es ist Sommer. In meiner Freizeit gehe ich auch gern mit meinen Kindern in den Park oder auf den Spielplatz. Im Winter gehen wir manchmal ins Schwimmbad. In meinem Heimatland besuchen Familien am Wochenende oft die Großeltern. Dann essen alle zusammen, und die Kinder spielen draußen."},
+{t:"Beim Arzt",b:"Eine Frau sitzt im Wartezimmer einer Arztpraxis. Andere Patienten warten auch.",f:["Was sehen Sie auf dem Bild?","Was machen Sie, wenn Sie krank sind?","Wie ist das beim Arzt in Ihrem Heimatland?"],
+m:"Auf dem Bild ist ein Wartezimmer in einer Arztpraxis. Eine Frau sitzt auf einem Stuhl und liest eine Zeitschrift. Sie sieht ein bisschen müde aus, vielleicht ist sie erkältet. Wenn ich krank bin, rufe ich zuerst beim Hausarzt an und mache einen Termin. Manchmal muss man lange warten. In meinem Heimatland geht man oft direkt in die Apotheke und fragt dort. Zum Arzt geht man nur, wenn es wirklich schlimm ist."},
+{t:"Feste feiern",b:"Viele Menschen sitzen an einem langen Tisch. Sie essen zusammen und lachen.",f:["Was sehen Sie auf dem Bild?","Welches Fest feiern Sie gern?","Wie feiert man in Ihrem Heimatland?"],
+m:"Auf dem Bild sitzen viele Menschen an einem langen Tisch. Sie essen zusammen und sind sehr fröhlich. Vielleicht ist das eine Hochzeit oder ein Geburtstag. Ich feiere gern das Zuckerfest mit meiner Familie. Dann kochen wir viel, besuchen Verwandte und die Kinder bekommen Geschenke. In meinem Heimatland feiert man sehr groß, mit vielen Gästen und Musik. In Deutschland feiern wir kleiner, aber wir laden auch unsere Nachbarn ein."}];
+const SP3=[
+{t:"Abschiedsfeier im Kurs",s:"Ihre Kursleiterin Frau Becker hört bald auf. Planen Sie zusammen eine kleine Feier.",p:["Wann?","Wo?","Essen und Getränke?","Geschenk?","Wer macht was?"],
+m:`A: Frau Becker hört bald auf. Wollen wir eine kleine Feier für sie machen?
+B: Ja, gute Idee! Wann sollen wir feiern?
+A: Ich schlage vor, am letzten Kurstag, am Freitag nach dem Unterricht.
+B: Einverstanden. Und wo? Im Kursraum?
+A: Ja, das ist am einfachsten. Was meinst du, was können wir essen?
+B: Jeder bringt etwas mit, zum Beispiel Kuchen, Salat oder Obst. Ich backe einen Kuchen.
+A: Super. Dann kaufe ich die Getränke: Saft, Wasser und Kaffee.
+B: Und was schenken wir ihr? Vielleicht Blumen?
+A: Blumen sind schön. Wie wäre es zusätzlich mit einer Karte, auf die alle etwas schreiben?
+B: Tolle Idee! Ich sammle das Geld für die Blumen, ungefähr drei Euro pro Person.
+A: Gut. Also: Freitag im Kursraum, du backst Kuchen und sammelst Geld, ich kaufe Getränke und die Karte.`},
+{t:"Ausflug mit dem Kurs",s:"Ihr Deutschkurs möchte am Wochenende einen Ausflug machen. Planen Sie den Ausflug zusammen.",p:["Wohin?","Wann?","Wie fahren Sie?","Essen?","Kosten?"],
+m:`A: Wohin wollen wir fahren? Ich schlage vor, wir fahren an den See.
+B: Das finde ich nicht so gut, im Dezember ist es zu kalt. Wie wäre es mit einem Museum?
+A: Stimmt. Gut, dann gehen wir ins Schokoladenmuseum. Wann passt es dir?
+B: Am Samstag habe ich Zeit. Vielleicht um zehn Uhr?
+A: Einverstanden. Wie fahren wir? Mit dem Auto?
+B: Lieber mit dem Bus und der Bahn. Viele haben kein Auto, und mit dem Gruppenticket ist es billig.
+A: Gute Idee. Und was machen wir mit dem Essen?
+B: Wir können mittags in ein kleines Restaurant gehen. Oder jeder bringt Brote mit.
+A: Ich glaube, mitbringen ist besser, das kostet weniger. Der Eintritt kostet ungefähr zehn Euro.
+B: Okay. Ich frage im Kurs, wer mitkommt, und du kaufst das Gruppenticket.
+A: Abgemacht! Also: Samstag um zehn, mit der Bahn ins Museum, Essen bringen wir mit.`},
+{t:"Kranke Nachbarin",s:"Ihre ältere Nachbarin Frau Kaiser ist krank und muss eine Woche im Bett bleiben. Sie möchten ihr helfen.",p:["Einkaufen?","Apotheke?","Ihr Hund?","Wann besuchen?","Wer macht was?"],
+m:`A: Hast du gehört? Frau Kaiser ist krank. Wollen wir ihr helfen?
+B: Ja, natürlich. Was braucht sie denn?
+A: Sie muss eine Woche im Bett bleiben. Ich kann für sie einkaufen gehen, ich gehe sowieso morgen in den Supermarkt.
+B: Super. Ich kann in die Apotheke gehen und ihre Medikamente holen.
+A: Gut. Und ihr Hund? Er muss jeden Tag raus.
+B: Ich habe morgens wenig Zeit. Kannst du morgens gehen und ich abends?
+A: Ja, das machen wir so. Wann besuchen wir sie?
+B: Wie wäre es mit heute Nachmittag? Dann können wir fragen, was sie noch braucht.
+A: Gute Idee. Ich bringe eine Suppe mit.
+B: Also: Du kaufst ein und gehst morgens mit dem Hund, ich gehe in die Apotheke und abends mit dem Hund. Heute Nachmittag besuchen wir sie zusammen.`},
+{t:"Geburtstag für einen Freund",s:"Ihr gemeinsamer Freund Ali wird 30. Sie möchten eine Überraschungsparty planen.",p:["Wann und wo?","Wen einladen?","Essen und Musik?","Geschenk?","Wer macht was?"],
+m:`A: Ali wird nächste Woche dreißig. Wollen wir eine Überraschungsparty machen?
+B: Ja, super Idee! Wann ist sein Geburtstag genau?
+A: Am Mittwoch. Aber ich schlage vor, wir feiern am Samstagabend, dann haben alle Zeit.
+B: Einverstanden. Wo feiern wir? Meine Wohnung ist leider zu klein.
+A: Dann bei mir. Ich habe ein großes Wohnzimmer.
+B: Prima. Wen laden wir ein? Seine Kollegen und die Leute aus dem Kurs?
+A: Ja, und seine Familie natürlich. Das sind ungefähr fünfzehn Personen.
+B: Was machen wir mit dem Essen? Kochen wir selbst?
+A: Ich koche etwas, und jeder Gast bringt einen Salat oder einen Kuchen mit.
+B: Gut. Ich kümmere mich um die Musik. Und das Geschenk?
+A: Er wünscht sich eine neue Uhr. Wir können alle zusammen Geld geben.
+B: Okay, ich sammle das Geld. Also: Samstag bei dir, du kochst, ich mache Musik und sammle für die Uhr.`},
+{t:"Kollegin im Krankenhaus",s:"Ihre Kollegin Maria liegt nach einer Operation im Krankenhaus. Sie möchten sie zusammen besuchen.",p:["Wann besuchen?","Wie hinfahren?","Was mitbringen?","Wer fragt die anderen Kollegen?"],
+m:`A: Maria ist seit Montag im Krankenhaus. Wollen wir sie besuchen?
+B: Ja, gern. Wann hast du Zeit?
+A: Morgen nach der Arbeit, so um siebzehn Uhr. Geht das?
+B: Morgen kann ich leider nicht, da habe ich einen Arzttermin. Wie wäre es mit Donnerstag?
+A: Donnerstag passt auch. Wie fahren wir hin?
+B: Mit dem Bus Nummer zwölf, der hält direkt vor dem Krankenhaus.
+A: Gut. Was bringen wir ihr mit? Blumen?
+B: Ich weiß nicht, manchmal sind Blumen im Krankenhaus nicht erlaubt. Vielleicht Obst und eine Zeitschrift?
+A: Das ist eine gute Idee. Und eine Karte von allen Kollegen.
+B: Ich frage morgen die anderen, ob sie unterschreiben möchten.
+A: Super. Also: Donnerstag um siebzehn Uhr mit dem Bus, wir bringen Obst, eine Zeitschrift und die Karte mit.`}];
+const SPR2=["Auf dem Bild sehe ich …","Im Vordergrund / Im Hintergrund …","Links / Rechts / In der Mitte …","Ich glaube, die Frau … / Vielleicht …","Die Person sieht … aus (müde, glücklich).","Ich habe einmal … / Bei mir ist das so: …","In meinem Heimatland ist das anders: …","In Deutschland habe ich gemerkt, dass …"];
+const SPR3=["Vorschlagen: Ich schlage vor, … / Wie wäre es mit …? / Wollen wir …?","Zustimmen: Gute Idee! / Einverstanden. / Das finde ich gut.","Ablehnen: Das finde ich nicht so gut, weil … / Lieber …","Gegenvorschlag: Ich habe eine andere Idee: …","Fragen: Was meinst du? / Was machen wir mit …?","Aufgaben verteilen: Ich kümmere mich um … / Kannst du …?","Zusammenfassen: Also: Wir machen Folgendes: …"];
+
+/* ---------- DATA: PLAN ---------- */
+const PL=[
+["2026-12-06","Start",[[60,"words","30 neue Wörter: Arbeit und Wohnen"],[45,"gram","Grammatik: Perfekt und Präteritum"],[45,"write","Schreiben: Redemittel lesen, Aufgabe „Heizung kaputt“"],[45,"read","Lesen: Wegweiser im Rathaus"],[45,"listen","Hören: Ansagen am Telefon"],[60,"speak","Sprechen Teil 1: Vorstellung aufschreiben und laut üben"]]],
+["2026-12-07","",[[60,"words","Wörter wiederholen + 30 neue"],[45,"gram","Grammatik: Nebensätze (weil, dass, wenn, als, ob)"],[45,"write","Schreiben: „Nicht im Kurs“"],[45,"read","Lesen: Anzeigen"],[45,"listen","Hören: Durchsagen und Radio"],[60,"speak","Sprechen Teil 2: Einkaufen und Wohnen"]]],
+["2026-12-08","",[[60,"words","Wörter wiederholen + 30 neue"],[45,"gram","Grammatik: Konnektoren, Akkusativ und Dativ"],[45,"write","Schreiben: „Falsche Lieferung“"],[45,"read","Lesen: Kurze Texte"],[45,"listen","Hören: Gespräche"],[60,"speak","Sprechen Teil 3: Abschiedsfeier und Ausflug"]]],
+["2026-12-09","",[[60,"words","Wörter wiederholen + 30 neue"],[45,"gram","Grammatik: Wo? / Wohin? und Adjektivendungen"],[45,"write","Schreiben (informell): „Einladung absagen“"],[45,"read","Lesen: Lückentext Brief"],[45,"listen","Hören: alle Aufgaben, jede nur 2× hören"],[60,"speak","Sprechen Teil 1 + Teil 2: Arbeit"]]],
+["2026-12-10","",[[60,"words","Wörter wiederholen + 30 neue"],[45,"gram","Grammatik: Konjunktiv II (höflich bitten)"],[45,"write","Schreiben mit 30-Minuten-Timer: „Party im Haus“"],[45,"read","Lesen: alle Teile ohne Hilfe"],[45,"listen","Hören: Fehler wiederholen, Text mitlesen"],[60,"speak","Sprechen Teil 3: Kranke Nachbarin"]]],
+["2026-12-11","",[[60,"words","Wörter wiederholen + 30 neue"],[45,"gram","Grammatik: Relativsätze und Verben mit Präposition"],[45,"write","Schreiben mit Timer: „Schwimmkurs für Kind“"],[45,"read","Lesen: Übungssatz 1 von g.a.s.t. (Lesen-Teil)"],[45,"listen","Hören: alle Aufgaben"],[60,"speak","Sprechen Teil 2: Freizeit und Beim Arzt"]]],
+["2026-12-12","Probeprüfung 1",[[25,"listen","Hören komplett, wie in der Prüfung"],[45,"read","Lesen: Übungssatz 2 von g.a.s.t., 45 Minuten"],[30,"write","Schreiben: neue Aufgabe in 30 Minuten, dann KI-Feedback"],[30,"speak","Sprechen: alle 3 Teile mit Timer laut"],[90,"stats","Fehler ansehen: schwache Themen notieren"],[80,"words","Wörter wiederholen"]]],
+["2026-12-13","",[[60,"words","Wörter wiederholen + 30 neue"],[45,"gram","Grammatik: Passiv und zu + Infinitiv"],[45,"write","Schreiben mit Timer: „Urlaub beantragen“"],[45,"read","Lesen: schwächster Teil nochmal"],[45,"listen","Hören: schwächste Aufgaben"],[60,"speak","Sprechen Teil 3: Geburtstag für einen Freund"]]],
+["2026-12-14","",[[60,"words","Wörter: alle übrigen neuen Wörter"],[45,"gram","Grammatik: Mix (3 Runden)"],[45,"write","Schreiben mit Timer: „Arzttermin absagen“"],[45,"read","Lesen: alle Teile, Zeit messen"],[45,"listen","Hören: alle Aufgaben"],[60,"speak","Sprechen Teil 3: Kollegin im Krankenhaus + Teil 2: Feste"]]],
+["2026-12-15","",[[60,"words","Wörter wiederholen"],[45,"gram","Grammatik: Fehler wiederholen"],[45,"write","Schreiben: Redemittel auswendig, einen Brief neu schreiben"],[45,"read","Lesen: Fehler nochmal"],[45,"listen","Hören: alle Aufgaben"],[60,"speak","Sprechen: alle Teile, laut mit Timer"]]],
+["2026-12-16","Probeprüfung 2",[[25,"listen","Hören komplett"],[45,"read","Lesen: Übungssatz 1 noch einmal, 45 Minuten"],[30,"write","Schreiben: neue Aufgabe in 30 Minuten + KI-Feedback"],[30,"speak","Sprechen: alle 3 Teile laut mit Timer"],[90,"gram","Fehler aus Grammatik und Lesen wiederholen"],[80,"words","Wörter wiederholen"]]],
+["2026-12-17","Leichter Tag",[[45,"words","Wörter wiederholen (nur fällige)"],[30,"gram","Grammatik: Fehler wiederholen"],[30,"write","Redemittel für Briefe laut lesen"],[30,"speak","Vorstellung (Teil 1) noch zweimal laut"],[30,"listen","Hören: 3 Aufgaben zum Aufwärmen"],[15,"plan","Tasche packen: Ausweis, Einladung, Stift. Früh schlafen!"]]]];
+const AREA={words:"Wörter",gram:"Grammatik",write:"Schreiben",read:"Lesen",listen:"Hören",speak:"Sprechen",stats:"Fortschritt",plan:"Plan"};
+
+/* ---------- SHARED HELPERS ---------- */
+const GAST1="https://www.gast.de/fileadmin/gast.de/GAST/5_DTZ/PDF/gast_DTZ_UEbungssatz_1.pdf",GAST2="https://www.gast.de/fileadmin/gast.de/GAST/5_DTZ/PDF/gast_DTZ_UEbungssatz_2.pdf";
+const $=id=>document.getElementById(id);
+function speakLines(text){try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith("de"));
+  text.split("\n").filter(Boolean).forEach(l=>{const m=l.match(/^([AB]):\s*/),u=new SpeechSynthesisUtterance(l.replace(/^[AB]:\s*/,""));u.lang="de-DE";u.rate=.92;
+    if(m&&m[1]==="B"){u.pitch=.75;if(vs[1])u.voice=vs[1];else if(vs[0])u.voice=vs[0]}else{u.pitch=1.05;if(vs[0])u.voice=vs[0]}
+    speechSynthesis.speak(u)})}catch(e){}}
+function mkTimer(el,secs){let left=secs,iv=null;const r=()=>{const m=Math.floor(left/60),s=left%60;el.querySelector(".tt").textContent=m+":"+pad(s);el.classList.toggle("over",left<=0)};
+  el.innerHTML=`<span class="tt"></span><button class="mini" data-a="go">Start</button><button class="mini" data-a="rs">Zurück</button>`;r();
+  el.onclick=e=>{const a=e.target.dataset.a;if(a==="go"){if(iv){clearInterval(iv);iv=null;e.target.textContent="Weiter"}else{iv=setInterval(()=>{left--;r();if(left<=0){clearInterval(iv);iv=null}},1000);e.target.textContent="Pause"}}
+   if(a==="rs"){clearInterval(iv);iv=null;left=secs;r();el.querySelector('[data-a=go]').textContent="Start"}};}
+const fixed=o=>o.includes("richtig")?["richtig","falsch"]:o.includes("ja")?["ja","nein"]:o.includes("A")&&o.length===2?["A","B"]:shuffle(o);
+const wc=t=>(t.trim().match(/\S+/g)||[]).length;
+
+/* ---------- PLAN ---------- */
+function renderPlan(){
+  S.plan=S.plan||{};const d0=today();
+  const dayName=d=>{const [y,m,dd]=d.split("-").map(Number);return ["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(y,m-1,dd).getDay()]+" "+dd+"."+m+"."};
+  const cur=PL.find(p=>p[0]===d0)||(d0<PL[0][0]?PL[0]:null);
+  $("planHead").innerHTML=cur?`<b>Heute: ${dayName(cur[0])}</b>${cur[1]?" · "+esc(cur[1]):""} · etwa 5 Stunden`:(d0>="2026-12-18"?"<b>Prüfungstag. Viel Erfolg!</b>":"");
+  $("planList").innerHTML=PL.map(([d,lab,items])=>{const done=S.plan[d]||[],n=done.length,isT=cur&&cur[0]===d,past=d<d0;
+    return `<details class="pday${isT?" today":""}${past?" past":""}"${isT?" open":""}><summary><span class="pd">${dayName(d)}</span><span class="pl">${esc(lab)}</span><span class="pc">${n}/${items.length}</span></summary>
+    <ul>${items.map(([min,a,txt],i)=>`<li><label><input type="checkbox" data-d="${d}" data-i="${i}"${done.includes(i)?" checked":""}><span class="pm">${min} Min</span><span class="pa">${AREA[a]}</span><span class="px">${esc(txt)}</span></label>${a!=="plan"?`<button class="mini" data-go="${a}">Öffnen</button>`:""}</li>`).join("")}</ul></details>`}).join("");
+  $("planList").querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{const d=c.dataset.d,i=+c.dataset.i;S.plan[d]=S.plan[d]||[];
+    S.plan[d]=c.checked?[...new Set([...S.plan[d],i])]:S.plan[d].filter(x=>x!==i);persist();renderPlan()});
+  $("planList").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const v={words:"words",gram:"gram",write:"write",read:"read",listen:"listen",speak:"speak",stats:"stats"}[b.dataset.go];show(v);history.replaceState(null,"","#"+v);scrollTo(0,0)});
+}
+
+/* ---------- SCHREIBEN ---------- */
+let wCur=null,sampleFn=null;
+function renderWriteList(){
+  S.drafts=S.drafts||{};
+  $("wList").innerHTML=WT.map(t=>{const d=S.drafts[t.id]||"";return `<button class="tcard${wCur&&wCur.id===t.id?" sel":""}" data-id="${t.id}"><b>${esc(t.t)}</b><span>${esc(t.typ)} · an: ${esc(t.an)}</span><span class="st">${d?wc(d)+" Wörter geschrieben":"noch offen"}</span></button>`}).join("");
+  $("wList").querySelectorAll(".tcard").forEach(b=>b.onclick=()=>{wCur=WT.find(t=>t.id===b.dataset.id);renderWrite();$("wTask").scrollIntoView({behavior:"smooth",block:"start"})});
+}
+function renderWrite(){
+  renderWriteList();if(!wCur){wCur=WT[0];renderWriteList()}
+  const t=wCur,d=(S.drafts||{})[t.id]||"";
+  $("wTask").innerHTML=`<div class="q"><div class="meta"><span>Schreiben · 30 Minuten · ${esc(t.typ)}</span><span class="timer" id="wTimer"></span></div>
+   <h2 style="font-size:28px;margin:4px 0 10px">${esc(t.t)}</h2><p lang="de" style="margin:0 0 10px">${esc(t.sit)}</p>
+   <p style="margin:0 0 6px"><b>Schreiben Sie etwas zu allen vier Punkten:</b></p><ol class="lp">${t.lp.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ol>
+   <textarea id="wText" lang="de" spellcheck="false" placeholder="Ort, Datum&#10;&#10;Sehr geehrte …">${esc(d)}</textarea>
+   <div class="wbar"><span id="wCount"></span><span class="pill">Ziel: 80 bis 120 Wörter</span></div>
+   <div class="acts3"><button class="btn ghost" id="wChk">Checkliste</button><button class="btn show" style="grid-column:auto" id="wAI">KI-Feedback</button><button class="btn ghost" id="wMod">Musterbrief</button></div>
+   <div id="wOut"></div></div>`;
+  mkTimer($("wTimer"),1800);
+  const ta=$("wText"),cnt=()=>{$("wCount").textContent=wc(ta.value)+" Wörter"};cnt();
+  let tm=null;ta.oninput=()=>{cnt();clearTimeout(tm);tm=setTimeout(()=>{S.drafts[t.id]=ta.value;persist();renderWriteList()},800)};
+  $("wChk").onclick=()=>{const o=$("wOut");o.innerHTML=`<div class="expl on"><b>Prüfe deinen Brief:</b><ul class="chk">${CHECK.map((c,i)=>`<li><label><input type="checkbox"> ${esc(c)}${i===6?` (jetzt: ${wc(ta.value)})`:""}</label></li>`).join("")}</ul></div>`};
+  $("wMod").onclick=()=>{const o=$("wOut");o.innerHTML=`<div class="expl on"><b>Musterbrief</b> (so kann eine gute B1-Antwort aussehen):<pre class="letter" lang="de"></pre><button class="spk" id="wModSp">Anhören</button></div>`;o.querySelector("pre").textContent=t.m;$("wModSp").onclick=()=>speakLines(t.m.replace(/\n\n/g,"\n"))};
+  $("wAI").onclick=()=>aiFeedback(t,ta.value);
+  if(!sampleFn)$("wAI").title="Wird geladen …";
+}
+async function aiFeedback(t,txt){
+  const o=$("wOut");
+  if(wc(txt)<20){o.innerHTML=`<div class="expl on">Schreib zuerst deinen Brief (mindestens 20 Wörter), dann bekommst du Feedback.</div>`;return}
+  if(!sampleFn){o.innerHTML=`<div class="expl on">KI-Feedback ist hier gerade nicht verfügbar. Nutze die Checkliste und den Musterbrief.</div>`;return}
+  o.innerHTML=`<div class="expl on"><b>KI-Feedback</b><div class="fb" id="fb">Ich lese deinen Brief …</div></div>`;
+  const prompt=`Du bist ein freundlicher Prüfer für den DTZ (Deutsch-Test für Zuwanderer), Niveau B1. Ein Lerner hat diese Aufgabe bearbeitet (30 Minuten, Brief, Ziel etwa 80 bis 120 Wörter).
+
+AUFGABE: ${t.sit}
+LEITPUNKTE:
+${t.lp.map((x,i)=>(i+1)+". "+x).join("\n")}
+ART: ${t.typ} (Empfänger: ${t.an})
+
+BRIEF DES LERNERS:
+"""
+${txt}
+"""
+
+Gib Feedback in einfachem Deutsch (Niveau A2/B1). Schreib nach schwierigen Wörtern eine kurze englische Hilfe in Klammern. Kein Markdown, keine Tabellen, keine Sternchen. Benutze genau diese Überschriften:
+
+ERGEBNIS: geschätztes Niveau (A2 oder B1) und ein Satz, warum.
+LEITPUNKTE: für jeden der 4 Punkte eine Zeile mit "ja" oder "fehlt" und kurzem Kommentar.
+FORM: Anrede, Gruß und Stil (formell/informell) passend? Ein bis zwei Sätze.
+FEHLER: die 5 wichtigsten Fehler, je eine Zeile: falsch → richtig (kurze Regel).
+GUT GEMACHT: zwei Dinge, die gut sind.
+VERBESSERTER BRIEF: der ganze Brief korrigiert, auf B1-Niveau, mit den Ideen des Lerners.`;
+  try{const r=await sampleFn(prompt,{onText:({text})=>{const f=$("fb");if(f)f.textContent=text}});const f=$("fb");if(f)f.textContent=r.text;
+    S.wfb=(S.wfb||0)+1;bump("g");persist()}
+  catch(e){const f=$("fb");if(f)f.textContent=e&&e.code==="rate_limited"?"Zu viele Anfragen. Bitte warte eine Minute.":"Feedback ist gerade nicht möglich. Nutze die Checkliste und den Musterbrief."}
+}
+$("wRed").innerHTML=RED.map(([h,l])=>`<details class="red"><summary>${esc(h)}</summary><ul>${l.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ul></details>`).join("");
+
+/* ---------- LESEN ---------- */
+let lCur=LS[0],lAns={};
+function renderRead(){
+  S.lesen=S.lesen||{};
+  $("lChips").innerHTML=LS.map(s=>`<button class="chip" aria-pressed="${s===lCur}" data-id="${s.id}">${esc(s.t)}${S.lesen[s.id]!=null?` · ${S.lesen[s.id]}/${s.q.length}`:""}</button>`).join("");
+  $("lChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{lCur=LS.find(s=>s.id===b.dataset.id);lAns={};renderRead()});
+  const s=lCur;
+  if(!s._o)s._o=s.q.map(q=>fixed(q[1]));
+  $("lBody").innerHTML=`<p class="pill" style="margin:0 0 12px">${esc(s.intro)}</p>${s.text?`<pre class="letter src" lang="de"></pre>`:""}
+   <div class="lq">${s.q.map((q,i)=>{const a=lAns[i];return `<div class="q lit"><div class="s2" lang="de">${esc(q[0]).replace(/\n/g,"<br>")}</div>
+    <div class="opts">${s._o[i].map(o=>`<button class="opt${a!=null&&o===q[1][0]?" right":""}${a===o&&o!==q[1][0]?" wrong":""}" data-q="${i}" data-o="${esc(o)}"${a!=null?" disabled":""} lang="de">${esc(o)}</button>`).join("")}</div>
+    ${a!=null?`<div class="expl on">${a===q[1][0]?"<b>Richtig!</b> ":"<b>Leider falsch.</b> "}${esc(q[2])}</div>`:""}</div>`}).join("")}</div>
+   <div id="lRes"></div>`;
+  if(s.text)$("lBody").querySelector("pre").textContent=s.text;
+  $("lBody").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{lAns[+b.dataset.q]=b.dataset.o;const y=scrollY;
+    if(Object.keys(lAns).length===s.q.length){const sc=s.q.filter((q,i)=>lAns[i]===q[1][0]).length;S.lesen[s.id]=sc;bump("g");persist()}
+    renderRead();scrollTo(0,y);
+    if(Object.keys(lAns).length===s.q.length){const sc=S.lesen[s.id];$("lRes").innerHTML=`<div class="done"><h2>${sc} von ${s.q.length} richtig</h2><div class="acts" style="max-width:420px;margin:16px auto 0"><button class="btn show" id="lAgain">Nochmal</button></div></div>`;$("lAgain").onclick=()=>{lAns={};s._o=null;renderRead();scrollTo(0,0)}}});
+}
+
+/* ---------- HÖREN ---------- */
+let hi=0,hPlays=0,hPick=null,hOrder=shuffle(HR.map((_,i)=>i)),hScore=0,hDone=0;
+function renderListen(){
+  const it=HR[hOrder[hi%HR.length]];
+  if(!it._o)it._o=fixed(it.o);
+  const done=hPick!=null,ok=done&&hPick===it.o[0];
+  $("hBody").innerHTML=`<div class="q"><div class="meta"><span>${esc(it.c)}</span><span>Aufgabe ${hi%HR.length+1} / ${HR.length}</span></div>
+   <div class="play"><button class="bigplay" id="hPlay" aria-label="Abspielen"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+   <div><b>Hören</b><br><span class="pill">${hPlays===0?"In der Prüfung hörst du jeden Text 1- oder 2-mal.":hPlays===1?"1× gehört":"2× gehört"}</span></div></div>
+   <div class="s2" lang="de" style="margin-top:16px;font-weight:700">${esc(it.q)}</div>
+   <div class="opts">${it._o.map(o=>`<button class="opt${done&&o===it.o[0]?" right":""}${done&&hPick===o&&!ok?" wrong":""}" data-o="${esc(o)}"${done?" disabled":""} lang="de">${esc(o)}</button>`).join("")}</div>
+   ${done?`<div class="expl on"><b>${ok?"Richtig!":"Leider falsch."}</b> Hier ist der Text:<pre class="letter" lang="de" id="hTr"></pre></div><div class="acts"><button class="btn ghost" id="hRe">Nochmal hören</button><button class="btn show" style="grid-column:auto" id="hNext">Nächste Aufgabe</button></div>`:""}</div>
+   <p class="note">Die Stimme kommt von deinem iPad. Tipp: Lies zuerst die Frage, dann hör zu.</p>`;
+  $("hPlay").onclick=()=>{hPlays++;speakLines(it.a);renderListenPlays()};
+  $("hBody").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{hPick=b.dataset.o;hDone++;if(hPick===it.o[0])hScore++;S.hoeren=S.hoeren||{r:0,w:0};S.hoeren[hPick===it.o[0]?"r":"w"]++;bump("g");persist();renderListen()});
+  if(done){$("hTr").textContent=it.a;$("hRe").onclick=()=>speakLines(it.a);$("hNext").onclick=()=>{hi++;hPlays=0;hPick=null;speechSynthesis.cancel();renderListen()}}
+}
+function renderListenPlays(){const p=$("hBody").querySelector(".play .pill");if(p)p.textContent=hPlays===1?"1× gehört":hPlays+"× gehört"}
+
+/* ---------- BILDER FÜR SPRECHEN TEIL 2 ---------- */
+const SK=["#f2c9a0","#c68b59","#8d5524","#e0ac69","#ffdbac"];
+function P(x,y,c,o={}){const s=o.s||1,sk=SK[o.k||0],hair=o.h||"#3b2a20",legs=o.l||"#2f3e66";
+  const sit=o.sit;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+  ${sit?`<rect x="-12" y="-24" width="30" height="10" rx="5" fill="${legs}"/><rect x="10" y="-24" width="9" height="24" rx="4" fill="${legs}"/>`:`<rect x="-11" y="-30" width="9" height="30" rx="4" fill="${legs}"/><rect x="2" y="-30" width="9" height="30" rx="4" fill="${legs}"/>`}
+  <rect x="-15" y="${sit?-62:-68}" width="30" height="42" rx="13" fill="${c}"/>
+  <circle cx="0" cy="${sit?-75:-81}" r="12" fill="${sk}"/>
+  <path d="M-12 ${sit?-77:-83} a12 12 0 0 1 24 0 q-12 -6 -24 0z" fill="${hair}"/>
+  ${o.hat?`<rect x="-11" y="${sit?-98:-104}" width="22" height="14" rx="5" fill="#fff"/><ellipse cx="0" cy="${sit?-98:-104}" rx="14" ry="7" fill="#fff"/>`:""}
+  <path d="M-4 ${sit?-71:-77} q4 4 8 0" stroke="#5a3a2a" stroke-width="1.6" fill="none"/>
+  ${o.extra||""}</g>`}
+const PICS={
+"Einkaufen":`<rect width="400" height="250" fill="#cfe8ff"/><rect y="180" width="400" height="70" fill="#e6d3ad"/>
+ ${P(250,160,"#3a7d44",{k:1,s:.95})}
+ <rect x="170" y="70" width="190" height="12" fill="#7a4b2a"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${170+i*23.75}" y="40" width="23.75" height="32" fill="${i%2?"#fff":"#d33b3b"}"/>`).join("")}
+ <rect x="172" y="82" width="8" height="100" fill="#7a4b2a"/><rect x="350" y="82" width="8" height="100" fill="#7a4b2a"/>
+ <rect x="165" y="130" width="200" height="52" rx="4" fill="#a8693a"/><rect x="165" y="126" width="200" height="8" fill="#8a5530"/>
+ ${[[185,"#d6402b"],[205,"#d6402b"],[195,"#e2452f"],[240,"#f29b26"],[258,"#f29b26"],[249,"#f5a83a"],[295,"#7cb342"],[313,"#7cb342"],[304,"#8bc34a"],[340,"#d6402b"]].map(([x,c],i)=>`<circle cx="${x}" cy="${i%3==2?112:120}" r="9" fill="${c}"/>`).join("")}
+ ${P(95,215,"#b03a7a",{k:3,h:"#1e1e1e",s:1.15,extra:`<path d="M14 -40 l18 14 v22 h-22z" fill="#e8c26b"/><rect x="20" y="-34" width="8" height="8" rx="4" fill="#7cb342"/>`})}`,
+"Wohnen":`<rect width="400" height="250" fill="#d9ecff"/><rect y="200" width="400" height="50" fill="#9ccc65"/>
+ <rect x="250" y="80" width="130" height="125" fill="#f3e2c7"/><path d="M240 85 L315 35 L390 85z" fill="#b5483b"/><rect x="300" y="140" width="34" height="65" fill="#7a4b2a"/><rect x="265" y="100" width="26" height="26" fill="#bfe3ff" stroke="#fff" stroke-width="3"/><rect x="345" y="100" width="26" height="26" fill="#bfe3ff" stroke="#fff" stroke-width="3"/>
+ <rect x="20" y="110" width="110" height="80" rx="6" fill="#eeeeee"/><rect x="130" y="135" width="45" height="55" rx="6" fill="#dcdcdc"/><rect x="140" y="142" width="26" height="20" rx="3" fill="#bfe3ff"/><circle cx="55" cy="192" r="13" fill="#333"/><circle cx="150" cy="192" r="13" fill="#333"/><circle cx="55" cy="192" r="5" fill="#aaa"/><circle cx="150" cy="192" r="5" fill="#aaa"/>
+ ${[[60,165],[90,165],[75,140]].map(([x,y])=>`<rect x="${x}" y="${y}" width="28" height="24" fill="#c8955c"/><rect x="${x}" y="${y+10}" width="28" height="4" fill="#e8c88f"/>`).join("")}
+ ${P(205,218,"#2f6fb5",{k:2,s:1.1,extra:`<rect x="-20" y="-62" width="40" height="30" fill="#c8955c"/><rect x="-20" y="-50" width="40" height="5" fill="#e8c88f"/>`})}
+ ${P(245,218,"#d9534f",{k:2,s:.7,h:"#1e1e1e",extra:`<rect x="-12" y="-50" width="24" height="18" fill="#c8955c"/>`})}
+ ${P(280,218,"#8e44ad",{k:2,s:1.05,h:"#1e1e1e",extra:`<rect x="10" y="-52" width="22" height="20" fill="#c8955c"/>`})}
+ ${P(185,218,"#f0b429",{k:2,s:.6})}`,
+"Arbeit":`<rect width="400" height="250" fill="#f6d9a8"/><rect x="20" y="25" width="120" height="90" fill="#1b2349"/><circle cx="105" cy="55" r="14" fill="#f6f1c7"/><circle cx="112" cy="51" r="13" fill="#1b2349"/>${[[40,45],[60,80],[85,40],[50,100],[125,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join("")}<rect x="20" y="25" width="120" height="90" fill="none" stroke="#7a4b2a" stroke-width="6"/><rect x="77" y="25" width="6" height="90" fill="#7a4b2a"/>
+ <rect y="200" width="400" height="50" fill="#b07a4f"/>
+ <rect x="250" y="70" width="140" height="130" rx="10" fill="#8d8d8d"/><path d="M275 190 v-50 a45 45 0 0 1 90 0 v50z" fill="#3a2a22"/><path d="M285 190 v-45 a35 35 0 0 1 70 0 v45z" fill="#ff8f2a"/><path d="M295 190 v-38 a25 25 0 0 1 50 0 v38z" fill="#ffd45a"/>
+ <rect x="20" y="140" width="110" height="8" fill="#7a4b2a"/><rect x="20" y="180" width="110" height="8" fill="#7a4b2a"/>${[35,62,90,115].map(x=>`<ellipse cx="${x}" cy="132" rx="12" ry="8" fill="#c98a3d"/><ellipse cx="${x}" cy="172" rx="11" ry="7" fill="#d89b4a"/>`).join("")}
+ ${P(195,215,"#ffffff",{k:1,s:1.2,hat:1,l:"#555",extra:`<rect x="-15" y="-55" width="30" height="35" rx="4" fill="#e9e9e9"/><rect x="10" y="-60" width="46" height="6" rx="2" fill="#666"/>${[18,32,46].map(x=>`<ellipse cx="${x}" cy="-64" rx="7" ry="5" fill="#c98a3d"/>`).join("")}`})}`,
+"Freizeit mit Kindern":`<rect width="400" height="250" fill="#bde3ff"/><circle cx="350" cy="45" r="24" fill="#ffd43b"/><rect y="170" width="400" height="80" fill="#7cc35a"/>
+ <rect x="45" y="80" width="14" height="100" fill="#7a4b2a"/><circle cx="52" cy="70" r="42" fill="#3f9a45"/><circle cx="25" cy="95" r="26" fill="#3f9a45"/><circle cx="80" cy="95" r="28" fill="#4caf50"/>
+ <path d="M60 225 l70 -8 l20 22 l-72 8z" fill="#e85d75"/>${P(100,232,"#f0b429",{k:4,sit:1,h:"#c48a3a"})}
+ ${P(210,205,"#2f6fb5",{k:4,s:1.15,h:"#7a5230"})}${P(280,210,"#e74c3c",{k:4,s:.72,h:"#c48a3a"})}${P(330,212,"#8e44ad",{k:4,s:.65,h:"#7a5230"})}
+ <circle cx="252" cy="200" r="10" fill="#fff" stroke="#222" stroke-width="2"/><path d="M248 196 l4 -3 l4 3 l-1 5 h-6z" fill="#222"/>`,
+"Beim Arzt":`<rect width="400" height="250" fill="#e8f1ef"/><rect y="200" width="400" height="50" fill="#c9d6d3"/><rect x="0" y="120" width="400" height="6" fill="#b5c7c3"/>
+ <circle cx="200" cy="50" r="22" fill="#fff" stroke="#555" stroke-width="3"/><path d="M200 50 v-14 M200 50 h10" stroke="#333" stroke-width="3"/>
+ <rect x="330" y="70" width="55" height="130" fill="#9bb7d4"/><circle cx="375" cy="140" r="3" fill="#555"/><text x="357" y="95" font-size="12" text-anchor="middle" fill="#123" font-family="sans-serif">Praxis</text>
+ <rect x="20" y="160" width="20" height="40" fill="#b07a4f"/><circle cx="30" cy="145" r="20" fill="#4caf50"/>
+ ${[70,130,190,250].map(x=>`<rect x="${x-18}" y="172" width="40" height="8" rx="3" fill="#3d6f8f"/><rect x="${x-18}" y="140" width="6" height="40" fill="#3d6f8f"/><rect x="${x-16}" y="180" width="4" height="20" fill="#555"/><rect x="${x+16}" y="180" width="4" height="20" fill="#555"/>`).join("")}
+ ${P(70,195,"#7f8c8d",{k:0,sit:1,h:"#ccc",s:1.1})}
+ ${P(130,195,"#c0392b",{k:3,sit:1,h:"#1e1e1e",s:1.1,extra:`<rect x="-4" y="-58" width="26" height="20" fill="#f7f1e3" stroke="#999"/><rect x="0" y="-53" width="16" height="3" fill="#999"/><rect x="0" y="-47" width="12" height="3" fill="#999"/>`})}
+ ${P(250,195,"#2980b9",{k:1,sit:1,s:1.1,extra:`<path d="M-12 -46 h24" stroke="#fff" stroke-width="3"/>`})}`,
+"Feste feiern":`<rect width="400" height="250" fill="#5b2a4e"/><path d="M0 30 Q100 60 200 30 T400 30" stroke="#d9b36c" stroke-width="2" fill="none"/>${Array.from({length:12},(_,i)=>`<circle cx="${16+i*33}" cy="${36+((i%2)?6:0)+(i%4===1?6:0)}" r="5" fill="${["#ffd43b","#ff8fa3","#8fd3ff"][i%3]}"/>`).join("")}
+ ${[[60,"#e67e22",0],[115,"#16a085",2],[170,"#c0392b",1],[230,"#2980b9",3],[285,"#8e44ad",2],[340,"#f1c40f",4]].map(([x,c,k])=>P(x,180,c,{k,sit:1,h:k===4?"#c48a3a":"#1e1e1e"})).join("")}
+ <rect x="20" y="160" width="360" height="22" rx="4" fill="#f5f0e6"/><rect x="20" y="182" width="360" height="68" fill="#7a3d2a"/>
+ ${[60,115,170,230,285,340].map(x=>`<ellipse cx="${x}" cy="164" rx="16" ry="5" fill="#fff" stroke="#ddd"/>`).join("")}
+ <ellipse cx="200" cy="160" rx="30" ry="10" fill="#e0a040"/><ellipse cx="140" cy="160" rx="16" ry="7" fill="#7cb342"/><ellipse cx="258" cy="160" rx="16" ry="7" fill="#d6402b"/>`};
+const pic=t=>PICS[t]?`<svg class="pic" viewBox="0 0 400 250" role="img" aria-label="Bild zum Thema ${esc(t)}">${PICS[t]}</svg>`:"";
+
+/* ---------- SPRECHEN ---------- */
+let spT="1",spI=0;
+function renderSpeak(){
+  $("sChips").innerHTML=[["1","Teil 1: Über sich sprechen"],["2","Teil 2: Bild und Erfahrungen"],["3","Teil 3: Gemeinsam planen"]].map(([k,l])=>`<button class="chip" aria-pressed="${spT===k}" data-k="${k}">${l}</button>`).join("");
+  $("sChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{spT=b.dataset.k;spI=0;renderSpeak()});
+  const B=$("sBody");
+  if(spT==="1"){
+    B.innerHTML=`<div class="grid2"><div class="q"><div class="meta"><span>Teil 1 · etwa 2 Minuten pro Person</span><span class="timer" id="sTim"></span></div>
+     <h2 style="font-size:26px;margin:0 0 10px">Stellen Sie sich vor.</h2><ul class="lp">${SP1.fr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+     <p style="margin:14px 0 6px"><b>Deine Vorlage:</b> Schreib deine Antworten in die Lücken und lerne sie auswendig.</p><textarea id="sOwn" lang="de" spellcheck="false"></textarea>
+     <div class="acts"><button class="btn ghost" id="sOwnSp">Meinen Text anhören</button><button class="btn ghost" id="sTpl">Vorlage einfügen</button></div></div>
+     <div class="q"><h3 style="font-size:22px;margin-bottom:10px">Beispiel</h3><p lang="de" id="sEx"></p><button class="spk" id="sExSp">Anhören</button>
+     <h3 style="font-size:22px;margin:22px 0 10px">Mögliche Fragen vom Prüfer</h3><ul class="lp">${SP1.nf.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ul></div></div>`;
+    $("sEx").textContent=SP1.ex;mkTimer($("sTim"),120);
+    const o=$("sOwn");o.value=S.sp1||SP1.tpl;let tm;o.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.sp1=o.value;persist()},800)};
+    $("sTpl").onclick=()=>{o.value=SP1.tpl;S.sp1=o.value;persist()};$("sOwnSp").onclick=()=>speakLines(o.value.replace(/_+/g,""));$("sExSp").onclick=()=>speakLines(SP1.ex);
+    return}
+  const L=spT==="2"?SP2:SP3,it=L[spI%L.length];
+  B.innerHTML=`<div class="chips small">${L.map((x,i)=>`<button class="chip" aria-pressed="${i===spI}" data-i="${i}">${esc(x.t)}</button>`).join("")}</div>
+   <div class="grid2"><div class="q"><div class="meta"><span>${spT==="2"?"Teil 2 · etwa 3 Minuten":"Teil 3 · etwa 5 Minuten zu zweit"}</span><span class="timer" id="sTim"></span></div>
+   ${spT==="2"?`${pic(it.t)}<details class="red"><summary>Bild beschreiben: Hilfe</summary><p lang="de" style="margin:0 0 12px">${esc(it.b)}</p></details><ol class="lp">${it.f.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ol>`
+   :`<h2 style="font-size:26px;margin:0 0 8px">${esc(it.t)}</h2><p lang="de" style="margin:0 0 10px">${esc(it.s)}</p><div class="pts">${it.p.map(x=>`<span lang="de">${esc(x)}</span>`).join("")}</div>`}
+   <p class="note">Sprich laut, ohne zu lesen. Starte den Timer. Danach hörst du ein Beispiel.</p>
+   <details class="red" open><summary>Redemittel</summary><ul>${(spT==="2"?SPR2:SPR3).map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ul></details></div>
+   <div class="q"><h3 style="font-size:22px;margin-bottom:10px">Beispiel${spT==="3"?" (A und B)":""}</h3><details><summary class="mini" style="display:inline-block">Beispiel zeigen</summary><pre class="letter" lang="de" id="sMod"></pre></details><button class="spk" id="sModSp">Anhören</button></div></div>`;
+  B.querySelectorAll(".chips .chip").forEach(b=>b.onclick=()=>{spI=+b.dataset.i;renderSpeak()});
+  $("sMod").textContent=it.m;$("sModSp").onclick=()=>speakLines(spT==="2"?it.m.replace(/\. /g,".\n"):it.m);
+  mkTimer($("sTim"),spT==="2"?180:300);
+}
+
 /* ---------- START ---------- */
+{const hh=location.hash.slice(1);show(["plan","words","gram","write","read","listen","speak","stats"].includes(hh)?hh:"plan")}
 buildQueue();next();startG();
 note("Fortschritt wird auf diesem Gerät gespeichert.");
+(async()=>{try{if(window.claude&&claude.use){const sm=await claude.use("sample");if(sm)sampleFn=sm}}catch(e){}})();
 (async()=>{try{
   if(!window.claude||!claude.use)return;
   const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
@@ -658,6 +1176,7 @@ note("Fortschritt wird auf diesem Gerät gespeichert.");
   if(snap.exists){const r=snap.data();if(r&&(r.ts||0)>(S.ts||0)){S=Object.assign(blank(),JSON.parse(JSON.stringify(r)));try{localStorage.setItem("dtzb1",JSON.stringify(S))}catch(e){}buildQueue();next();drawChips();if(document.getElementById("v-stats").classList.contains("on"))renderStats()}}
   if(S.ts&&(!snap.exists||(snap.data().ts||0)<S.ts))flush();
   note("Fortschritt wird in deinem Konto gespeichert, auch für andere Geräte.");
+  if(document.getElementById("v-plan").classList.contains("on"))renderPlan();
 }catch(e){}})();
 }
 </script>

@@ -4,6 +4,17 @@ A small web app to practise for the **DTZ B1** German exam (Deutsch-Test für Zu
 
 The whole app is one file: `index.html`. It works in any modern browser (Safari, Chrome, Edge).
 
+## What's inside
+
+- **Plan:** a 12-day study plan (6 to 17 December, about 5 hours a day) with tick boxes, plus links to the official g.a.s.t. practice tests for the two mock exam days.
+- **Wörter:** 191 DTZ words. Pick the right German explanation out of four, or use flashcards. Missed words come back sooner.
+- **Grammatik:** 84 questions in 12 topics, with explanations and a round for repeating mistakes.
+- **Schreiben:** 8 DTZ letter tasks with the four points, a 30-minute timer, phrase lists, a checklist, a model letter and AI feedback.
+- **Lesen:** a directory sign, adverts, short texts and a letter with gaps.
+- **Hören:** 12 phone messages, announcements, conversations and opinions, read aloud by the device's German voice.
+- **Sprechen:** all three parts (introducing yourself, talking about a picture, planning together) with timers, phrases and spoken examples.
+- **Fortschritt:** progress by topic and study days.
+
 ## Open it on iPad or iPhone
 
 1. Open the app link in **Safari**:
