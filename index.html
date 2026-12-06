@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>DTZ B1 Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and encouraging
+   IDEA a Karteikasten (Leitner index-card box) and a school exercise book in fountain-pen blue
+   PICTURE the live card box: five compartments filling as words move forward, with the big card in front
+   COLOUR white paper, royal ink blue #1d3fbf, highlighter yellow #ffe14d accent, red for "nochmal"
+   TYPE Archivo 800 display + Atkinson Hyperlegible text
+   LAYOUT top bar with countdown and tabs; box strip; big card centred; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1430);--paper:light-dark(#f4f6fd,#161e44);--ink:light-dark(#141a33,#eef1ff);--mute:light-dark(#545b78,#aab2d6);--blue:light-dark(#1d3fbf,#8fa6ff);--blued:light-dark(#142d8a,#5d78f0);--hi:#ffe14d;--hiink:#2a2300;--ok:light-dark(#18794e,#5fd39a);--bad:light-dark(#c8322a,#ff8a80);--line:light-dark(#dde2f2,#2a3466)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+button,select{font:inherit;color:inherit}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 0}
+.top .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;max-width:1100px;margin:0 auto}
+.top h1{font-size:clamp(28px,4vw,40px);font-weight:800;color:#fff}
+.count{display:flex;align-items:baseline;gap:8px;background:var(--hi);color:var(--hiink);border-radius:10px;padding:6px 14px;font-weight:700}
+.count b{font:800 28px/1 Archivo,sans-serif}
+nav{display:flex;gap:4px;max-width:1100px;margin:14px auto 0;overflow-x:auto}
+nav button{background:transparent;border:0;color:#dfe6ff;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:700;min-height:48px;cursor:pointer;flex:none}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:22px max(5vw,16px) 60px}
+.view{display:none}.view.on{display:block}
+.box{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:22px}
+.slot{background:var(--paper);border:1.5px solid var(--line);border-radius:10px 10px 6px 6px;padding:10px 8px 8px;text-align:center;position:relative}
+.slot .fill{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--blue) 18%,transparent);border-radius:0 0 5px 5px;transition:height .4s}
+.slot span{position:relative;display:block}
+.slot .n{font:800 clamp(20px,3vw,28px)/1.1 Archivo,sans-serif}
+.slot .l{font-size:13px;color:var(--mute)}
+.slot.new{background:var(--hi);border-color:var(--hi);color:var(--hiink)}.slot.new .l{color:var(--hiink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:0 14px;min-height:42px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pill{font-size:15px;color:var(--mute)}
+.card{background:var(--bg);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--blue);min-height:300px;padding:28px clamp(18px,4vw,44px);display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;position:relative;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 34px;background-position:0 70px}
+.card .tag{position:absolute;top:14px;left:18px;font-size:14px;color:var(--mute);background:var(--bg);padding:0 6px}
+.card .bx{position:absolute;top:14px;right:18px;font-size:14px;color:var(--mute);background:var(--bg);padding:0 6px}
+.card .w{font:800 clamp(30px,5.5vw,52px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;background:var(--bg);display:inline-block;padding:0 8px;margin:0 auto}
+.card .ans{margin-top:18px;display:none}
+.card.flip .ans{display:block}
+.card .tr{font:700 clamp(20px,3vw,26px)/1.3 Archivo,sans-serif;color:var(--blue);background:var(--bg);display:inline-block;padding:0 6px}
+.card .ex{margin:12px auto 0;max-width:36em;font-size:18px;background:var(--bg);display:inline-block;padding:2px 8px}
+.card .hint{margin-top:16px;font-size:15px;color:var(--mute);background:var(--bg);display:inline-block;padding:0 6px;margin-inline:auto}
+.card.flip .hint{display:none}
+.spk{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;font-weight:700;margin:14px auto 0;display:inline-flex;align-items:center;gap:6px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.btn{min-height:56px;border-radius:14px;border:0;font-weight:700;font-size:18px;cursor:pointer;padding:0 16px}
+.btn:focus-visible,nav button:focus-visible,.opt:focus-visible,select:focus-visible,.seg button:focus-visible,.spk:focus-visible,.chip:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn.show{grid-column:1/-1;background:var(--blue);color:#fff}
+.btn.no{background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad);border:2px solid var(--bad)}
+.btn.yes{background:var(--ok);color:#fff}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.done{text-align:center;padding:40px 16px}
+.done h2{font-size:32px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--bg);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--blue);padding:24px clamp(18px,4vw,40px)}
+.q .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;margin-bottom:12px}
+.q .s{font:700 clamp(22px,3.4vw,32px)/1.3 Archivo,sans-serif;letter-spacing:-.01em}
+.gap{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--blue);text-align:center;color:var(--blue)}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{text-align:left;min-height:54px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:18px}
+.opt.right{background:color-mix(in srgb,var(--ok) 18%,var(--bg));border-color:var(--ok)}
+.opt.wrong{background:color-mix(in srgb,var(--bad) 16%,var(--bg));border-color:var(--bad)}
+.expl{margin-top:16px;padding:12px 16px;border-left:5px solid var(--hi);background:var(--paper);border-radius:0 10px 10px 0;display:none}
+.expl.on{display:block}
+.prog{height:8px;background:var(--line);border-radius:9px;margin-bottom:18px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.panel{border:1.5px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{font-size:24px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:28px}
+.stat{background:var(--paper);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:800 clamp(28px,4vw,40px)/1 Archivo,sans-serif;color:var(--blue)}
+.stat span{font-size:15px;color:var(--mute)}
+.hrow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.hrow .t{height:14px;background:var(--line);border-radius:8px;overflow:hidden}.hrow .t i{display:block;height:100%;background:var(--blue)}
+.hrow .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{aspect-ratio:1;border-radius:8px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;border:1.5px solid transparent}
+.day b{font-size:16px}
+.day.today{border-color:var(--blue)}
+.day.exam{background:var(--hi);color:var(--hiink)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.save{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.box{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:260px}.hrow{grid-template-columns:7.5em minmax(0,1fr) 3.2em}nav button{padding:12px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <h1>DTZ B1 Trainer</h1>
+    <div class="count"><b id="cdN">12</b><span id="cdL">Tage bis zur Prüfung am 18.12.</span></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="t-words" aria-selected="true" data-v="words">Wörter</button>
+    <button role="tab" id="t-gram" aria-selected="false" data-v="gram">Grammatik</button>
+    <button role="tab" id="t-stats" aria-selected="false" data-v="stats">Fortschritt</button>
+  </nav>
+</header>
+<main>
+  <section class="view on" id="v-words">
+    <div class="box" id="box"></div>
+    <div class="bar">
+      <div class="grp">
+        <select id="topic" aria-label="Thema"></select>
+        <div class="seg" role="group" aria-label="Übungsart" id="modes">
+          <button data-m="quiz" aria-pressed="true">Bedeutung wählen</button>
+          <button data-m="de" aria-pressed="false">Karte DE → EN</button>
+          <button data-m="en" aria-pressed="false">Karte EN → DE</button>
+        </div>
+      </div>
+      <span class="pill" id="left"></span>
+    </div>
+    <div id="cardWrap"></div>
+  </section>
+
+  <section class="view" id="v-gram">
+    <div class="chips" id="gchips"></div>
+    <div class="prog"><i id="gprog" style="width:0"></i></div>
+    <div id="gWrap"></div>
+  </section>
+
+  <section class="view" id="v-stats">
+    <div class="stats" id="stats"></div>
+    <div class="grid2">
+      <div class="panel"><h2>Wörter nach Thema</h2><div id="topicBars"></div><p class="note">Ein Wort gilt als gelernt ab Fach 3, also nach drei richtigen Antworten an verschiedenen Tagen.</p></div>
+      <div class="panel"><h2>Grammatik: Trefferquote</h2><div id="gramBars"></div><p class="note">Unter 70 %? Dieses Thema öfter üben.</p></div>
+    </div>
+    <div class="panel" style="margin-top:28px"><h2>Deine Lerntage bis zur Prüfung</h2><div class="days" id="days"></div></div>
+    <p class="save" id="saveNote"></p>
+  </section>
+</main>
+
+<script>
+{
+/* ---------- DATA ---------- */
+const VOC={
+"Arbeit":`der Arbeitsvertrag|employment contract|Ich habe den Arbeitsvertrag gestern unterschrieben.|Ein Papier, in dem die Regeln für Ihre Arbeit stehen.
+die Bewerbung|job application|Ich schicke meine Bewerbung per E-Mail.|Die Unterlagen, die man an eine Firma schickt, wenn man Arbeit sucht.
+sich bewerben (um)|to apply (for)|Ich bewerbe mich um eine Stelle als Koch.|Man fragt schriftlich bei einer Firma nach einer Arbeitsstelle.
+das Vorstellungsgespräch|job interview|Morgen habe ich ein Vorstellungsgespräch.|Ein Gespräch mit der Firma, bevor sie Sie vielleicht einstellt.
+der Lebenslauf|CV, résumé|Bitte schicken Sie uns Ihren Lebenslauf.|Eine Liste mit Ihrer Schule, Ausbildung und Ihren Arbeitsstellen.
+die Stelle|position, job|Die Stelle ist ab sofort frei.|Ein Arbeitsplatz in einer Firma.
+die Teilzeit|part-time|Ich arbeite in Teilzeit, 20 Stunden pro Woche.|Man arbeitet weniger Stunden als normal.
+die Vollzeit|full-time|Sie sucht eine Arbeit in Vollzeit.|Man arbeitet die normalen Stunden, etwa 40 pro Woche.
+das Gehalt / der Lohn|salary / wage|Das Gehalt kommt am Monatsende.|Das Geld, das man jeden Monat für die Arbeit bekommt.
+die Überstunde|overtime hour|Letzte Woche habe ich fünf Überstunden gemacht.|Eine Stunde, die man mehr arbeitet als geplant.
+der Kollege / die Kollegin|colleague|Meine Kollegin hilft mir oft.|Eine Person, die mit Ihnen in derselben Firma arbeitet.
+der Chef / die Chefin|boss|Ich muss mit meinem Chef sprechen.|Die Person, die in der Firma oder Abteilung bestimmt.
+die Schicht|shift|Diese Woche habe ich Frühschicht.|Eine feste Arbeitszeit, zum Beispiel früh, spät oder nachts.
+kündigen|to quit, to give notice|Er hat seine Arbeit gekündigt.|Man beendet den Vertrag mit der Firma.
+die Kündigung|notice of termination|Die Kündigung muss schriftlich sein.|Ein Brief, der sagt: Der Arbeitsvertrag ist zu Ende.
+der Urlaub|holiday, leave|Ich möchte im August Urlaub nehmen.|Freie Tage, an denen man nicht arbeiten muss.
+die Krankmeldung|sick note to the employer|Ich schicke die Krankmeldung an die Firma.|Ein Papier für die Firma: Man ist krank und kann nicht arbeiten.
+die Ausbildung|vocational training|Sie macht eine Ausbildung als Pflegerin.|Man lernt einen Beruf in einer Firma und in der Berufsschule.
+die Erfahrung|experience|Ich habe drei Jahre Erfahrung im Verkauf.|Was man schon gemacht und dabei gelernt hat.
+arbeitslos|unemployed|Er ist seit zwei Monaten arbeitslos.|Man hat keine Arbeit.
+die Agentur für Arbeit|employment agency|Ich habe einen Termin bei der Agentur für Arbeit.|Ein Amt, das bei der Suche nach Arbeit hilft.
+der Arbeitgeber|employer|Der Arbeitgeber zahlt die Hälfte der Versicherung.|Die Firma oder Person, die Ihnen Lohn zahlt.
+der Arbeitnehmer|employee|Arbeitnehmer haben ein Recht auf Urlaub.|Eine Person, die für eine Firma arbeitet und Lohn bekommt.
+die Probezeit|probation period|Die Probezeit dauert sechs Monate.|Die erste Zeit in einer neuen Arbeit, in der man getestet wird.
+verdienen|to earn|Wie viel verdienst du im Monat?|Geld für seine Arbeit bekommen.
+die Steuer|tax|Vom Lohn werden Steuern abgezogen.|Geld, das man an den Staat zahlen muss.
+die Besprechung|meeting|Die Besprechung beginnt um neun Uhr.|Ein Treffen bei der Arbeit, bei dem man über etwas spricht.`,
+"Wohnen":`die Miete|rent|Die Miete beträgt 650 Euro warm.|Das Geld, das man jeden Monat für die Wohnung zahlt.
+die Nebenkosten (Pl.)|utility costs|Die Nebenkosten sind sehr hoch.|Kosten für Wasser, Heizung und Müll, zusätzlich zur Miete.
+die Kaution|deposit|Die Kaution beträgt drei Monatsmieten.|Geld, das man am Anfang zahlt und beim Auszug zurückbekommt.
+der Vermieter / die Vermieterin|landlord / landlady|Ich rufe den Vermieter wegen der Heizung an.|Die Person, der die Wohnung gehört und die sie vermietet.
+der Mieter / die Mieterin|tenant|Die Mieter treffen sich im Hof.|Eine Person, die in einer Wohnung wohnt und Miete zahlt.
+der Mietvertrag|rental contract|Der Mietvertrag gilt ab dem 1. Mai.|Ein Vertrag zwischen der Person, die wohnt, und der Person, der die Wohnung gehört.
+der Nachbar / die Nachbarin|neighbour|Meine Nachbarin ist sehr nett.|Eine Person, die direkt neben Ihnen wohnt.
+die Hausordnung|house rules|Laut Hausordnung ist ab 22 Uhr Ruhe.|Die Regeln für alle Bewohner in einem Haus.
+der Hausmeister|caretaker|Der Hausmeister repariert das Licht im Treppenhaus.|Eine Person, die im Haus kleine Sachen repariert und sauber macht.
+das Treppenhaus|stairwell|Im Treppenhaus dürfen keine Fahrräder stehen.|Der Teil im Haus mit den Treppen zu den Wohnungen.
+die Heizung|heating|Die Heizung funktioniert nicht.|Sie macht die Wohnung im Winter warm.
+kaputt|broken|Die Waschmaschine ist schon wieder kaputt.|Etwas funktioniert nicht mehr.
+reparieren|to repair|Können Sie das Fenster bitte reparieren?|Etwas Kaputtes wieder in Ordnung bringen.
+umziehen|to move house|Wir ziehen nächsten Monat nach Köln um.|Man verlässt seine Wohnung und wohnt dann in einer anderen.
+der Umzug|move (house)|Für den Umzug brauchen wir einen Transporter.|Der Wechsel von einer Wohnung in eine neue.
+einziehen|to move in|Wann können wir einziehen?|Zum ersten Mal in eine neue Wohnung kommen und dort wohnen.
+der Müll|rubbish, trash|Den Müll bringe ich jeden Abend raus.|Sachen, die man nicht mehr braucht und wegwirft.
+den Müll trennen|to sort the rubbish|In Deutschland muss man den Müll trennen.|Papier, Plastik, Glas und Bio in verschiedene Tonnen werfen.
+der Lärm|noise|Der Lärm von oben stört mich.|Laute Geräusche, die stören.
+sich beschweren (über)|to complain (about)|Ich möchte mich über den Lärm beschweren.|Sagen oder schreiben, dass man mit etwas nicht zufrieden ist.
+die Anzeige|advert|Ich habe Ihre Anzeige im Internet gesehen.|Ein kurzer Text in der Zeitung oder im Internet, zum Beispiel für eine Wohnung.
+möbliert|furnished|Das Zimmer ist möbliert.|Mit Möbeln, zum Beispiel mit Bett, Tisch und Schrank.
+der Schaden|damage|Bitte melden Sie den Schaden sofort.|Etwas ist kaputt gegangen, zum Beispiel durch Wasser.
+der Schlüssel|key|Ich habe meinen Schlüssel verloren.|Damit schließt man die Tür auf.
+die Wohngemeinschaft (WG)|shared flat|Er wohnt in einer WG mit drei Studenten.|Mehrere Personen teilen sich eine Wohnung.`,
+"Gesundheit":`der Termin|appointment|Ich brauche einen Termin beim Arzt.|Eine feste Zeit, zu der man jemanden trifft, zum Beispiel beim Arzt.
+einen Termin vereinbaren|to make an appointment|Können wir einen Termin für Montag vereinbaren?|Mit jemandem einen Tag und eine Uhrzeit festlegen.
+die Arztpraxis|doctor's practice|Die Arztpraxis ist am Mittwochnachmittag geschlossen.|Der Ort, an dem ein Arzt arbeitet und Patienten behandelt.
+der Hausarzt / die Hausärztin|family doctor|Zuerst gehen Sie zum Hausarzt.|Der Arzt, zu dem man normalerweise zuerst geht.
+die Überweisung (zum Facharzt)|referral (to a specialist)|Für den Facharzt brauchen Sie eine Überweisung.|Ein Papier vom Hausarzt, damit man zu einem Spezialisten gehen kann.
+das Rezept|prescription|Der Arzt gibt mir ein Rezept für Tabletten.|Ein Papier vom Arzt, mit dem man Medikamente bekommt.
+die Apotheke|pharmacy|Die Tabletten bekommen Sie in der Apotheke.|Ein Geschäft, in dem man Medikamente kauft.
+die Krankenversicherung|health insurance|Jeder in Deutschland braucht eine Krankenversicherung.|Sie bezahlt den Arzt und das Krankenhaus.
+die Versichertenkarte|health insurance card|Bitte bringen Sie Ihre Versichertenkarte mit.|Eine Karte, die man beim Arzt zeigen muss.
+Schmerzen haben|to be in pain|Ich habe seit gestern Bauchschmerzen.|Etwas am Körper tut weh.
+das Fieber|fever|Mein Sohn hat hohes Fieber.|Die Körpertemperatur ist zu hoch, zum Beispiel 39 Grad.
+die Erkältung|cold|Ich habe eine starke Erkältung.|Man hat Schnupfen, Husten und Halsschmerzen.
+der Notfall|emergency|Im Notfall rufen Sie die 112 an.|Eine gefährliche Situation, in der man sofort Hilfe braucht.
+die Notaufnahme|emergency room|Wir sind nachts in die Notaufnahme gefahren.|Der Teil im Krankenhaus für Notfälle, Tag und Nacht offen.
+das Krankenhaus|hospital|Sie liegt seit drei Tagen im Krankenhaus.|Ein großes Haus, in dem kranke Menschen bleiben und behandelt werden.
+die Untersuchung|examination, check-up|Die Untersuchung dauert etwa eine Stunde.|Der Arzt prüft genau, was man hat.
+untersuchen|to examine|Die Ärztin untersucht das Kind.|Genau prüfen, ob jemand gesund oder krank ist.
+die Wartezeit|waiting time|Die Wartezeit beträgt etwa 30 Minuten.|Die Zeit, die man warten muss.
+gesund|healthy|Obst und Gemüse sind gesund.|Nicht krank.
+sich ausruhen|to rest|Sie sollten sich ein paar Tage ausruhen.|Nichts tun und wieder Kraft bekommen.
+der Zahnarzt / die Zahnärztin|dentist|Ich habe morgen einen Termin beim Zahnarzt.|Ein Arzt für die Zähne.
+absagen|to cancel|Leider muss ich den Termin absagen.|Sagen, dass man zu einem Termin nicht kommt.
+verschieben|to postpone|Kann ich den Termin auf Freitag verschieben?|Einen Termin auf einen anderen Tag oder eine andere Zeit legen.
+die Nebenwirkung|side effect|Das Medikament hat kaum Nebenwirkungen.|Ein Problem, das ein Medikament zusätzlich machen kann.`,
+"Ämter":`das Amt / die Behörde|public office / authority|Ich muss morgen zum Amt.|Ein Büro vom Staat oder von der Stadt.
+das Bürgeramt|citizens' office|Im Bürgeramt melde ich meine neue Adresse an.|Hier meldet man seine Adresse an und beantragt einen Ausweis.
+sich anmelden|to register|Nach dem Umzug muss man sich innerhalb von zwei Wochen anmelden.|Dem Amt die neue Adresse mitteilen.
+das Formular|form|Bitte füllen Sie dieses Formular aus.|Ein Papier mit Fragen, die man beantworten muss.
+ausfüllen|to fill in|Ich fülle den Antrag zu Hause aus.|Die Lücken in einem Formular beschreiben.
+der Antrag|application|Ich möchte einen Antrag auf Kindergeld stellen.|Ein Formular, mit dem man etwas vom Amt haben möchte.
+beantragen|to apply for|Ich habe einen neuen Pass beantragt.|Offiziell um etwas bitten, zum Beispiel um einen Pass.
+die Unterschrift|signature|Hier fehlt noch Ihre Unterschrift.|Der Name, den man mit der Hand schreibt.
+unterschreiben|to sign|Bitte unterschreiben Sie unten rechts.|Seinen Namen unter ein Dokument schreiben.
+der Ausweis|ID card|Bitte zeigen Sie Ihren Ausweis.|Eine Karte, die zeigt, wer man ist.
+der Reisepass|passport|Mein Reisepass ist abgelaufen.|Ein Dokument, das man für Reisen ins Ausland braucht.
+die Aufenthaltserlaubnis|residence permit|Meine Aufenthaltserlaubnis muss verlängert werden.|Ein Dokument, das zeigt: Man darf in Deutschland leben.
+verlängern|to extend, renew|Ich möchte mein Visum verlängern.|Etwas länger gültig machen.
+die Unterlagen (Pl.)|documents|Bringen Sie bitte alle Unterlagen mit.|Alle Papiere und Dokumente, die man für eine Sache braucht.
+die Bescheinigung|certificate, confirmation|Ich brauche eine Bescheinigung vom Arbeitgeber.|Ein Papier, das etwas offiziell bestätigt.
+die Frist|deadline|Die Frist endet am 31. März.|Der letzte Tag, bis wann man etwas machen muss.
+die Gebühr|fee|Die Gebühr für den Ausweis beträgt 37 Euro.|Geld, das man für eine Leistung vom Amt zahlt.
+das Jobcenter|job centre|Das Jobcenter hat meinen Antrag bewilligt.|Ein Amt, das Arbeitslosen Geld gibt und bei der Arbeitssuche hilft.
+die Ausländerbehörde|immigration office|Ich habe einen Termin bei der Ausländerbehörde.|Ein Amt für Visum und Aufenthaltserlaubnis.
+der Integrationskurs|integration course|Im Integrationskurs lerne ich Deutsch.|Ein Kurs mit Deutsch und Informationen über das Leben in Deutschland.
+das Kindergeld|child benefit|Das Kindergeld kommt jeden Monat.|Geld vom Staat für Eltern mit Kindern.
+die Wartenummer|queue ticket|Ziehen Sie bitte eine Wartenummer.|Eine Nummer, die zeigt, wann man dran ist.
+zuständig|responsible (for)|Wer ist für meinen Antrag zuständig?|Diese Person oder dieses Amt muss sich um die Sache kümmern.
+der Bescheid|official decision letter|Ich habe den Bescheid per Post bekommen.|Ein Brief vom Amt mit einer Entscheidung.`,
+"Kinder & Schule":`die Kita / der Kindergarten|day care / nursery|Meine Tochter geht seit Mai in die Kita.|Ein Ort, an dem kleine Kinder tagsüber betreut werden.
+der Kitaplatz|day-care place|Es ist schwer, einen Kitaplatz zu finden.|Ein Platz für ein Kind in einer Kita.
+die Grundschule|primary school|Mein Sohn kommt im Herbst in die Grundschule.|Die Schule für Kinder von etwa 6 bis 10 Jahren.
+der Elternabend|parents' evening|Am Donnerstag ist Elternabend.|Ein Treffen von Eltern und Lehrern in der Schule.
+das Zeugnis|school report|Im Juli bekommen die Kinder ihr Zeugnis.|Ein Papier mit den Noten am Ende des Schuljahres.
+die Hausaufgaben (Pl.)|homework|Ich helfe meinem Sohn bei den Hausaufgaben.|Aufgaben, die Schüler zu Hause machen.
+der Lehrer / die Lehrerin|teacher|Die Lehrerin hat mich angerufen.|Eine Person, die in der Schule unterrichtet.
+der Klassenlehrer / die Klassenlehrerin|class teacher|Ich möchte mit der Klassenlehrerin sprechen.|Die Person, die für eine ganze Klasse verantwortlich ist.
+die Klassenfahrt|class trip|Die Klassenfahrt kostet 150 Euro.|Eine Reise der ganzen Klasse mit den Lehrern.
+die Entschuldigung|excuse note; apology|Ich schreibe eine Entschuldigung für die Schule.|Ein Brief an die Schule, warum das Kind gefehlt hat.
+abholen|to pick up|Ich hole die Kinder um 16 Uhr ab.|Zu einem Ort gehen und jemanden mitnehmen.
+betreuen|to look after|Die Großeltern betreuen die Kinder am Wochenende.|Auf jemanden aufpassen und für ihn sorgen.
+der Babysitter / die Babysitterin|babysitter|Wir suchen eine Babysitterin für Freitagabend.|Eine Person, die auf Kinder aufpasst, wenn die Eltern weg sind.
+erziehen|to bring up (children)|Es ist nicht leicht, Kinder zu erziehen.|Kindern zeigen, wie man sich richtig verhält.
+die Ferien (Pl.)|school holidays|In den Ferien fahren wir zu meinen Eltern.|Die freie Zeit, in der keine Schule ist.
+die Note|grade, mark|Sie hat in Mathe eine gute Note bekommen.|Eine Zahl von 1 bis 6, die zeigt, wie gut man in der Schule ist.`,
+"Einkaufen":`das Angebot|special offer|Diese Woche sind Äpfel im Angebot.|Etwas ist für kurze Zeit billiger.
+der Preis|price|Der Preis ist mir zu hoch.|Wie viel etwas kostet.
+günstig|cheap, good value|Im Supermarkt ist das Obst günstiger.|Es kostet nicht viel.
+der Kassenbon / die Quittung|receipt|Bitte heben Sie den Kassenbon auf.|Ein kleines Papier von der Kasse, das zeigt, was man bezahlt hat.
+umtauschen|to exchange|Kann ich die Hose umtauschen?|Eine Sache zurückbringen und eine andere dafür bekommen.
+zurückgeben|to return (an item)|Ich möchte das Handy zurückgeben.|Eine gekaufte Sache zurückbringen und das Geld zurückbekommen.
+die Garantie|warranty|Das Gerät hat zwei Jahre Garantie.|Wenn das Gerät kaputt geht, repariert der Händler es kostenlos.
+die Reklamation|complaint about a product|Ich habe eine Reklamation wegen der Lieferung.|Man sagt dem Geschäft, dass eine Ware Fehler hat.
+die Lieferung|delivery|Die Lieferung ist leider nicht angekommen.|Die Ware, die zu Ihnen nach Hause gebracht wird.
+liefern|to deliver|Wir liefern innerhalb von drei Tagen.|Ware zum Kunden bringen.
+bestellen|to order|Ich habe die Schuhe online bestellt.|Sagen, dass man etwas kaufen möchte, zum Beispiel im Internet.
+die Bestellung|order|Ich möchte meine Bestellung stornieren.|Die Sachen, die man gekauft hat und die noch kommen.
+stornieren|to cancel (an order)|Bitte stornieren Sie den Auftrag.|Eine Bestellung oder Buchung rückgängig machen.
+die Rechnung|bill, invoice|Die Rechnung liegt im Paket.|Ein Papier, auf dem steht, wie viel man bezahlen muss.
+bar bezahlen|to pay in cash|Kann ich bar bezahlen?|Mit Münzen und Scheinen bezahlen, nicht mit Karte.
+die Größe|size|Haben Sie diese Jacke in Größe M?|Zum Beispiel S, M oder L bei Kleidung.
+der Rabatt|discount|Heute gibt es 20 Prozent Rabatt.|Man muss weniger als den normalen Preis zahlen.
+die Öffnungszeiten (Pl.)|opening hours|Wie sind die Öffnungszeiten am Samstag?|Die Zeiten, in denen ein Geschäft offen ist.
+der Flohmarkt|flea market|Am Sonntag gehen wir auf den Flohmarkt.|Ein Markt, auf dem man alte, gebrauchte Sachen kauft.`,
+"Bank & Post":`das Konto|bank account|Ich möchte ein Konto eröffnen.|Bei der Bank: Dort liegt Ihr Geld.
+ein Konto eröffnen|to open an account|Für die Arbeit muss ich ein Konto eröffnen.|Bei einer Bank ein neues Konto bekommen.
+überweisen|to transfer money|Ich überweise die Miete am Monatsanfang.|Geld von einem Konto auf ein anderes schicken.
+die Überweisung (Bank)|bank transfer|Die Überweisung dauert einen Tag.|Ein Auftrag an die Bank, Geld an eine andere Person zu schicken.
+der Dauerauftrag|standing order|Die Miete zahle ich per Dauerauftrag.|Die Bank zahlt jeden Monat automatisch denselben Betrag.
+Geld abheben|to withdraw money|Ich hebe am Automaten Geld ab.|Geld am Automaten oder bei der Bank vom Konto holen.
+die Geheimzahl|PIN|Ich habe meine Geheimzahl vergessen.|Eine geheime Nummer für Ihre Bankkarte.
+das Paket|parcel|Ich hole das Paket bei der Post ab.|Eine Schachtel, die man mit der Post schickt.
+der Briefkasten|letterbox|Im Briefkasten liegt ein Brief vom Amt.|Hier kommen die Briefe an.
+der Absender|sender|Der Absender steht oben links.|Die Person, die einen Brief schickt.
+der Empfänger|recipient|Schreiben Sie den Empfänger deutlich.|Die Person, die einen Brief bekommt.
+der Vertrag|contract|Mein Handyvertrag läuft noch ein Jahr.|Ein Papier mit Regeln, das zwei Seiten unterschreiben.
+der Anrufbeantworter|answering machine|Bitte sprechen Sie auf den Anrufbeantworter.|Er nimmt eine Nachricht auf, wenn niemand ans Telefon geht.
+zurückrufen|to call back|Ich rufe Sie morgen zurück.|Jemanden anrufen, der vorher angerufen hat.
+erreichen|to reach (someone)|Ich habe Sie leider nicht erreicht.|Mit jemandem am Telefon sprechen können.
+die Nachricht|message|Ich habe Ihre Nachricht bekommen.|Eine kurze Information, zum Beispiel per SMS oder am Telefon.`,
+"Verkehr & Reisen":`die Fahrkarte|ticket|Die Fahrkarte kaufe ich am Automaten.|Ein Papier, mit dem man Bus oder Zug fahren darf.
+die Monatskarte|monthly pass|Mit der Monatskarte fahre ich günstiger.|Eine Fahrkarte für einen ganzen Monat.
+die Verspätung|delay|Der Zug hat 20 Minuten Verspätung.|Der Zug oder Bus kommt später als geplant.
+ausfallen|to be cancelled|Der Bus fällt heute aus.|Etwas findet nicht statt, zum Beispiel ein Zug fährt nicht.
+umsteigen|to change (trains, buses)|In Frankfurt müssen Sie umsteigen.|Aus einem Zug oder Bus aussteigen und in einen anderen einsteigen.
+der Anschluss|connection|Ich habe meinen Anschluss verpasst.|Der nächste Zug oder Bus, den man nach dem Umsteigen nimmt.
+verpassen|to miss|Ich habe den Bus verpasst.|Zu spät kommen, sodass der Bus oder Zug schon weg ist.
+das Gleis|platform, track|Der Zug fährt von Gleis 4 ab.|Hier hält der Zug im Bahnhof.
+die Haltestelle|stop|Steigen Sie an der nächsten Haltestelle aus.|Hier hält der Bus oder die Straßenbahn.
+der Führerschein|driving licence|Ich mache gerade den Führerschein.|Ein Dokument, das zeigt: Man darf Auto fahren.
+der Stau|traffic jam|Wegen eines Staus komme ich zu spät.|Viele Autos stehen auf der Straße und kommen nicht weiter.
+die Durchsage|announcement|Achtung, eine Durchsage für alle Fahrgäste.|Eine Information über Lautsprecher, zum Beispiel im Bahnhof.
+der Fahrgast|passenger|Alle Fahrgäste müssen hier aussteigen.|Eine Person, die im Bus oder Zug mitfährt.
+die Umleitung|diversion|Wegen einer Baustelle gibt es eine Umleitung.|Ein anderer Weg, weil die normale Straße gesperrt ist.
+die Unterkunft|accommodation|Wir suchen eine günstige Unterkunft.|Ein Ort zum Schlafen auf einer Reise, zum Beispiel ein Hotel.
+buchen|to book|Ich habe das Hotel online gebucht.|Ein Hotel oder eine Reise fest reservieren.`,
+"Freizeit & Alltag":`der Verein|club|Mein Sohn spielt Fußball im Verein.|Eine Gruppe von Menschen mit einem gemeinsamen Hobby, zum Beispiel Sport.
+das Mitglied|member|Ich bin seit einem Jahr Mitglied im Sportverein.|Eine Person, die zu einem Verein oder einer Gruppe gehört.
+die Veranstaltung|event|Die Veranstaltung beginnt um 19 Uhr.|Ein Ereignis wie ein Konzert, ein Fest oder ein Vortrag.
+teilnehmen (an)|to take part (in)|Ich nehme an einem Kochkurs teil.|Bei etwas mitmachen.
+die Anmeldung|registration|Die Anmeldung ist bis Freitag möglich.|Man sagt vorher, dass man mitmachen möchte.
+das Ehrenamt|volunteer work|Sie arbeitet ehrenamtlich im Altenheim.|Eine Arbeit ohne Geld, um anderen Menschen zu helfen.
+sich interessieren (für)|to be interested (in)|Ich interessiere mich für Musik.|Etwas spannend finden und mehr darüber wissen wollen.
+sich freuen (auf)|to look forward (to)|Ich freue mich auf das Wochenende.|Man denkt mit Freude an etwas, das noch kommt.
+sich freuen (über)|to be happy (about)|Ich habe mich über dein Geschenk gefreut.|Man ist froh über etwas, das schon passiert ist.
+vorschlagen|to suggest|Ich schlage vor, dass wir um 10 Uhr anfangen.|Eine Idee sagen, was man machen könnte.
+der Vorschlag|suggestion|Das ist ein guter Vorschlag!|Eine Idee, was man machen könnte.
+einverstanden|agreed|Bist du damit einverstanden?|Man sagt Ja zu einer Idee.
+die Meinung|opinion|Meiner Meinung nach ist das zu teuer.|Was man über etwas denkt.
+der Vorteil|advantage|Ein Vorteil ist, dass es billig ist.|Etwas Gutes an einer Sache.
+der Nachteil|disadvantage|Der Nachteil ist der lange Weg.|Etwas Schlechtes an einer Sache.
+sich entscheiden|to decide|Ich kann mich nicht entscheiden.|Aus mehreren Möglichkeiten eine wählen.
+leider|unfortunately|Leider kann ich nicht kommen.|Das sagt man, wenn etwas schade ist.
+dringend|urgent(ly)|Ich brauche dringend einen Termin.|Sehr wichtig, es muss schnell passieren.
+pünktlich|on time|Bitte seien Sie pünktlich.|Genau zur richtigen Zeit, nicht zu spät.
+die Möglichkeit|possibility|Gibt es die Möglichkeit, später zu kommen?|Eine Chance, etwas zu tun.
+erledigen|to get done, deal with|Ich muss heute noch viel erledigen.|Eine Aufgabe fertig machen.
+sich kümmern (um)|to take care (of)|Wer kümmert sich um den Hund?|Für jemanden oder etwas sorgen.
+sich verabreden|to arrange to meet|Wir haben uns für Samstag verabredet.|Mit jemandem eine Zeit und einen Ort zum Treffen ausmachen.
+die Einladung|invitation|Vielen Dank für die Einladung!|Man bittet jemanden, zu einem Fest oder Essen zu kommen.`};
+const CARDS=[];
+for(const t in VOC)for(const line of VOC[t].split("\n")){const [de,en,ex,df]=line.split("|");CARDS.push({id:de,t,de,en,ex,df})}
+
+const GR={
+"Perfekt":[
+["Gestern ___ ich lange gearbeitet.",["habe","bin","hat"],"arbeiten forms the Perfekt with haben: ich habe gearbeitet."],
+["Wir ___ letztes Jahr nach Berlin gezogen.",["sind","haben","ist"],"Verbs of movement from A to B (ziehen, fahren, gehen) use sein: wir sind gezogen."],
+["Meine Tochter ___ heute um 6 Uhr aufgestanden.",["ist","hat","war"],"aufstehen is a change of state, so it uses sein."],
+["Ich habe den Brief schon ___.",["geschrieben","geschreibt","schriebt"],"schreiben is irregular: geschrieben."],
+["Der Zug ist pünktlich ___.",["angekommen","geankommen","ankommt"],"Separable verbs put ge- in the middle: an-ge-kommen."],
+["Hast du die Rechnung schon ___?",["bezahlt","gebezahlt","bezahlen"],"Verbs starting with be-, ver-, er-, ent- get no ge-: bezahlt."],
+["Ich habe meinen Schlüssel ___.",["verloren","geverloren","verliert"],"verlieren → verloren (no ge- because of ver-)."],
+["Er hat mich gestern ___.",["angerufen","angeruft","geanruft"],"anrufen → angerufen (separable, irregular)."],
+["Wo ___ du im Urlaub gewesen?",["bist","hast","warst"],"sein forms the Perfekt with sein: du bist gewesen."]],
+"Präteritum":[
+["Gestern ___ ich krank.",["war","bin","wäre"],"In speaking and writing, sein is mostly used in the Präteritum: ich war."],
+["Letzte Woche ___ wir keine Zeit.",["hatten","haben","hätten"],"haben in the Präteritum: wir hatten."],
+["Ich ___ gestern länger arbeiten.",["musste","muss","müsste"],"Modal verbs in the past: müssen → musste (no umlaut)."],
+["Als Kind ___ ich gut schwimmen.",["konnte","kann","könnte"],"können → konnte (no umlaut in the Präteritum)."],
+["Wir ___ ins Kino gehen, aber es hat geregnet.",["wollten","wollen","wöllten"],"wollen → wollten."],
+["___ du gestern auch beim Elternabend?",["Warst","Wärst","Bist"],"Past question with sein: Warst du …?"],
+["Mein Sohn ___ nicht in die Schule gehen, er hatte Fieber.",["durfte","darf","dürfte"],"dürfen → durfte (no umlaut in the Präteritum)."]],
+"Nebensätze":[
+["Ich kann nicht kommen, weil ___.",["ich arbeiten muss","ich muss arbeiten","muss ich arbeiten"],"weil sends the conjugated verb to the end of the clause."],
+["Ich hoffe, dass ___.",["Sie mir helfen können","Sie können mir helfen","können Sie mir helfen"],"dass sends the verb to the end."],
+["___ ich Zeit habe, besuche ich dich.",["Wenn","Als","Ob"],"wenn = if / whenever (condition or repeated)."],
+["___ ich nach Deutschland kam, konnte ich kein Deutsch.",["Als","Wenn","Wann"],"als = when, for one single time in the past."],
+["Er geht zur Arbeit, ___ er Fieber hat.",["obwohl","weil","deshalb"],"obwohl = although (a contrast)."],
+["Können Sie mir sagen, ___ der Kurs morgen stattfindet?",["ob","dass","wenn"],"ob = whether, for an indirect yes/no question."],
+["Weißt du, wann ___?",["der Bus kommt","kommt der Bus","der Bus kommen"],"Indirect questions (wann, wo, wie …) also put the verb at the end."],
+["Ich lerne Deutsch, ___ ich eine bessere Arbeit finde.",["damit","weil","obwohl"],"damit = so that (a goal)."]],
+"Konnektoren":[
+["Ich bin krank. Deshalb ___ zur Arbeit.",["gehe ich nicht","ich gehe nicht","ich nicht gehe"],"deshalb takes position 1, so the verb comes next and the subject after it."],
+["Es regnet. Trotzdem ___ spazieren.",["gehen wir","wir gehen","wir gehen nicht"],"trotzdem = nevertheless. Verb in position 2."],
+["Der Bus hatte Verspätung, ___ bin ich zu spät gekommen.",["deshalb","weil","obwohl"],"After the comma the verb follows directly, so you need deshalb (a consequence)."],
+["Ich gehe früh ins Bett, ___ ich bin sehr müde.",["denn","deshalb","weil"],"denn = because, with normal word order (verb in position 2)."],
+["Beeil dich, ___ verpassen wir den Zug!",["sonst","trotzdem","denn"],"sonst = otherwise."],
+["Die Wohnung ist schön, ___ sie ist zu teuer.",["aber","deshalb","weil"],"aber = but, with normal word order."],
+["Ich hatte keine Zeit, ___ habe ich nicht angerufen.",["deswegen","trotzdem","denn"],"deswegen = deshalb = that's why."]],
+"Akkusativ & Dativ":[
+["Ich gebe ___ Lehrerin die Entschuldigung.",["der","die","den"],"geben + Dativ for the person (wem?): der Lehrerin."],
+["Kannst du ___ helfen?",["mir","mich","ich"],"helfen always takes the Dativ: mir."],
+["Ich habe ___ neuen Kollegen kennengelernt.",["einen","einem","ein"],"kennenlernen + Akkusativ; masculine: einen."],
+["Das Buch gehört ___ Bruder.",["meinem","meinen","mein"],"gehören + Dativ: meinem Bruder."],
+["Ich fahre mit ___ Bus zur Arbeit.",["dem","den","der"],"mit always takes the Dativ: mit dem Bus."],
+["Wir gehen ohne ___ Kinder ins Kino.",["die","den","der"],"ohne always takes the Akkusativ; plural: die Kinder."],
+["Das Geschenk ist für ___ Mutter.",["meine","meiner","meinem"],"für always takes the Akkusativ: für meine Mutter."],
+["Nach ___ Arbeit gehe ich einkaufen.",["der","die","dem"],"nach always takes the Dativ: nach der Arbeit."]],
+"Wo? / Wohin?":[
+["Ich stelle die Flasche auf ___ Tisch.",["den","dem","der"],"Wohin? (movement) → Akkusativ: auf den Tisch."],
+["Die Flasche steht auf ___ Tisch.",["dem","den","der"],"Wo? (position) → Dativ: auf dem Tisch."],
+["Wir hängen das Bild an ___ Wand.",["die","der","den"],"Wohin? → Akkusativ; feminine: an die Wand."],
+["Das Bild hängt an ___ Wand.",["der","die","den"],"Wo? → Dativ; feminine: an der Wand."],
+["Ich bringe das Fahrrad in ___ Keller.",["den","dem","der"],"Wohin? → Akkusativ: in den Keller."],
+["Ich lege das Baby in ___ Bett.",["das","dem","den"],"Wohin? → Akkusativ; neuter: in das (ins) Bett."],
+["Wir treffen uns vor ___ Kino.",["dem","das","den"],"Wo? → Dativ; neuter: vor dem Kino."]],
+"Adjektivendungen":[
+["Ich suche eine ___ Wohnung.",["günstige","günstigen","günstiger"],"eine + feminine noun in the Akkusativ: -e."],
+["Wir haben einen ___ Garten.",["großen","großer","große"],"einen + masculine noun in the Akkusativ: -en."],
+["Das ist ein ___ Vorschlag.",["guter","guten","gute"],"ein + masculine noun in the Nominativ: -er."],
+["Ich wohne in einem ___ Haus.",["alten","altes","alte"],"After einem (Dativ) the ending is always -en."],
+["Die ___ Nachbarin hilft mir oft.",["nette","netten","netter"],"die + singular noun in the Nominativ: -e."],
+["Mit dem ___ Zug fahre ich nach Hause.",["letzten","letzte","letzter"],"After dem (Dativ) the ending is always -en."],
+["Ich trinke gern ___ Kaffee.",["heißen","heißer","heißes"],"No article, masculine, Akkusativ: -en."]],
+"Konjunktiv II":[
+["___ Sie mir bitte helfen?",["Könnten","Konnten","Kannten"],"Polite request: Könnten Sie …?"],
+["Ich ___ gern einen Termin am Montag.",["hätte","hatte","habe"],"Polite wish: Ich hätte gern …"],
+["Wenn ich mehr Zeit ___, würde ich mehr lernen.",["hätte","habe","hatte"],"Unreal condition: wenn ich … hätte."],
+["An deiner Stelle ___ ich zum Arzt gehen.",["würde","wurde","werde"],"Advice: An deiner Stelle würde ich …"],
+["Du ___ mehr Wasser trinken.",["solltest","sollst","solltet"],"Advice: du solltest …"],
+["Wenn ich reich ___, würde ich ein Haus kaufen.",["wäre","war","bin"],"Unreal condition with sein: wäre."],
+["___ es möglich, den Termin zu verschieben?",["Wäre","War","Würde"],"Very polite: Wäre es möglich, …? Great for letters."]],
+"Relativsätze":[
+["Das ist der Mann, ___ neben mir wohnt.",["der","den","dem"],"Masculine subject of the relative clause → der."],
+["Das ist die Frau, ___ ich gestern getroffen habe.",["die","der","den"],"treffen + Akkusativ; feminine → die."],
+["Der Kollege, ___ ich geholfen habe, ist neu.",["dem","den","der"],"helfen + Dativ; masculine → dem."],
+["Das Kind, ___ Fahrrad kaputt ist, weint.",["dessen","deren","das"],"Possession (whose), masculine or neuter → dessen."],
+["Die Wohnung, in ___ wir wohnen, ist klein.",["der","die","dem"],"in + Dativ (wo?), feminine → der."],
+["Die Kurse, ___ am Abend stattfinden, sind voll.",["die","den","denen"],"Plural subject → die."]],
+"Verben + Präposition":[
+["Ich warte ___ den Bus.",["auf","für","an"],"warten auf + Akkusativ."],
+["Ich denke oft ___ meine Familie.",["an","über","von"],"denken an + Akkusativ."],
+["Sie hat sich ___ die laute Musik beschwert.",["über","auf","für"],"sich beschweren über + Akkusativ."],
+["Ich interessiere mich ___ Politik.",["für","an","über"],"sich interessieren für + Akkusativ."],
+["Wir freuen uns ___ die Ferien.",["auf","an","um"],"sich freuen auf = to look forward to something in the future."],
+["Kannst du dich ___ den Hund kümmern?",["um","für","auf"],"sich kümmern um + Akkusativ."],
+["Ich habe Angst ___ der Prüfung.",["vor","für","von"],"Angst haben vor + Dativ."],
+["Er bittet seinen Chef ___ einen freien Tag.",["um","für","nach"],"bitten um + Akkusativ."]],
+"Passiv":[
+["Die Briefe ___ jeden Tag um 10 Uhr gebracht.",["werden","wird","sind"],"Passive: werden + Partizip II; plural → werden."],
+["Das Formular muss bis Freitag ausgefüllt ___.",["werden","wird","worden"],"With a modal verb: muss … ausgefüllt werden."],
+["Hier ___ nicht geraucht.",["wird","werden","ist"],"Impersonal passive: Hier wird nicht geraucht."],
+["Die Heizung ___ gestern repariert.",["wurde","wird","würde"],"Past passive: wurde + Partizip II."]],
+"zu + Infinitiv":[
+["Ich habe keine Lust, heute ___.",["zu kochen","kochen","kochen zu"],"After Lust haben: zu + infinitive."],
+["Es ist wichtig, pünktlich ___.",["zu sein","sein","zu ist"],"Es ist wichtig, … zu …"],
+["Vergiss nicht, den Müll ___.",["rauszubringen","zu rausbringen","rausbringen"],"Separable verbs put zu in the middle: raus-zu-bringen."],
+["Ich muss heute ___.",["arbeiten","zu arbeiten","arbeite"],"After modal verbs (müssen, können …) there is no zu."]]};
+const GTOP=Object.keys(GR);
+const GQ=[];GTOP.forEach(t=>GR[t].forEach((q,i)=>GQ.push({id:t+"#"+i,t,s:q[0],o:q[1],e:q[2]})));
+
+/* ---------- STATE ---------- */
+const EXAM=new Date(2026,11,18);
+const IV=[0,0,1,2,4,7];
+const NEW_PER_DAY=30;
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return ymd(new Date(y,m-1,d+n))};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blank=()=>({v:1,c:{},g:{},wrong:[],days:{},nw:{},ts:0});
+let S=blank();
+try{const raw=localStorage.getItem("dtzb1");if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+
+let dbRef=null,saving=false,again=false,timer=null;
+const note=t=>{document.getElementById("saveNote").textContent=t};
+function persist(){
+  S.ts=Date.now();
+  try{localStorage.setItem("dtzb1",JSON.stringify(S))}catch(e){}
+  clearTimeout(timer);timer=setTimeout(flush,1500);
+}
+async function flush(){
+  if(!dbRef)return;
+  if(saving){again=true;return}
+  saving=true;
+  try{await dbRef.set(JSON.parse(JSON.stringify(S)));note("Fortschritt gespeichert in deinem Konto.")}
+  catch(e){note("Speichern im Konto gerade nicht möglich. Dein Fortschritt bleibt auf diesem Gerät.")}
+  saving=false;if(again){again=false;flush()}
+}
+const bump=(k)=>{const d=today();S.days[d]=S.days[d]||{w:0,g:0};S.days[d][k]++};
+
+/* ---------- COUNTDOWN ---------- */
+{const [y,m,d]=today().split("-").map(Number);const n=Math.round((EXAM-new Date(y,m-1,d))/864e5);
+ document.getElementById("cdN").textContent=Math.max(n,0);
+ document.getElementById("cdL").textContent=n===1?"Tag bis zur Prüfung am 18.12.":n<=0?"Prüfungstag. Viel Erfolg!":"Tage bis zur Prüfung am 18.12."}
+
+/* ---------- TABS ---------- */
+const tabs=[...document.querySelectorAll("nav button")];
+function show(v){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+ if(v==="stats")renderStats();}
+tabs.forEach(b=>b.addEventListener("click",()=>{show(b.dataset.v);history.replaceState(null,"","#"+b.dataset.v)}));
+const h=location.hash.slice(1);if(["words","gram","stats"].includes(h))show(h);
+
+/* ---------- SPEECH ---------- */
+const clean=s=>s.replace(/\(.*?\)/g,"").replace(/ \/ /g,", ");
+function speak(text){try{const u=new SpeechSynthesisUtterance(clean(text));u.lang="de-DE";u.rate=.9;
+ const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("de"));if(v)u.voice=v;
+ speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- WORDS ---------- */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const topicSel=document.getElementById("topic");
+topicSel.innerHTML='<option value="">Alle Themen</option>'+Object.keys(VOC).map(t=>`<option>${esc(t)}</option>`).join("");
+let dir="quiz",queue=[],cur=null,flipped=false,qOpts=[],picked=-1;
+const modeBtns=[...document.querySelectorAll("#modes button")];
+function setDir(d){dir=d;modeBtns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===d));flipped=false;picked=-1;if(cur&&d==="quiz")makeOpts();drawCard()}
+modeBtns.forEach(b=>b.onclick=()=>setDir(b.dataset.m));
+topicSel.onchange=()=>{buildQueue();next()};
+
+const STOP=new Set(["der","die","das","den","ein","einen","sich","für","um","auf","über","an","haben","geld","bar"]);
+const words=c=>c.de.toLowerCase().replace(/\(.*?\)/g," ").split(/[\s\/,]+/).filter(w=>w.length>=4&&!STOP.has(w));
+const related=(a,b)=>{const A=words(a),B=words(b);if(/umz/.test(A.join())&&/umz/.test(B.join()))return true;
+  return A.some(x=>B.some(y=>x.includes(y)||y.includes(x)||x.slice(0,5)===y.slice(0,5)))};
+function makeOpts(){
+  const own=words(cur).map(w=>w.slice(0,6)),hint=c=>own.some(w=>c.df.toLowerCase().includes(w));
+  const same=CARDS.filter(c=>c!==cur&&c.t===cur.t&&!related(c,cur)&&!hint(c));
+  const other=CARDS.filter(c=>c.t!==cur.t&&!related(c,cur)&&!hint(c));
+  const pick=shuffle(same).slice(0,3);
+  while(pick.length<3)pick.push(shuffle(other)[0]);
+  qOpts=shuffle([cur,...pick]);picked=-1;
+}
+function newLeft(){return Math.max(0,NEW_PER_DAY-(S.nw[today()]||0))}
+function buildQueue(){
+  const t=topicSel.value,d=today();
+  const pool=CARDS.filter(c=>!t||c.t===t);
+  const due=pool.filter(c=>S.c[c.id]&&S.c[c.id].due<=d).sort((a,b)=>S.c[a.id].b-S.c[b.id].b);
+  const fresh=pool.filter(c=>!S.c[c.id]).slice(0,newLeft());
+  queue=[...due,...fresh];
+}
+function next(){cur=queue.shift()||null;flipped=false;picked=-1;if(cur)makeOpts();drawCard();drawBox()}
+function drawBox(){
+  const n=[0,0,0,0,0,0];CARDS.forEach(c=>{const s=S.c[c.id];n[s?s.b:0]++});
+  const max=Math.max(1,...n.slice(1));
+  const names=["Neu","Fach 1","Fach 2","Fach 3","Fach 4","Fach 5"];
+  const sub=["noch nicht gesehen","heute nochmal","morgen","in 2 Tagen","in 4 Tagen","gelernt"];
+  document.getElementById("box").innerHTML=n.map((v,i)=>`<div class="slot${i?"":" new"}" title="${sub[i]}">${i?`<div class="fill" style="height:${Math.round(v/max*100)}%"></div>`:""}<span class="n">${v}</span><span class="l">${names[i]}</span></div>`).join("");
+  const left=queue.length+(cur?1:0);
+  document.getElementById("left").textContent=left?`Heute noch ${left} Karten · ${newLeft()} neue übrig`:"";
+}
+function drawCard(){
+  const w=document.getElementById("cardWrap");
+  if(!cur){
+    const tomorrow=CARDS.filter(c=>S.c[c.id]&&S.c[c.id].due<=addDays(today(),1)).length;
+    w.innerHTML=`<div class="done"><h2>Fertig für heute!</h2><p>Alle fälligen Karten sind gelernt. Morgen warten ${tomorrow} Karten auf dich.</p><div class="acts" style="max-width:520px;margin:20px auto 0"><button class="btn ghost" id="more">10 neue Wörter extra</button><button class="btn show" style="grid-column:auto" id="toG">Grammatik üben</button></div></div>`;
+    document.getElementById("more").onclick=()=>{S.nw[today()]=(S.nw[today()]||0)-10;persist();buildQueue();next()};
+    document.getElementById("toG").onclick=()=>show("gram");
+    return;}
+  const s=S.c[cur.id];
+  if(dir==="quiz"){
+    const done=picked>=0,ok=done&&qOpts[picked]===cur;
+    w.innerHTML=`<div class="q"><div class="meta"><span>${esc(cur.t)}</span><span>${s?"Fach "+s.b:"neu"}</span></div>
+     <div class="s" lang="de" style="font-size:clamp(28px,5vw,46px)">${esc(cur.de)}</div>
+     <button class="spk" id="spk1" style="margin:12px 0 0">Anhören</button>
+     <p class="pill" style="margin:16px 0 0">Was bedeutet das Wort? Wähle die richtige Erklärung.</p>
+     <div class="opts">${qOpts.map((o,i)=>`<button class="opt${done&&o===cur?" right":""}${done&&i===picked&&o!==cur?" wrong":""}" data-i="${i}" lang="de"${done?" disabled":""}>${esc(o.df)}</button>`).join("")}</div>
+     <div class="expl${done?" on":""}">${done?`<b>${ok?"Richtig!":"Leider falsch."}</b> <span lang="de">${esc(cur.de)}</span> = ${esc(cur.en)}<br><span lang="de">${esc(cur.ex)}</span> <button class="spk" id="spk2" style="margin:8px 0 0;min-height:36px">Beispiel anhören</button>`:""}</div>
+     ${done?`<div class="acts"><button class="btn show" id="gonext">Weiter</button></div>`:""}</div>`;
+    document.getElementById("spk1").onclick=()=>speak(cur.de);
+    if(done){document.getElementById("spk2").onclick=()=>speak(cur.ex);const g=document.getElementById("gonext");g.onclick=()=>grade(ok);g.focus()}
+    else w.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{picked=+b.dataset.i;drawCard();if(qOpts[picked]===cur)speak(cur.de)});
+    return;}
+  const front=dir==="de"?cur.de:cur.en,back=dir==="de"?cur.en:cur.de;
+  w.innerHTML=`<div class="card${flipped?" flip":""}" id="card" tabindex="0" aria-live="polite">
+    <span class="tag">${esc(cur.t)}</span><span class="bx">${s?"Fach "+s.b:"neu"}</span>
+    <div><span class="w" lang="${dir}">${esc(front)}</span></div>
+    ${dir==="de"?`<div><button class="spk" id="spk1" aria-label="Vorlesen">Anhören</button></div>`:""}
+    <div class="hint">Tippen zum Umdrehen</div>
+    <div class="ans"><div><span class="tr">${esc(back)}</span></div><div><span class="ex" lang="de">${esc(cur.df)}</span></div><div><span class="ex" lang="de">${esc(cur.ex)}</span></div>
+    <div><button class="spk" id="spk2" aria-label="Beispiel vorlesen">Beispiel anhören</button></div></div></div>
+    <div class="acts">${flipped?`<button class="btn no" id="no">Nochmal</button><button class="btn yes" id="yes">Gewusst</button>`:`<button class="btn show" id="flip">Antwort zeigen</button>`}</div>`;
+  const c=document.getElementById("card");
+  c.onclick=e=>{if(e.target.closest(".spk"))return;if(!flipped)flip()};
+  const s1=document.getElementById("spk1");if(s1)s1.onclick=()=>speak(cur.de);
+  document.getElementById("spk2").onclick=()=>speak(cur.ex);
+  if(flipped){document.getElementById("no").onclick=()=>grade(false);document.getElementById("yes").onclick=()=>grade(true)}
+  else document.getElementById("flip").onclick=flip;
+}
+function flip(){flipped=true;drawCard();if(dir==="en")speak(cur.de)}
+function grade(ok){
+  const d=today(),s=S.c[cur.id];
+  if(!s){S.nw[d]=(S.nw[d]||0)+1}
+  const b=ok?Math.min((s?s.b:0)+1,5):1;
+  S.c[cur.id]={b,due:addDays(d,IV[b])};
+  if(!ok)queue.splice(Math.min(queue.length,4),0,cur);
+  bump("w");persist();next();
+}
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("v-words").classList.contains("on")||!cur||e.target.tagName==="SELECT")return;
+  if(dir==="quiz"){if(picked<0&&/^[1-4]$/.test(e.key)){picked=+e.key-1;drawCard()}return}
+  if(e.key===" "&&!flipped){e.preventDefault();flip()}
+  else if(flipped&&(e.key==="1"||e.key==="ArrowLeft"))grade(false);
+  else if(flipped&&(e.key==="2"||e.key==="ArrowRight"))grade(true);
+});
+
+/* ---------- GRAMMAR ---------- */
+let gTopic="Mix",gSet=[],gi=0,gScore=0,gDone=false;
+const chips=["Mix","Fehler wiederholen",...GTOP];
+function drawChips(){document.getElementById("gchips").innerHTML=chips.map(c=>`<button class="chip" aria-pressed="${c===gTopic}" data-c="${esc(c)}">${esc(c)}${c==="Fehler wiederholen"?` (${S.wrong.length})`:""}</button>`).join("");
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{gTopic=b.dataset.c;startG()})}
+function startG(){
+  let pool=gTopic==="Mix"?GQ:gTopic==="Fehler wiederholen"?GQ.filter(q=>S.wrong.includes(q.id)):GQ.filter(q=>q.t===gTopic);
+  gSet=shuffle(pool).slice(0,10).map(q=>({...q,opts:shuffle(q.o)}));gi=0;gScore=0;drawChips();drawQ();
+}
+function drawQ(){
+  const w=document.getElementById("gWrap");
+  document.getElementById("gprog").style.width=(gSet.length?gi/gSet.length*100:0)+"%";
+  if(!gSet.length){w.innerHTML=`<div class="done"><h2>Keine Fehler zum Wiederholen</h2><p>Super! Wähle ein Thema oben.</p></div>`;return}
+  if(gi>=gSet.length){
+    w.innerHTML=`<div class="done"><h2>${gScore} von ${gSet.length} richtig</h2><p>${gScore/gSet.length>=.8?"Sehr gut!":"Übe dieses Thema noch einmal. Die Fehler findest du unter „Fehler wiederholen“."}</p><div class="acts" style="max-width:420px;margin:20px auto 0"><button class="btn show" id="again">Neue Runde</button></div></div>`;
+    document.getElementById("again").onclick=startG;drawChips();return}
+  const q=gSet[gi],parts=q.s.split("___");
+  w.innerHTML=`<div class="q"><div class="meta"><span>${esc(q.t)}</span><span>${gi+1} / ${gSet.length}</span></div>
+   <div class="s" lang="de">${esc(parts[0])}<span class="gap" id="gap">?</span>${esc(parts[1]||"")}</div>
+   <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" lang="de">${esc(o)}</button>`).join("")}</div>
+   <div class="expl" id="expl"></div>
+   <div class="acts" id="gnext" style="display:none"><button class="btn show" id="gn">Weiter</button></div></div>`;
+  w.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  const q=gSet[gi],pick=q.opts[i],right=q.o[0],ok=pick===right;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const o=q.opts[+b.dataset.i];if(o===right)b.classList.add("right");else if(+b.dataset.i===i)b.classList.add("wrong")});
+  const gap=document.getElementById("gap");gap.textContent=right;
+  const ex=document.getElementById("expl");ex.classList.add("on");ex.innerHTML=`<b>${ok?"Richtig!":"Leider falsch."}</b> ${esc(q.e)}`;
+  S.g[q.t]=S.g[q.t]||{r:0,w:0};S.g[q.t][ok?"r":"w"]++;
+  if(ok){gScore++;S.wrong=S.wrong.filter(x=>x!==q.id)}else if(!S.wrong.includes(q.id))S.wrong.push(q.id);
+  bump("g");persist();
+  speak(q.s.replace("___",right));
+  document.getElementById("gnext").style.display="grid";
+  const n=document.getElementById("gn");n.onclick=()=>{gi++;drawQ()};n.focus();
+}
+
+/* ---------- STATS ---------- */
+function renderStats(){
+  const learned=CARDS.filter(c=>S.c[c.id]&&S.c[c.id].b>=3).length;
+  const seen=Object.keys(S.c).length;
+  let gr=0,gw=0;for(const t in S.g){gr+=S.g[t].r;gw+=S.g[t].w}
+  const td=S.days[today()]||{w:0,g:0};
+  let streak=0;for(let d=today();S.days[d];d=addDays(d,-1))streak++;
+  document.getElementById("stats").innerHTML=[
+    [learned+" / "+CARDS.length,"Wörter gelernt (ab Fach 3)"],[seen,"Wörter schon gesehen"],
+    [gr+gw?Math.round(gr/(gr+gw)*100)+" %":"–","Grammatik richtig"],[td.w+td.g,"Antworten heute"],[streak,streak===1?"Lerntag in Folge":"Lerntage in Folge"]
+  ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  document.getElementById("topicBars").innerHTML=Object.keys(VOC).map(t=>{const all=CARDS.filter(c=>c.t===t),l=all.filter(c=>S.c[c.id]&&S.c[c.id].b>=3).length;
+    return `<div class="hrow"><span>${esc(t)}</span><span class="t"><i style="width:${l/all.length*100}%"></i></span><span class="v">${l}/${all.length}</span></div>`}).join("");
+  document.getElementById("gramBars").innerHTML=GTOP.map(t=>{const g=S.g[t],n=g?g.r+g.w:0,p=n?Math.round(g.r/n*100):0;
+    return `<div class="hrow"><span>${esc(t)}</span><span class="t"><i style="width:${p}%;${n&&p<70?"background:var(--bad)":""}"></i></span><span class="v">${n?p+" %":"–"}</span></div>`}).join("");
+  const start=Object.keys(S.days).sort()[0]||today();
+  let d=start<"2026-12-06"?start:"2026-12-06";const cells=[];
+  while(d<="2026-12-18"){const x=S.days[d],n=x?x.w+x.g:0,[,m,dd]=d.split("-");
+    cells.push(`<div class="day${d===today()?" today":""}${d==="2026-12-18"?" exam":""}" style="${n&&d!=="2026-12-18"?`background:color-mix(in srgb,var(--blue) ${Math.min(85,15+n/3)}%,var(--paper));color:${n>120?"#fff":"inherit"}`:""}"><b>${+dd}.${+m}.</b><span>${d==="2026-12-18"?"Prüfung":n?n:""}</span></div>`);d=addDays(d,1)}
+  document.getElementById("days").innerHTML=cells.join("");
+}
+
+/* ---------- START ---------- */
+buildQueue();next();startG();
+note("Fortschritt wird auf diesem Gerät gespeichert.");
+(async()=>{try{
+  if(!window.claude||!claude.use)return;
+  const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+  if(!db||!user)return;const id=await user.id();if(!id)return;
+  dbRef=db.collection("data/users/"+id).doc("progress");
+  const snap=await dbRef.get();
+  if(snap.exists){const r=snap.data();if(r&&(r.ts||0)>(S.ts||0)){S=Object.assign(blank(),JSON.parse(JSON.stringify(r)));try{localStorage.setItem("dtzb1",JSON.stringify(S))}catch(e){}buildQueue();next();drawChips();if(document.getElementById("v-stats").classList.contains("on"))renderStats()}}
+  if(S.ts&&(!snap.exists||(snap.data().ts||0)<S.ts))flush();
+  note("Fortschritt wird in deinem Konto gespeichert, auch für andere Geräte.");
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
