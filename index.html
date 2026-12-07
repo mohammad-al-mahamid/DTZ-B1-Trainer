@@ -115,6 +115,9 @@ select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;backgro
 .tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:10px;margin-bottom:22px}
 .tcard{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
 .tcard b{font:700 17px/1.2 Archivo,sans-serif}.tcard span{font-size:14px;color:var(--mute)}.tcard .st{color:var(--blue)}
+.grp{grid-column:1/-1;font-size:18px;margin:6px 0 0}
+.dl{display:block;font:700 13px/1.3 "Atkinson Hyperlegible",sans-serif;color:var(--blue);margin-bottom:2px}
+.tcard.tday{border-color:var(--hi);box-shadow:3px 3px 0 var(--hi)}
 .tcard.sel{border-color:var(--blue);background:var(--paper)}
 .lp{margin:0 0 6px;padding-left:1.4em}.lp li{margin:3px 0}
 textarea{width:100%;min-height:300px;margin-top:14px;font:18px/1.6 "Atkinson Hyperlegible",sans-serif;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);resize:vertical}
@@ -199,11 +202,12 @@ a{color:var(--blue)}
   </section>
 
   <section class="view" id="v-read">
-    <div class="chips" id="lChips"></div>
+    <div id="lChips"></div>
     <div id="lBody"></div>
   </section>
 
   <section class="view" id="v-listen">
+    <div class="chips small" id="hDays"></div>
     <div id="hBody"></div>
   </section>
 
@@ -956,6 +960,282 @@ const PL=[
 ["2026-12-17","Leichter Tag",[[45,"words","Wörter wiederholen (nur fällige)"],[30,"gram","Grammatik: Fehler wiederholen"],[30,"write","Redemittel für Briefe laut lesen"],[30,"speak","Vorstellung (Teil 1) noch zweimal laut"],[30,"listen","Hören: 3 Aufgaben zum Aufwärmen"],[15,"plan","Tasche packen: Ausweis, Einladung, Stift. Früh schlafen!"]]]];
 const AREA={words:"Wörter",gram:"Grammatik",write:"Schreiben",read:"Lesen",listen:"Hören",speak:"Sprechen",stats:"Fortschritt",plan:"Plan"};
 
+/* ---------- TAGESAUFGABEN: SCHREIBEN ---------- */
+const WT2=[
+{id:"d08w",d:"2026-12-08",t:"Fahrräder im Treppenhaus",typ:"formell",an:"Hausverwaltung",sit:"In Ihrem Haus stehen seit Wochen Fahrräder und Müllsäcke im Treppenhaus. Schreiben Sie an die Hausverwaltung.",lp:["Was ist das Problem?","Warum ist das gefährlich oder störend?","Was haben Sie schon gemacht?","Was soll die Hausverwaltung tun?"],
+m:`Sehr geehrte Damen und Herren,
+
+ich wohne im Haus Bergstraße 7 im dritten Stock und möchte mich über die Situation im Treppenhaus beschweren. Seit etwa drei Wochen stehen dort mehrere Fahrräder und zwei Müllsäcke. Das ist gefährlich, denn man kann leicht fallen, besonders abends, wenn das Licht schlecht ist. Außerdem riecht der Müll sehr unangenehm. Ich habe schon einen Zettel an die Tür gehängt, aber leider hat sich nichts geändert. Könnten Sie bitte allen Mietern schreiben und an die Hausordnung erinnern? Vielleicht kann man auch einen Platz für Fahrräder im Hof einrichten.
+
+Vielen Dank im Voraus.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"d09w",d:"2026-12-09",t:"Kind ist krank",typ:"halbformell",an:"Klassenlehrerin Frau Brandt",sit:"Ihre Tochter ist krank und kann drei Tage nicht in die Schule gehen. Schreiben Sie an die Klassenlehrerin.",lp:["Warum fehlt Ihre Tochter?","Wie lange fehlt sie?","Frage nach Hausaufgaben","Frage zum Ausflug am Freitag"],
+m:`Liebe Frau Brandt,
+
+leider kann meine Tochter Amira von Montag bis Mittwoch nicht in die Schule kommen. Sie hat hohes Fieber und eine starke Erkältung. Die Ärztin hat gesagt, dass sie drei Tage zu Hause bleiben muss. Ich schicke Ihnen die Bescheinigung vom Arzt, wenn Amira wieder in der Schule ist. Könnten Sie mir bitte sagen, welche Hausaufgaben sie machen soll? Dann kann sie zu Hause ein bisschen lernen. Außerdem möchte ich fragen, ob sie am Freitag noch beim Ausflug in den Zoo mitfahren darf, wenn sie wieder gesund ist.
+
+Vielen Dank für Ihr Verständnis.
+
+Viele Grüße
+Karim Haddad`},
+{id:"d10w",d:"2026-12-10",t:"Fitnessstudio kündigen",typ:"formell",an:"Fitnessstudio FitPlus",sit:"Sie möchten Ihren Vertrag im Fitnessstudio kündigen. Schreiben Sie an das Studio.",lp:["Was möchten Sie?","Warum kündigen Sie?","Ab wann soll die Kündigung gelten?","Bitte um Bestätigung"],
+m:`Sehr geehrte Damen und Herren,
+
+hiermit kündige ich meinen Vertrag in Ihrem Fitnessstudio. Meine Mitgliedsnummer ist 20457. Leider kann ich nicht mehr trainieren, weil ich eine neue Arbeit in einer anderen Stadt gefunden habe. Ich ziehe Ende Januar um. Deshalb möchte ich den Vertrag zum 31. Januar beenden. Ich habe im Vertrag gelesen, dass die Kündigungsfrist einen Monat beträgt. Bitte buchen Sie ab Februar kein Geld mehr von meinem Konto ab. Könnten Sie mir die Kündigung bitte schriftlich bestätigen?
+
+Vielen Dank.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"d11w",d:"2026-12-11",t:"Freundin hat ein Baby",typ:"informell",an:"Freundin Sara",sit:"Ihre Freundin Sara hat ein Baby bekommen. Schreiben Sie ihr.",lp:["Glückwunsch","Fragen zum Baby","Wann möchten Sie zu Besuch kommen?","Angebot: Wie können Sie helfen?"],
+m:`Liebe Sara,
+
+herzlichen Glückwunsch zur Geburt von eurem Sohn! Ich habe mich so sehr gefreut, als dein Mann mir die Nachricht geschickt hat. Wie geht es dir und dem Kleinen? Wie heißt er denn, und wie groß und schwer ist er? Ich würde euch sehr gern besuchen und das Baby sehen. Passt es dir vielleicht nächsten Samstag am Nachmittag? Natürlich nur, wenn du nicht zu müde bist. Ich kann gern etwas zu essen mitbringen oder für dich einkaufen gehen. Sag mir einfach, was du brauchst!
+
+Ich umarme dich ganz fest.
+
+Liebe Grüße
+Karim`},
+{id:"d12w",d:"2026-12-12",t:"Internet funktioniert nicht",typ:"formell",an:"Internetanbieter",sit:"Ihr Internet funktioniert seit fünf Tagen nicht. Schreiben Sie an Ihren Anbieter.",lp:["Was ist das Problem und seit wann?","Was haben Sie schon versucht?","Warum brauchen Sie das Internet dringend?","Was erwarten Sie (Techniker, Geld zurück)?"],
+m:`Sehr geehrte Damen und Herren,
+
+seit fünf Tagen funktioniert mein Internet nicht mehr. Meine Kundennummer ist 7731-55. Das Licht am Router blinkt rot, und ich kann keine Webseiten öffnen. Ich habe den Router schon mehrmals ausgeschaltet und wieder eingeschaltet. Außerdem habe ich zweimal bei Ihrer Hotline angerufen, aber das Problem ist immer noch da. Ich brauche das Internet dringend, weil meine Kinder ihre Hausaufgaben online machen und ich mich bei Firmen bewerbe. Bitte schicken Sie so schnell wie möglich einen Techniker. Außerdem möchte ich für diese Tage kein Geld bezahlen.
+
+Ich freue mich auf Ihre schnelle Antwort.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"d13w",d:"2026-12-13",t:"Hilfe beim Umzug",typ:"informell",an:"Freund Tarek",sit:"Sie ziehen bald um und brauchen Hilfe. Schreiben Sie Ihrem Freund Tarek.",lp:["Wann und wohin ziehen Sie um?","Wobei brauchen Sie Hilfe?","Wer hilft noch?","Was bieten Sie als Dank an?"],
+m:`Lieber Tarek,
+
+wie geht es dir? Ich habe tolle Neuigkeiten: Wir haben endlich eine größere Wohnung gefunden! Sie liegt in der Südstadt, nur zehn Minuten von deiner Wohnung entfernt. Am Samstag, den 3. Januar, ziehen wir um. Kannst du uns vielleicht helfen? Wir müssen viele Kartons und die schweren Möbel tragen, zum Beispiel den Schrank und die Waschmaschine. Ich habe schon einen Transporter gemietet, und zwei Kollegen kommen auch. Wir fangen um neun Uhr an. Am Abend koche ich für alle, und natürlich helfe ich dir auch, wenn du einmal umziehst.
+
+Ich freue mich auf deine Antwort!
+
+Viele Grüße
+Karim`},
+{id:"d14w",d:"2026-12-14",t:"Kühlschrank aus der Anzeige",typ:"formell",an:"Herr Vogel (Anzeige)",sit:"Sie haben im Internet eine Anzeige gelesen: Herr Vogel verkauft einen gebrauchten Kühlschrank. Schreiben Sie ihm.",lp:["Warum schreiben Sie?","Fragen zum Kühlschrank (Alter, Zustand)","Frage zum Preis","Wann können Sie ihn ansehen und abholen?"],
+m:`Sehr geehrter Herr Vogel,
+
+ich habe Ihre Anzeige im Internet gelesen und interessiere mich für Ihren Kühlschrank. Unser alter Kühlschrank ist leider kaputt, deshalb suchen wir schnell einen neuen. Könnten Sie mir bitte sagen, wie alt der Kühlschrank ist und ob er ein Gefrierfach hat? Funktioniert alles gut? In der Anzeige steht ein Preis von 120 Euro. Ist der Preis noch verhandelbar? Ich würde den Kühlschrank gern vorher ansehen. Am Donnerstag oder Freitag nach 17 Uhr habe ich Zeit. Wenn er mir gefällt, kann ich ihn am Wochenende mit einem Freund abholen.
+
+Ich freue mich auf Ihre Antwort.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"d15w",d:"2026-12-15",t:"Kitaplatz gesucht",typ:"formell",an:"Kita Regenbogen",sit:"Sie suchen einen Kitaplatz für Ihren Sohn (2 Jahre). Schreiben Sie an die Kita Regenbogen.",lp:["Wer sind Sie und was möchten Sie?","Ab wann brauchen Sie den Platz und warum?","Fragen zu Öffnungszeiten und Essen","Bitte um einen Termin zum Kennenlernen"],
+m:`Sehr geehrte Damen und Herren,
+
+mein Name ist Karim Haddad, und ich suche einen Kitaplatz für meinen Sohn Yusuf. Er ist zwei Jahre alt. Ab März brauche ich den Platz, weil ich dann eine neue Arbeit in Vollzeit beginne. Meine Frau besucht vormittags einen Deutschkurs. Ich möchte gern wissen, wie lange die Kita am Nachmittag geöffnet hat. Ich arbeite bis 16 Uhr. Außerdem möchte ich fragen, ob die Kinder in der Kita ein warmes Mittagessen bekommen und ob es auch Essen ohne Schweinefleisch gibt. Können wir vielleicht einen Termin vereinbaren, damit wir die Kita kennenlernen?
+
+Vielen Dank im Voraus.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"d16w",d:"2026-12-16",t:"Falsche Rechnung",typ:"formell",an:"Sprachschule Lingua",sit:"Sie haben eine Rechnung von Ihrer Sprachschule bekommen. Der Betrag ist falsch. Schreiben Sie an die Sprachschule.",lp:["Welche Rechnung? (Kurs, Datum)","Was ist falsch?","Was haben Sie schon bezahlt?","Was soll die Schule jetzt tun?"],
+m:`Sehr geehrte Damen und Herren,
+
+gestern habe ich Ihre Rechnung vom 5. Dezember für meinen Abendkurs Deutsch B1 bekommen. Leider ist der Betrag falsch. Auf der Rechnung stehen 480 Euro, aber bei der Anmeldung hat man mir gesagt, dass der Kurs 360 Euro kostet. Außerdem habe ich schon im Oktober eine Anzahlung von 100 Euro überwiesen. Diese Zahlung fehlt auf der Rechnung. Ich muss also nur noch 260 Euro bezahlen. Könnten Sie die Rechnung bitte prüfen und mir eine neue Rechnung schicken? Ich bezahle sofort, wenn ich die richtige Rechnung bekomme.
+
+Vielen Dank für Ihre Hilfe.
+
+Mit freundlichen Grüßen
+Karim Haddad`},
+{id:"d17w",d:"2026-12-17",t:"Antwort auf Hochzeitseinladung",typ:"informell",an:"Freunde Lisa und Daniel",sit:"Ihre Freunde Lisa und Daniel heiraten im Mai und haben Sie eingeladen. Antworten Sie ihnen.",lp:["Dank und Glückwunsch","Sie kommen gern: mit wem?","Frage zum Geschenk oder zur Kleidung","Angebot: Wie können Sie bei der Feier helfen?"],
+m:`Liebe Lisa, lieber Daniel,
+
+vielen Dank für eure schöne Einladung! Herzlichen Glückwunsch, ich freue mich so sehr für euch! Natürlich komme ich gern zu eurer Hochzeit am 16. Mai. Meine Frau und unsere zwei Kinder kommen auch mit, wenn das in Ordnung ist. Habt ihr einen Wunsch für ein Geschenk? Ich möchte euch gern etwas schenken, das ihr wirklich braucht. Gibt es auch eine Regel für die Kleidung? Wenn ihr Hilfe braucht, sagt es bitte. Ich kann zum Beispiel am Tag vorher beim Dekorieren helfen oder einen Kuchen backen.
+
+Wir freuen uns schon sehr auf euer Fest!
+
+Liebe Grüße
+Karim`}];
+/* ---------- TAGESAUFGABEN: LESEN ---------- */
+const LS2=[
+{id:"d08a",d:"2026-12-08",t:"Teil 1: Kaufhaus",intro:"Lesen Sie den Wegweiser. In welches Stockwerk gehen Sie?",text:`Kaufhaus Merkur
+Untergeschoss: Lebensmittel · Getränke · Haushaltswaren
+Erdgeschoss: Kosmetik · Schmuck · Kundenservice (Umtausch, Reklamationen) · Post-Schalter
+1. Stock: Damenmode · Damenschuhe · Wäsche
+2. Stock: Herrenmode · Herrenschuhe · Sportbekleidung
+3. Stock: Kindermode · Spielwaren · Schreibwaren
+4. Stock: Elektro (Handys, Computer, Fernseher) · Restaurant`,
+q:[["Sie möchten eine Jacke umtauschen, die Sie letzte Woche gekauft haben.",["Erdgeschoss","1. Stock","2. Stock"],"Umtausch: Kundenservice im Erdgeschoss."],
+["Ihr Sohn braucht Hefte und Stifte für die Schule.",["3. Stock","Untergeschoss","Erdgeschoss"],"Schreibwaren: 3. Stock."],
+["Sie suchen ein neues Ladekabel für Ihr Handy.",["4. Stock","Erdgeschoss","3. Stock"],"Handys: Elektro im 4. Stock."],
+["Sie brauchen neue Laufschuhe für sich (Mann).",["2. Stock","1. Stock","3. Stock"],"Sportbekleidung und Herrenschuhe: 2. Stock."]]},
+{id:"d08b",d:"2026-12-08",t:"Teil 4: Kurs an der VHS",intro:"Lesen Sie die Information. Richtig oder falsch?",text:`Volkshochschule Neustadt: Computerkurs für Anfänger
+Sie möchten E-Mails schreiben, im Internet Formulare ausfüllen oder Online-Banking nutzen? In unserem Kurs lernen Sie die wichtigsten Dinge Schritt für Schritt.
+Der Kurs findet sechsmal statt, immer mittwochs von 18 bis 20 Uhr, ab dem 14. Januar. Die Kursgebühr beträgt 60 Euro. Mit dem Neustadt-Pass bezahlen Sie nur die Hälfte.
+Bitte bringen Sie, wenn möglich, Ihren eigenen Laptop mit. Wenn Sie keinen Laptop haben, können Sie einen Computer der VHS benutzen.
+Anmeldung bis 7. Januar im Büro der VHS oder online.`,
+q:[["Der Kurs findet an sechs Mittwochabenden statt.",["richtig","falsch"],"„sechsmal … immer mittwochs von 18 bis 20 Uhr“"],
+["Mit dem Neustadt-Pass ist der Kurs kostenlos.",["falsch","richtig"],"Man bezahlt die Hälfte, also 30 Euro."],
+["Man kann nur mitmachen, wenn man einen eigenen Laptop hat.",["falsch","richtig"],"Man kann auch einen Computer der VHS benutzen."]]},
+{id:"d09a",d:"2026-12-09",t:"Teil 2: Anzeigen",intro:"Lesen Sie die Situation und die zwei Anzeigen. Welche Anzeige passt?",q:[
+["Sie suchen eine kleine, günstige Wohnung in der Nähe vom Bahnhof.\n\nA: 1-Zimmer-Wohnung, 32 m², 5 Minuten zum Hauptbahnhof, 390 € warm.\nB: Große 4-Zimmer-Wohnung mit Garten am Stadtrand, 1.250 € kalt.",["A","B"],"Klein, günstig, nah am Bahnhof: A."],
+["Sie möchten am Wochenende einen Erste-Hilfe-Kurs machen.\n\nA: Erste-Hilfe-Kurs beim Roten Kreuz: Samstag, 9–17 Uhr, 45 €.\nB: Erste Hilfe für Eltern: montags 9–12 Uhr im Familienzentrum.",["A","B"],"Wochenende = Samstag: A."],
+["Ihre Tochter (10) möchte ein Musikinstrument lernen.\n\nA: Gitarrenunterricht für Kinder ab 8 Jahren, Musikschule Klangwerk.\nB: Konzert der Musikschule: Freitag 19 Uhr, Eintritt frei.",["A","B"],"Lernen = Unterricht: A."],
+["Sie haben kein Auto, möchten aber am Sonntag mit der Familie einen Ausflug machen.\n\nA: Autovermietung Schnell: Kleinwagen ab 29 € pro Tag.\nB: Mit dem Freizeitbus zum Badesee: jeden Sonntag ab Busbahnhof, Kinder fahren gratis.",["B","A"],"Ohne Auto, Sonntag, Familie: der Freizeitbus."]]},
+{id:"d09b",d:"2026-12-09",t:"Teil 5: Lückentext",intro:"Lesen Sie die E-Mail. Welches Wort passt?",text:`Liebe Frau Krüger,
+vielen Dank für (1) ___ Nachricht. Leider kann ich morgen nicht zum Elternabend kommen, (2) ___ ich bis 20 Uhr arbeiten muss. Mein Mann ist (3) ___ Zeit auf Geschäftsreise. Könnten Sie mir bitte sagen, (4) ___ besprochen wird? Ich rufe Sie gern am Donnerstag an, (5) ___ Ihnen das passt.
+Viele Grüße
+Leyla Demir`,
+q:[["(1)",["Ihre","Ihren","Ihrer"],"für + Akkusativ, die Nachricht: Ihre."],["(2)",["weil","deshalb","trotzdem"],"Verb am Ende (muss) → weil."],["(3)",["zurzeit","seit","vor"],"zurzeit = im Moment."],["(4)",["was","dass","wer"],"Indirekte Frage: was besprochen wird."],["(5)",["wenn","als","ob"],"Bedingung: wenn."]]},
+{id:"d10a",d:"2026-12-10",t:"Teil 3: Kurze Texte",intro:"Lesen Sie die Texte. Richtig oder falsch? Was ist richtig?",q:[
+["Liebe Fahrgäste, wegen Bauarbeiten fährt die Straßenbahn Linie 4 vom 10. bis 20. Dezember nicht zwischen Marktplatz und Zoo. Bitte nutzen Sie in dieser Zeit die Busse der Linie 40. Sie fahren alle 10 Minuten. Ihre Fahrkarten gelten auch im Bus.\nIhre Stadtwerke\n\nAussage: Mit der Straßenbahn-Fahrkarte darf man auch den Bus nehmen.",["richtig","falsch"],"„Ihre Fahrkarten gelten auch im Bus.“"],
+["(Stadtwerke) Wie oft fährt der Bus?",["alle 10 Minuten","alle 20 Minuten","nur am Wochenende"],"„Sie fahren alle 10 Minuten.“"],
+["Hallo Herr Petrović, hier ist eine Nachricht von Ihrer Werkstatt: Die Reparatur an Ihrem Auto dauert leider länger. Wir haben das Ersatzteil erst am Montag. Sie können das Auto also erst am Dienstagnachmittag abholen. Wenn Sie bis dahin ein Auto brauchen, haben wir einen Leihwagen für Sie. Rufen Sie uns einfach an.\n\nAussage: Herr Petrović kann sein Auto am Montag abholen.",["falsch","richtig"],"Erst am Dienstagnachmittag."],
+["(Werkstatt) Was bietet die Werkstatt an?",["einen Leihwagen","eine billigere Reparatur","ein neues Auto"],"„… haben wir einen Leihwagen für Sie.“"]]},
+{id:"d10b",d:"2026-12-10",t:"Teil 4: Stadtbibliothek",intro:"Lesen Sie die Information. Richtig oder falsch?",text:`Stadtbibliothek – Informationen für neue Leser
+Mit einem Bibliotheksausweis können Sie Bücher, Filme und Zeitschriften ausleihen. Für Kinder und Jugendliche bis 18 Jahre ist der Ausweis kostenlos, für Erwachsene kostet er 15 Euro im Jahr.
+Bücher können Sie vier Wochen behalten, Filme nur eine Woche. Wenn Sie etwas zu spät zurückbringen, bezahlen Sie 50 Cent pro Tag.
+Jeden Dienstag um 16 Uhr gibt es eine Lesestunde für Kinder auf Deutsch, Arabisch und Türkisch.`,
+q:[["Erwachsene bezahlen für den Ausweis 15 Euro pro Jahr.",["richtig","falsch"],"„für Erwachsene kostet er 15 Euro im Jahr“"],
+["Filme darf man vier Wochen behalten.",["falsch","richtig"],"Filme nur eine Woche."],
+["Die Lesestunde für Kinder gibt es nur auf Deutsch.",["falsch","richtig"],"Auch auf Arabisch und Türkisch."]]},
+{id:"d11a",d:"2026-12-11",t:"Teil 1: Krankenhaus",intro:"Lesen Sie den Wegweiser. Wohin gehen Sie?",text:`St.-Marien-Krankenhaus
+Erdgeschoss: Empfang · Notaufnahme · Cafeteria · Apotheke
+1. Stock: Röntgen · Labor (Blutabnahme)
+2. Stock: Frauenklinik · Geburtsstation · Kinderklinik
+3. Stock: Chirurgie · Unfallstation
+4. Stock: Innere Medizin (Herz, Magen) · Verwaltung (Rechnungen, Krankenhausaufenthalt anmelden)`,
+q:[["Ihre Schwester hat gestern ein Baby bekommen. Sie möchten sie besuchen.",["2. Stock","3. Stock","Erdgeschoss"],"Geburtsstation: 2. Stock."],
+["Der Arzt hat gesagt, Sie sollen Blut abnehmen lassen.",["1. Stock","Erdgeschoss","4. Stock"],"Labor: 1. Stock."],
+["Sie haben eine Frage zu Ihrer Krankenhausrechnung.",["4. Stock","Erdgeschoss","1. Stock"],"Verwaltung: 4. Stock."],
+["Sie möchten im Krankenhaus einen Kaffee trinken.",["Erdgeschoss","2. Stock","3. Stock"],"Cafeteria: Erdgeschoss."]]},
+{id:"d11b",d:"2026-12-11",t:"Teil 5: Lückentext",intro:"Lesen Sie den Brief. Welches Wort passt?",text:`Sehr geehrte Damen und Herren,
+ich möchte mich für den Schwimmkurs (1) ___ Kinder anmelden. Mein Sohn ist sieben Jahre alt und (2) ___ noch nicht schwimmen. Ich habe gelesen, (3) ___ der Kurs im Januar beginnt. Bitte schicken Sie mir (4) ___ Informationen über die Kosten. Ich (5) ___ mich auf Ihre Antwort.
+Mit freundlichen Grüßen
+Ahmad Rahimi`,
+q:[["(1)",["für","mit","von"],"sich anmelden für."],["(2)",["kann","könnt","können"],"er kann (3. Person Singular)."],["(3)",["dass","ob","wenn"],"Ich habe gelesen, dass …"],["(4)",["weitere","weiteren","weiterer"],"Plural ohne Artikel, Akkusativ: weitere Informationen."],["(5)",["freue","freust","freut"],"ich freue mich."]]},
+{id:"d12a",d:"2026-12-12",t:"Teil 2: Anzeigen",intro:"Lesen Sie die Situation und die zwei Anzeigen. Welche Anzeige passt?",q:[
+["Sie suchen einen Job am Wochenende.\n\nA: Bäckerei Sonne sucht Verkäufer/in für Samstag und Sonntag, 7–13 Uhr.\nB: Büro-Assistenz in Vollzeit, Montag bis Freitag, ab sofort.",["A","B"],"Wochenende: A."],
+["Ihr Kind braucht Hilfe in Mathematik.\n\nA: Mathe-Nachhilfe von Lehramtsstudentin, 15 € pro Stunde, auch bei Ihnen zu Hause.\nB: Mathematik-Wettbewerb für Schüler: Anmeldung bis 1. März.",["A","B"],"Hilfe = Nachhilfe: A."],
+["Sie möchten Ihre alten Möbel kostenlos abholen lassen.\n\nA: Möbelhaus König: Neue Sofas jetzt 30 % billiger!\nB: Sozialkaufhaus „Zweite Chance“ holt gut erhaltene Möbel kostenlos bei Ihnen ab. Tel. 0211 555 7781.",["B","A"],"Kostenlos abholen: B."],
+["Sie möchten mit anderen Menschen Deutsch sprechen und neue Leute kennenlernen.\n\nA: Sprachcafé im Stadtteilzentrum: jeden Donnerstag 17–19 Uhr, kostenlos, ohne Anmeldung.\nB: Online-Grammatikkurs B1: 10 Lektionen zum Selbstlernen, 49 €.",["A","B"],"Sprechen und Leute treffen: Sprachcafé."]]},
+{id:"d12b",d:"2026-12-12",t:"Teil 3: Kurzer Text",intro:"Lesen Sie den Text. Richtig oder falsch? Was ist richtig?",q:[
+["Hallo zusammen, unser Hausfest findet dieses Jahr am Samstag, 20. Juni, ab 15 Uhr im Hof statt. Jeder bringt bitte etwas zu essen mit. Getränke bezahlt die Hausverwaltung. Wer kann Tische und Stühle aufbauen? Bitte meldet euch bei Familie Novak im Erdgeschoss. Bei Regen feiern wir im Gemeinschaftsraum im Keller.\n\nAussage: Die Getränke müssen die Mieter selbst mitbringen.",["falsch","richtig"],"Getränke bezahlt die Hausverwaltung."],
+["(Hausfest) Was passiert, wenn es regnet?",["Man feiert im Keller.","Das Fest fällt aus.","Man feiert eine Woche später."],"„Bei Regen feiern wir im Gemeinschaftsraum im Keller.“"]]},
+{id:"d13a",d:"2026-12-13",t:"Teil 4: Mülltrennung",intro:"Lesen Sie die Information. Richtig oder falsch?",text:`Information für alle Mieterinnen und Mieter
+Bitte trennen Sie Ihren Müll richtig:
+Gelbe Tonne: Verpackungen aus Plastik und Metall, zum Beispiel Joghurtbecher und Dosen.
+Blaue Tonne: Papier und Karton. Bitte machen Sie große Kartons vorher klein.
+Braune Tonne: Bio-Müll wie Obst- und Gemüsereste. Keine Plastiktüten!
+Glas bringen Sie bitte zu den Glascontainern an der Ecke Parkstraße. Sperrmüll (alte Möbel) wird nur nach Anmeldung bei der Stadt abgeholt.`,
+q:[["Joghurtbecher gehören in die gelbe Tonne.",["richtig","falsch"],"Plastikverpackungen: gelbe Tonne."],
+["Bio-Müll darf man in Plastiktüten in die braune Tonne werfen.",["falsch","richtig"],"„Keine Plastiktüten!“"],
+["Alte Möbel kann man jederzeit vor das Haus stellen.",["falsch","richtig"],"Sperrmüll nur nach Anmeldung bei der Stadt."]]},
+{id:"d13b",d:"2026-12-13",t:"Teil 5: Lückentext",intro:"Lesen Sie die Nachricht. Welches Wort passt?",text:`Hallo Jana,
+danke für die Einladung zu deiner Party! Ich komme gern, (1) ___ ich muss vielleicht etwas früher gehen. Am Sonntag (2) ___ ich nämlich schon um sechs Uhr aufstehen. Soll ich etwas mitbringen? Ich kann einen Salat machen (3) ___ Getränke kaufen. Schreib mir einfach, (4) ___ du noch brauchst. Ich freue mich (5) ___ Samstag!
+Liebe Grüße, Olga`,
+q:[["(1)",["aber","weil","deshalb"],"Gegensatz: aber."],["(2)",["muss","musst","müssen"],"ich muss."],["(3)",["oder","weil","dass"],"Alternative: oder."],["(4)",["was","wann","wo"],"was du noch brauchst."],["(5)",["auf","über","an"],"sich freuen auf (Zukunft)."]]},
+{id:"d14a",d:"2026-12-14",t:"Teil 1: Bürgerzentrum",intro:"Lesen Sie den Wegweiser. Wohin gehen Sie?",text:`Bürgerzentrum Am Markt
+Erdgeschoss: Information · Stadtbücherei · Café International
+1. Stock: Beratung für Familien · Schuldnerberatung · Rentenberatung
+2. Stock: Migrationsberatung · Sprachkurse (Anmeldung und Kursräume)
+3. Stock: Jobcafé (Hilfe bei Bewerbungen) · Computerraum
+4. Stock: Sporthalle · Tanz- und Yogaräume`,
+q:[["Sie brauchen Hilfe beim Schreiben Ihres Lebenslaufs.",["3. Stock","1. Stock","2. Stock"],"Hilfe bei Bewerbungen: Jobcafé."],
+["Sie möchten sich für einen Deutschkurs anmelden.",["2. Stock","Erdgeschoss","3. Stock"],"Sprachkurse: 2. Stock."],
+["Sie haben viele Rechnungen und können sie nicht bezahlen.",["1. Stock","3. Stock","Erdgeschoss"],"Schuldnerberatung: 1. Stock."],
+["Sie möchten einen Yogakurs besuchen.",["4. Stock","2. Stock","Erdgeschoss"],"Yogaräume: 4. Stock."]]},
+{id:"d14b",d:"2026-12-14",t:"Teil 3: Kurze Texte",intro:"Lesen Sie die Texte. Richtig oder falsch? Was ist richtig?",q:[
+["Liebe Eltern, die Kita bleibt vom 23. Dezember bis 2. Januar geschlossen. Wenn Sie in dieser Zeit arbeiten müssen und keine Betreuung haben, gibt es eine Notgruppe in der Kita Sonnenblume. Bitte melden Sie Ihr Kind bis zum 10. Dezember dafür an.\n\nAussage: Die Kita ist über Weihnachten geöffnet.",["falsch","richtig"],"Sie bleibt geschlossen."],
+["(Kita) Was müssen Eltern tun, wenn sie eine Betreuung brauchen?",["Ihr Kind für die Notgruppe anmelden","in der Kita anrufen am 23.12.","nichts"],"Anmeldung bis 10. Dezember."],
+["Achtung: Ab Januar ändern sich die Sprechzeiten der Praxis Dr. Albers. Montag bis Freitag 8–12 Uhr, zusätzlich Dienstag und Donnerstag 15–18 Uhr. Mittwochnachmittag bleibt die Praxis geschlossen. Termine bitte nur telefonisch.\n\nAussage: Am Mittwochnachmittag kann man zum Arzt gehen.",["falsch","richtig"],"Mittwochnachmittag geschlossen."],
+["(Praxis) Wie bekommt man einen Termin?",["am Telefon","per E-Mail","ohne Termin"],"„Termine bitte nur telefonisch.“"]]},
+{id:"d15a",d:"2026-12-15",t:"Teil 2: Anzeigen",intro:"Lesen Sie die Situation und die zwei Anzeigen. Welche Anzeige passt?",q:[
+["Ihre Waschmaschine ist kaputt. Sie möchten sie reparieren lassen.\n\nA: Elektro Wagner: Reparatur von Waschmaschinen und Kühlschränken, auch am Samstag.\nB: Waschsalon am Bahnhof: täglich 6–22 Uhr, 4 € pro Maschine.",["A","B"],"Reparieren: A."],
+["Sie möchten im Sommer mit Ihren Kindern günstig Urlaub machen.\n\nA: Luxushotel am Meer: Wellness und 5-Sterne-Küche, ab 290 € pro Nacht.\nB: Familienferien im Jugendgästehaus: Kinder unter 12 wohnen kostenlos.",["B","A"],"Günstig, Familie: B."],
+["Sie suchen ein gebrauchtes Fahrrad für Ihre Tochter (8).\n\nA: Verkaufe Kinderfahrrad, 20 Zoll, für 6- bis 9-Jährige, 40 €.\nB: Fahrradverleih am See: Räder für Erwachsene, 10 € pro Tag.",["A","B"],"Kinderfahrrad zum Kaufen: A."],
+["Sie möchten Ihren Führerschein machen und brauchen Unterricht auch auf Englisch.\n\nA: Fahrschule Mobil: Theorie auf Deutsch, Englisch und Arabisch, Abendkurse.\nB: Autohaus Becker: Gebrauchtwagen mit Garantie.",["A","B"],"Fahrschule mit Englisch: A."]]},
+{id:"d15b",d:"2026-12-15",t:"Teil 4: Hallenbad",intro:"Lesen Sie die Information. Richtig oder falsch?",text:`Hallenbad Süd – Wichtige Regeln
+Kinder unter 7 Jahren dürfen nur mit einem Erwachsenen ins Bad.
+Bitte duschen Sie vor dem Schwimmen.
+Essen und Trinken ist nur in der Cafeteria erlaubt, nicht am Becken.
+Am Donnerstag von 18 bis 20 Uhr ist das Bad nur für Frauen geöffnet.
+Wertsachen können Sie kostenlos in Schließfächern einschließen. Sie brauchen dafür eine 1-Euro-Münze, die Sie zurückbekommen.`,
+q:[["Ein sechsjähriges Kind darf allein schwimmen gehen.",["falsch","richtig"],"Unter 7 Jahren nur mit Erwachsenen."],
+["Am Donnerstagabend gibt es Zeit nur für Frauen.",["richtig","falsch"],"Donnerstag 18–20 Uhr nur für Frauen."],
+["Die Schließfächer kosten 1 Euro.",["falsch","richtig"],"Man bekommt die Münze zurück, also kostenlos."]]},
+{id:"d16a",d:"2026-12-16",t:"Teil 3: Kurze Texte",intro:"Lesen Sie die Texte. Richtig oder falsch? Was ist richtig?",q:[
+["Sehr geehrter Herr Haddad, Ihr Antrag auf Wohngeld ist bei uns angekommen. Leider fehlen noch Unterlagen: Bitte schicken Sie uns Ihre Lohnabrechnungen der letzten drei Monate und eine Kopie Ihres Mietvertrags. Wenn wir die Unterlagen nicht bis zum 15. Januar bekommen, können wir Ihren Antrag nicht bearbeiten.\n\nAussage: Der Antrag ist vollständig.",["falsch","richtig"],"Es fehlen noch Unterlagen."],
+["(Wohngeld) Was muss Herr Haddad schicken?",["Lohnabrechnungen und Mietvertrag","nur seinen Ausweis","ein neues Formular"],"Lohnabrechnungen der letzten 3 Monate und Mietvertrag."],
+["Liebe Kolleginnen und Kollegen, unsere Weihnachtsfeier findet am Freitag, 19. Dezember, ab 18 Uhr im Restaurant „Olive“ statt. Die Firma bezahlt das Essen, Getränke muss jeder selbst bezahlen. Bitte sagt bis Montag bei Frau Lang Bescheid, ob ihr kommt.\n\nAussage: Die Firma bezahlt das Essen und die Getränke.",["falsch","richtig"],"Nur das Essen."],
+["(Weihnachtsfeier) Was sollen die Kollegen bis Montag tun?",["Frau Lang Bescheid sagen","im Restaurant anrufen","Geld bezahlen"],"„… bei Frau Lang Bescheid sagen …“"]]},
+{id:"d16b",d:"2026-12-16",t:"Teil 5: Lückentext",intro:"Lesen Sie den Brief. Welches Wort passt?",text:`Sehr geehrter Herr Schulz,
+leider muss ich Ihnen mitteilen, (1) ___ in meiner Wohnung seit gestern Wasser von der Decke tropft. Ich glaube, das Wasser (2) ___ aus der Wohnung über mir. Den Nachbarn habe ich (3) ___ nicht erreicht. Bitte schicken Sie so schnell (4) ___ möglich einen Handwerker. Ich bin den ganzen Tag (5) ___ Hause.
+Mit freundlichen Grüßen
+Nina Kovač`,
+q:[["(1)",["dass","ob","weil"],"mitteilen, dass …"],["(2)",["kommt","kommen","komme"],"das Wasser kommt."],["(3)",["leider","gern","sofort"],"leider = schade, nicht erreicht."],["(4)",["wie","als","so"],"so schnell wie möglich."],["(5)",["zu","bei","nach"],"zu Hause sein."]]},
+{id:"d17a",d:"2026-12-17",t:"Teil 1: Einkaufszentrum",intro:"Lesen Sie den Wegweiser. Wohin gehen Sie?",text:`Einkaufszentrum Rheinpark
+Erdgeschoss: Supermarkt · Bäckerei · Apotheke · Geldautomat
+1. Stock: Mode · Schuhe · Optiker
+2. Stock: Elektronik · Handyshop · Reisebüro
+3. Stock: Restaurants · Kinderspielplatz · Kundentoiletten`,
+q:[["Ihre Brille ist kaputt.",["1. Stock","2. Stock","Erdgeschoss"],"Optiker: 1. Stock."],
+["Sie möchten eine Reise in die Türkei buchen.",["2. Stock","3. Stock","1. Stock"],"Reisebüro: 2. Stock."],
+["Sie brauchen Bargeld.",["Erdgeschoss","2. Stock","3. Stock"],"Geldautomat: Erdgeschoss."]]},
+{id:"d17b",d:"2026-12-17",t:"Teil 2: Anzeigen",intro:"Lesen Sie die Situation und die zwei Anzeigen. Welche Anzeige passt?",q:[
+["Sie möchten am Abend mit Freunden günstig essen gehen.\n\nA: Pizzeria Bella: Pizza ab 6,50 €, täglich bis 23 Uhr.\nB: Restaurant „Gourmet“: Menü mit 5 Gängen, 89 € pro Person, nur mittags.",["A","B"],"Abends und günstig: A."],
+["Sie brauchen jemanden, der Ihnen bei Briefen vom Amt hilft.\n\nA: Schreibwarenladen Papier & Co: Briefpapier und Umschläge.\nB: Beratung für Migrantinnen und Migranten: Hilfe bei Formularen und Briefen vom Amt, kostenlos, Dienstag 10–14 Uhr.",["B","A"],"Hilfe bei Briefen vom Amt: B."],
+["Sie suchen einen Platz für Ihr Kind in einer Fußballmannschaft.\n\nA: FC Grün-Weiß sucht Spieler für die Kindermannschaft (6–10 Jahre). Training Di + Do 16 Uhr.\nB: Fußball-Länderspiel live im Stadion: Tickets ab 35 €.",["A","B"],"Mannschaft für Kinder: A."]]}];
+/* ---------- TAGESAUFGABEN: HÖREN ---------- */
+const HR2=[
+{d:"2026-12-08",c:"Teil 1: Ansage am Telefon",a:"Hallo, hier ist Frau Klein von der Kita Sonnenschein. Morgen ist unsere Kita wegen einer Fortbildung schon um zwölf Uhr geschlossen. Bitte holen Sie Ihr Kind bis zwölf Uhr ab. Das Mittagessen fällt morgen aus.",q:"Was ist morgen in der Kita?",o:["Die Kita schließt um 12 Uhr.","Die Kita ist den ganzen Tag zu.","Es gibt ein besonderes Mittagessen."]},
+{d:"2026-12-08",c:"Teil 2: Radio",a:"Guten Morgen, liebe Hörerinnen und Hörer. Heute ist der große Weihnachtsmarkt auf dem Domplatz eröffnet. Bis zum dreiundzwanzigsten Dezember können Sie dort täglich von elf bis einundzwanzig Uhr einkaufen. Am Wochenende spielt am Abend eine Band.",q:"Wann ist der Weihnachtsmarkt geöffnet?",o:["täglich von 11 bis 21 Uhr","nur am Wochenende","täglich bis 23 Uhr"]},
+{d:"2026-12-08",c:"Teil 3: Gespräch",a:"A: Guten Tag, ich möchte gern ein Konto eröffnen.\nB: Gern. Haben Sie Ihren Ausweis und Ihre Meldebescheinigung dabei?\nA: Den Ausweis ja, aber die Meldebescheinigung habe ich zu Hause vergessen.\nB: Dann kommen Sie bitte noch einmal mit beiden Dokumenten. Sie brauchen keinen Termin.",q:"Der Mann kann heute ein Konto eröffnen.",o:["falsch","richtig"]},
+{d:"2026-12-08",c:"Teil 4: Meinung",a:"Ich kaufe fast alles im Internet. Das ist bequem, ich spare Zeit und die Preise sind oft günstiger. Nur Obst und Gemüse kaufe ich lieber auf dem Markt.",q:"Was denkt die Person über Einkaufen im Internet?",o:["Sie findet es praktisch.","Sie findet es zu teuer.","Sie kauft nie online."]},
+{d:"2026-12-09",c:"Teil 1: Ansage am Telefon",a:"Guten Tag, hier ist die Bücherei am Markt. Das Buch, das Sie bestellt haben, ist jetzt da. Sie können es bis Freitag an der Information abholen. Bitte bringen Sie Ihren Leseausweis mit.",q:"Was soll man mitbringen?",o:["den Leseausweis","das alte Buch","zwei Euro"]},
+{d:"2026-12-09",c:"Teil 2: Durchsage",a:"Liebe Fahrgäste, wegen eines Polizeieinsatzes fährt die U-Bahn Linie zwei im Moment nicht zwischen Hauptbahnhof und Stadion. Bitte nehmen Sie die Busse vor dem Bahnhof. Wir danken für Ihr Verständnis.",q:"Was sollen die Fahrgäste tun?",o:["mit dem Bus fahren","am Bahnhof warten","ein Taxi nehmen"]},
+{d:"2026-12-09",c:"Teil 3: Gespräch",a:"A: Entschuldigung, ich suche das Wartezimmer von Doktor Hoffmann.\nB: Doktor Hoffmann ist im zweiten Stock, aber heute hat er keine Sprechstunde. Sie können zu seiner Kollegin, Frau Doktor Aydin, im ersten Stock gehen.\nA: Ah, danke schön!",q:"Die Frau geht in den ersten Stock.",o:["richtig","falsch"]},
+{d:"2026-12-09",c:"Teil 4: Meinung",a:"Ich finde, man sollte in der Wohnung nicht laut Musik hören, auch nicht am Tag. Es gibt Kopfhörer. Viele Leute arbeiten nachts und müssen am Tag schlafen.",q:"Was sagt die Person?",o:["Man soll leise sein und Kopfhörer benutzen.","Musik ist am Tag kein Problem.","Man soll nachts arbeiten."]},
+{d:"2026-12-10",c:"Teil 1: Ansage am Telefon",a:"Hallo Herr Haddad, hier ist Möbel Schröder. Wir können Ihr Sofa leider nicht am Mittwoch liefern. Der neue Termin ist am Freitag zwischen acht und zwölf Uhr. Bitte rufen Sie uns kurz an, ob das passt.",q:"Wann kommt das Sofa?",o:["am Freitagvormittag","am Mittwoch","am Freitagnachmittag"]},
+{d:"2026-12-10",c:"Teil 2: Radio",a:"Und nun das Wetter für morgen: Am Vormittag regnet es im ganzen Land. Am Nachmittag scheint im Süden wieder die Sonne. Die Temperaturen liegen zwischen vier und acht Grad. In der Nacht kann es Glatteis geben. Fahren Sie bitte vorsichtig.",q:"Wie wird das Wetter morgen am Nachmittag im Süden?",o:["sonnig","Regen","Schnee"]},
+{d:"2026-12-10",c:"Teil 3: Gespräch",a:"A: Hallo Mira, kommst du am Samstag mit ins Schwimmbad?\nB: Am Samstag kann ich nicht, da besuche ich meine Mutter. Aber am Sonntag habe ich Zeit.\nA: Sonntag ist auch gut. Um zehn Uhr?\nB: Lieber um elf, dann kann ich ausschlafen.",q:"Wann gehen die zwei ins Schwimmbad?",o:["am Sonntag um 11 Uhr","am Samstag um 10 Uhr","am Sonntag um 10 Uhr"]},
+{d:"2026-12-10",c:"Teil 4: Meinung",a:"In meiner Familie kochen wir jeden Abend zusammen. Die Kinder helfen beim Schneiden. So lernen sie, was gesund ist, und wir haben Zeit miteinander. Fast Food gibt es bei uns nur selten.",q:"Warum kocht die Familie zusammen?",o:["Die Kinder lernen gesundes Essen und die Familie hat Zeit zusammen.","Weil Fast Food zu teuer ist.","Weil die Eltern nicht kochen können."]},
+{d:"2026-12-11",c:"Teil 1: Ansage am Telefon",a:"Guten Tag, Sie sind verbunden mit dem Bürgeramt. Unsere Sprechzeiten sind Montag bis Freitag von acht bis dreizehn Uhr und am Donnerstag zusätzlich von vierzehn bis achtzehn Uhr. Termine können Sie auch online buchen.",q:"Wann ist das Bürgeramt am Nachmittag geöffnet?",o:["am Donnerstag","am Freitag","jeden Tag"]},
+{d:"2026-12-11",c:"Teil 2: Durchsage",a:"Liebe Kundinnen und Kunden, die kleine Lina sucht ihre Mama. Lina ist vier Jahre alt und trägt eine rote Jacke. Sie wartet an der Information im Erdgeschoss.",q:"Wo wartet das Kind?",o:["an der Information im Erdgeschoss","an der Kasse","im ersten Stock"]},
+{d:"2026-12-11",c:"Teil 3: Gespräch",a:"A: Ich habe gehört, du hast eine neue Stelle?\nB: Ja, ich arbeite jetzt in einem Hotel an der Rezeption. Die Arbeit macht Spaß, aber ich muss oft am Wochenende arbeiten.\nA: Und die Kollegen?\nB: Die sind sehr nett. Nur der Weg ist lang, ich fahre eine Stunde mit dem Zug.",q:"Die Frau muss nie am Wochenende arbeiten.",o:["falsch","richtig"]},
+{d:"2026-12-11",c:"Teil 4: Meinung",a:"Ich denke, alle Kinder sollten in die Kita gehen, mindestens ab drei Jahren. Dort lernen sie Deutsch und finden Freunde. Das ist sehr wichtig für die Schule später.",q:"Was ist die Meinung der Person?",o:["Die Kita ist gut für Kinder.","Kinder sollen zu Hause bleiben.","Die Kita ist zu teuer."]},
+{d:"2026-12-12",c:"Teil 1: Ansage am Telefon",a:"Hallo, hier ist Paul aus deinem Deutschkurs. Der Kurs morgen fällt aus, weil die Lehrerin krank ist. Wir machen am Freitag weiter, wie immer um neun Uhr. Bring bitte das Arbeitsbuch mit.",q:"Warum fällt der Kurs aus?",o:["Die Lehrerin ist krank.","Der Raum ist besetzt.","Es ist ein Feiertag."]},
+{d:"2026-12-12",c:"Teil 2: Radio",a:"Eine Information für alle Autofahrer: Wegen des Stadtmarathons ist die Innenstadt am Sonntag von acht bis fünfzehn Uhr für Autos gesperrt. Busse und Straßenbahnen fahren auf anderen Wegen. Bitte planen Sie mehr Zeit ein.",q:"Was ist am Sonntag?",o:["Autos dürfen nicht in die Innenstadt.","Busse fahren nicht.","Die Straßenbahn ist kostenlos."]},
+{d:"2026-12-12",c:"Teil 3: Gespräch",a:"A: Guten Tag, ich habe gestern diesen Pullover gekauft. Er ist leider zu klein.\nB: Haben Sie den Kassenbon dabei?\nA: Ja, hier.\nB: Gut. Möchten Sie eine andere Größe oder Ihr Geld zurück?\nA: Eine Nummer größer, bitte.",q:"Die Frau möchte ihr Geld zurück.",o:["falsch","richtig"]},
+{d:"2026-12-12",c:"Teil 4: Meinung",a:"Ich arbeite lieber in Teilzeit. Ich verdiene weniger, aber ich habe mehr Zeit für meine Kinder und kann nachmittags mit ihnen Hausaufgaben machen.",q:"Warum arbeitet die Person in Teilzeit?",o:["Sie möchte mehr Zeit für die Kinder.","Sie findet keine Vollzeitstelle.","Sie ist krank."]},
+{d:"2026-12-13",c:"Teil 1: Ansage am Telefon",a:"Guten Tag, hier ist der Hausmeister, Herr Okafor. Morgen um neun Uhr kommt der Techniker und liest die Heizungszähler ab. Bitte seien Sie zu Hause oder geben Sie Ihrem Nachbarn den Schlüssel.",q:"Was passiert morgen?",o:["Ein Techniker liest die Zähler ab.","Die Heizung wird repariert.","Der Hausmeister holt den Schlüssel."]},
+{d:"2026-12-13",c:"Teil 2: Durchsage",a:"Achtung, eine Durchsage für die Fahrgäste nach München: Der Intercity, Abfahrt sechzehn Uhr zwanzig, fährt heute nicht von Gleis fünf, sondern von Gleis acht.",q:"Was ist anders?",o:["das Gleis","die Abfahrtszeit","das Ziel"]},
+{d:"2026-12-13",c:"Teil 3: Gespräch",a:"A: Praxis Doktor Lenz, guten Tag.\nB: Guten Tag, ich brauche dringend einen Termin. Mein Sohn hat starke Ohrenschmerzen.\nA: Kommen Sie heute um elf Uhr. Bringen Sie bitte die Versichertenkarte mit.\nB: Vielen Dank!",q:"Der Sohn bekommt heute einen Termin.",o:["richtig","falsch"]},
+{d:"2026-12-13",c:"Teil 4: Meinung",a:"Ein Haustier ist schön, aber man hat viel Arbeit. Mit einem Hund muss man jeden Tag raus, auch bei Regen. Deshalb haben wir keinen Hund, obwohl unsere Kinder einen möchten.",q:"Warum hat die Familie keinen Hund?",o:["Ein Hund macht viel Arbeit.","Die Kinder möchten keinen Hund.","Hunde sind im Haus verboten."]},
+{d:"2026-12-14",c:"Teil 1: Ansage am Telefon",a:"Hallo, hier ist das Reisebüro Sonnenschein. Ihre Flugtickets nach Istanbul sind fertig. Sie können sie ab morgen bei uns abholen oder wir schicken sie Ihnen per E-Mail. Bitte geben Sie uns Bescheid.",q:"Was ist fertig?",o:["die Flugtickets","der Reisepass","das Hotelzimmer"]},
+{d:"2026-12-14",c:"Teil 2: Radio",a:"Und hier ein Tipp für Familien: Am Samstag ist im Zoo Familientag. Kinder unter zwölf Jahren haben freien Eintritt. Um vierzehn Uhr können Kinder bei der Fütterung der Elefanten zusehen.",q:"Was kostet der Zoo für Kinder unter 12 am Samstag?",o:["nichts","die Hälfte","zwölf Euro"]},
+{d:"2026-12-14",c:"Teil 3: Gespräch",a:"A: Entschuldigung, wie komme ich zum Jobcenter?\nB: Gehen Sie hier geradeaus bis zur Ampel. Dann links in die Gartenstraße. Das Jobcenter ist das große graue Gebäude auf der rechten Seite.\nA: Ist es weit?\nB: Nein, zu Fuß etwa fünf Minuten.",q:"Das Jobcenter ist auf der linken Seite.",o:["falsch","richtig"]},
+{d:"2026-12-14",c:"Teil 4: Meinung",a:"Ich finde den Integrationskurs sehr gut. Man lernt nicht nur Deutsch, sondern auch viel über das Leben in Deutschland, zum Beispiel über Ämter und Schulen. Und ich habe dort Freunde gefunden.",q:"Was findet die Person gut am Kurs?",o:["Man lernt Deutsch und viel über das Leben hier.","Der Kurs ist sehr kurz.","Man braucht keine Hausaufgaben."]},
+{d:"2026-12-15",c:"Teil 1: Ansage am Telefon",a:"Guten Tag, hier ist die Autowerkstatt Meyer. Bei Ihrem Auto müssen wir auch die Bremsen wechseln. Das kostet zusätzlich hundertachtzig Euro. Bitte rufen Sie uns an, ob wir das machen sollen.",q:"Was soll der Kunde tun?",o:["zurückrufen","das Auto abholen","sofort bezahlen"]},
+{d:"2026-12-15",c:"Teil 2: Durchsage",a:"Sehr geehrte Besucherinnen und Besucher, das Museum schließt in fünfzehn Minuten. Bitte gehen Sie langsam zum Ausgang. Der Museumsshop im Erdgeschoss ist noch bis achtzehn Uhr geöffnet.",q:"Was ist noch bis 18 Uhr geöffnet?",o:["der Museumsshop","das ganze Museum","das Café"]},
+{d:"2026-12-15",c:"Teil 3: Gespräch",a:"A: Du, Ali, kannst du am Freitag meine Schicht übernehmen? Meine Tochter hat Geburtstag.\nB: Am Freitag? Hm, da wollte ich eigentlich zum Fußball. Aber okay, ich mache das für dich.\nA: Danke! Dann übernehme ich nächste Woche deine Samstagsschicht.",q:"Ali arbeitet am Freitag für seinen Kollegen.",o:["richtig","falsch"]},
+{d:"2026-12-15",c:"Teil 4: Meinung",a:"Ich glaube, Smartphones sind für ältere Menschen sehr nützlich. Meine Oma macht jeden Abend einen Videoanruf mit uns. So sieht sie ihre Enkel, obwohl wir weit weg wohnen.",q:"Was denkt die Person über Smartphones für ältere Menschen?",o:["Sie sind nützlich.","Sie sind zu kompliziert.","Sie sind zu teuer."]},
+{d:"2026-12-16",c:"Teil 1: Ansage am Telefon",a:"Hallo Karim, hier ist Jonas. Das Fußballspiel heute Abend ist abgesagt, weil der Platz zu nass ist. Wir spielen stattdessen nächsten Dienstag um neunzehn Uhr. Bis dann!",q:"Wann ist das neue Spiel?",o:["nächsten Dienstag um 19 Uhr","heute Abend","nächsten Sonntag"]},
+{d:"2026-12-16",c:"Teil 2: Radio",a:"Achtung, Verkehrsmeldung: Auf der Autobahn A1 zwischen Bremen und Hamburg liegen Gegenstände auf der Fahrbahn. Bitte fahren Sie langsam und halten Sie Abstand. Die Polizei ist unterwegs.",q:"Was sollen die Autofahrer tun?",o:["langsam fahren","die Autobahn verlassen","die Polizei anrufen"]},
+{d:"2026-12-16",c:"Teil 3: Gespräch",a:"A: Guten Tag, ich möchte mich für den Erste-Hilfe-Kurs anmelden.\nB: Gern. Der nächste Kurs ist am zehnten Januar. Er kostet fünfundvierzig Euro.\nA: Bezahlt das mein Arbeitgeber?\nB: Manche Arbeitgeber bezahlen das. Fragen Sie bitte in Ihrer Firma.",q:"Der Kurs kostet 45 Euro.",o:["richtig","falsch"]},
+{d:"2026-12-16",c:"Teil 4: Meinung",a:"Viele Leute sagen, das Leben auf dem Land ist langweilig. Ich sehe das anders. Es ist ruhig, die Mieten sind billiger und die Kinder können draußen spielen. Nur ohne Auto ist es schwierig.",q:"Was sagt die Person über das Leben auf dem Land?",o:["Es hat viele Vorteile.","Es ist langweilig.","Man braucht kein Auto."]},
+{d:"2026-12-17",c:"Teil 1: Ansage am Telefon",a:"Guten Tag, hier ist die Prüfungsstelle der Sprachschule. Ihre Prüfung findet morgen um acht Uhr dreißig in Raum zwölf statt. Bitte kommen Sie fünfzehn Minuten früher und bringen Sie Ihren Ausweis mit.",q:"Wann sollen die Teilnehmer da sein?",o:["um 8:15 Uhr","um 8:30 Uhr","um 12 Uhr"]},
+{d:"2026-12-17",c:"Teil 2: Durchsage",a:"Liebe Kundinnen und Kunden, heute ist unser Supermarkt ausnahmsweise bis zweiundzwanzig Uhr geöffnet. An der Fleischtheke bekommen Sie heute zwanzig Prozent Rabatt.",q:"Was gibt es heute an der Fleischtheke?",o:["20 Prozent Rabatt","ein Gratis-Geschenk","nichts Besonderes"]},
+{d:"2026-12-17",c:"Teil 3: Gespräch",a:"A: Na, bist du nervös wegen morgen?\nB: Ein bisschen. Ich habe viel gelernt, aber Hören ist für mich am schwersten.\nA: Lies zuerst die Fragen und bleib ruhig. Du schaffst das!\nB: Danke! Ich gehe heute früh ins Bett.",q:"Für die Person ist Hören am schwierigsten.",o:["richtig","falsch"]},
+{d:"2026-12-17",c:"Teil 4: Meinung",a:"Vor einer Prüfung lerne ich am letzten Tag nichts Neues mehr. Ich wiederhole nur ein bisschen, gehe spazieren und schlafe gut. Dann bin ich am nächsten Tag fit.",q:"Was macht die Person am Tag vor der Prüfung?",o:["Sie wiederholt nur ein bisschen und ruht sich aus.","Sie lernt den ganzen Tag.","Sie geht feiern."]}];
+
+const DN=d=>{const [y,m,dd]=d.split("-").map(Number);return ["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(y,m-1,dd).getDay()]+" "+dd+"."+m+"."};
+const DAYS=[...new Set(WT2.map(t=>t.d))];
+let selDay=null;
+const pickDay=()=>{const d=selDay||today();return DAYS.includes(d)?d:(d<DAYS[0]?DAYS[0]:null)};
+WT.push(...WT2);LS.push(...LS2);
+/* Plan: Tagesaufgaben eintragen */
+PL.forEach(([d,lab,items])=>{if(!DAYS.includes(d))return;const w=WT2.find(t=>t.d===d),ls=LS2.filter(s=>s.d===d).map(s=>s.t).join(" + ");
+  items.forEach(it=>{if(it[1]==="write")it[2]=`Schreiben: Tagesbrief „${w.t}“ mit 30-Minuten-Timer, dann KI-Feedback`;
+    if(it[1]==="read")it[2]=(lab.startsWith("Probe")?it[2]+", danach ":"Lesen: ")+"Tagesaufgaben ("+ls+")";
+    if(it[1]==="listen")it[2]=(lab.startsWith("Probe")?it[2]+", danach ":"Hören: ")+"4 neue Tagesaufgaben (Teil 1 bis 4)";});});
+
 /* ---------- SHARED HELPERS ---------- */
 const GAST1="https://www.gast.de/fileadmin/gast.de/GAST/5_DTZ/PDF/gast_DTZ_UEbungssatz_1.pdf",GAST2="https://www.gast.de/fileadmin/gast.de/GAST/5_DTZ/PDF/gast_DTZ_UEbungssatz_2.pdf";
 const $=id=>document.getElementById(id);
@@ -978,21 +1258,23 @@ function renderPlan(){
   $("planHead").innerHTML=cur?`<b>Heute: ${dayName(cur[0])}</b>${cur[1]?" · "+esc(cur[1]):""} · etwa 5 Stunden`:(d0>="2026-12-18"?"<b>Prüfungstag. Viel Erfolg!</b>":"");
   $("planList").innerHTML=PL.map(([d,lab,items])=>{const done=S.plan[d]||[],n=done.length,isT=cur&&cur[0]===d,past=d<d0;
     return `<details class="pday${isT?" today":""}${past?" past":""}"${isT?" open":""}><summary><span class="pd">${dayName(d)}</span><span class="pl">${esc(lab)}</span><span class="pc">${n}/${items.length}</span></summary>
-    <ul>${items.map(([min,a,txt],i)=>`<li><label><input type="checkbox" data-d="${d}" data-i="${i}"${done.includes(i)?" checked":""}><span class="pm">${min} Min</span><span class="pa">${AREA[a]}</span><span class="px">${esc(txt)}</span></label>${a!=="plan"?`<button class="mini" data-go="${a}">Öffnen</button>`:""}</li>`).join("")}</ul></details>`}).join("");
+    <ul>${items.map(([min,a,txt],i)=>`<li><label><input type="checkbox" data-d="${d}" data-i="${i}"${done.includes(i)?" checked":""}><span class="pm">${min} Min</span><span class="pa">${AREA[a]}</span><span class="px">${esc(txt)}</span></label>${a!=="plan"?`<button class="mini" data-go="${a}" data-d="${d}">Öffnen</button>`:""}</li>`).join("")}</ul></details>`}).join("");
   $("planList").querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{const d=c.dataset.d,i=+c.dataset.i;S.plan[d]=S.plan[d]||[];
     S.plan[d]=c.checked?[...new Set([...S.plan[d],i])]:S.plan[d].filter(x=>x!==i);persist();renderPlan()});
-  $("planList").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const v={words:"words",gram:"gram",write:"write",read:"read",listen:"listen",speak:"speak",stats:"stats"}[b.dataset.go];show(v);history.replaceState(null,"","#"+v);scrollTo(0,0)});
+  $("planList").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{selDay=b.dataset.d;wCur=null;lCur=null;hi=0;hPick=null;hPlays=0;const v={words:"words",gram:"gram",write:"write",read:"read",listen:"listen",speak:"speak",stats:"stats"}[b.dataset.go];show(v);history.replaceState(null,"","#"+v);scrollTo(0,0)});
 }
 
 /* ---------- SCHREIBEN ---------- */
 let wCur=null,sampleFn=null;
 function renderWriteList(){
   S.drafts=S.drafts||{};
-  $("wList").innerHTML=WT.map(t=>{const d=S.drafts[t.id]||"";return `<button class="tcard${wCur&&wCur.id===t.id?" sel":""}" data-id="${t.id}"><b>${esc(t.t)}</b><span>${esc(t.typ)} · an: ${esc(t.an)}</span><span class="st">${d?wc(d)+" Wörter geschrieben":"noch offen"}</span></button>`}).join("");
+  const card=t=>{const d=S.drafts[t.id]||"";return `<button class="tcard${wCur&&wCur.id===t.id?" sel":""}${t.d===today()?" tday":""}" data-id="${t.id}"><b>${t.d?`<span class="dl">${DN(t.d)}${t.d===today()?" · heute":""}</span>`:""}${esc(t.t)}</b><span>${esc(t.typ)} · an: ${esc(t.an)}</span><span class="st">${d?wc(d)+" Wörter geschrieben":"noch offen"}</span></button>`};
+  $("wList").innerHTML=`<h3 class="grp">Tagesaufgaben</h3>`+WT2.map(card).join("")+`<h3 class="grp">Grundübungen</h3>`+WT.filter(t=>!t.d).map(card).join("");
   $("wList").querySelectorAll(".tcard").forEach(b=>b.onclick=()=>{wCur=WT.find(t=>t.id===b.dataset.id);renderWrite();$("wTask").scrollIntoView({behavior:"smooth",block:"start"})});
 }
 function renderWrite(){
-  renderWriteList();if(!wCur){wCur=WT[0];renderWriteList()}
+  if(selDay&&wCur===null){}
+  if(!wCur){const pd=pickDay();wCur=(pd&&WT2.find(t=>t.d===pd))||WT[0]}renderWriteList();
   const t=wCur,d=(S.drafts||{})[t.id]||"";
   $("wTask").innerHTML=`<div class="q"><div class="meta"><span>Schreiben · 30 Minuten · ${esc(t.typ)}</span><span class="timer" id="wTimer"></span></div>
    <h2 style="font-size:28px;margin:4px 0 10px">${esc(t.t)}</h2><p lang="de" style="margin:0 0 10px">${esc(t.sit)}</p>
@@ -1041,11 +1323,16 @@ VERBESSERTER BRIEF: der ganze Brief korrigiert, auf B1-Niveau, mit den Ideen des
 $("wRed").innerHTML=RED.map(([h,l])=>`<details class="red"><summary>${esc(h)}</summary><ul>${l.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ul></details>`).join("");
 
 /* ---------- LESEN ---------- */
-let lCur=LS[0],lAns={};
+let lCur=null,lAns={};
 function renderRead(){
   S.lesen=S.lesen||{};
-  $("lChips").innerHTML=LS.map(s=>`<button class="chip" aria-pressed="${s===lCur}" data-id="${s.id}">${esc(s.t)}${S.lesen[s.id]!=null?` · ${S.lesen[s.id]}/${s.q.length}`:""}</button>`).join("");
-  $("lChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{lCur=LS.find(s=>s.id===b.dataset.id);lAns={};renderRead()});
+  if(!lCur){const pd=pickDay();lCur=(pd&&LS2.find(s=>s.d===pd))||LS[0]}
+  const ld=lCur.d||"";
+  const sets=LS.filter(s=>(s.d||"")===ld);
+  $("lChips").innerHTML=`<div class="chips small">${[["","Grundübungen"],...DAYS.map(d=>[d,DN(d)+(d===today()?" (heute)":"")])].map(([d,l])=>`<button class="chip" aria-pressed="${d===ld}" data-day="${d}">${l}</button>`).join("")}</div>
+   <div class="chips">${sets.map(s=>`<button class="chip" aria-pressed="${s===lCur}" data-id="${s.id}">${esc(s.t)}${S.lesen[s.id]!=null?` · ${S.lesen[s.id]}/${s.q.length}`:""}</button>`).join("")}</div>`;
+  $("lChips").querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{const d=b.dataset.day;lCur=LS.find(s=>(s.d||"")===d);lAns={};renderRead()});
+  $("lChips").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{lCur=LS.find(s=>s.id===b.dataset.id);lAns={};renderRead()});
   const s=lCur;
   if(!s._o)s._o=s.q.map(q=>fixed(q[1]));
   $("lBody").innerHTML=`<p class="pill" style="margin:0 0 12px">${esc(s.intro)}</p>${s.text?`<pre class="letter src" lang="de"></pre>`:""}
@@ -1061,12 +1348,16 @@ function renderRead(){
 }
 
 /* ---------- HÖREN ---------- */
-let hi=0,hPlays=0,hPick=null,hOrder=shuffle(HR.map((_,i)=>i)),hScore=0,hDone=0;
+let hi=0,hPlays=0,hPick=null,hScore=0,hDone=0,hDay=null;
 function renderListen(){
-  const it=HR[hOrder[hi%HR.length]];
+  if(hDay===null||selDay){const pd=pickDay();hDay=pd||"";selDay=null}
+  const list=hDay?HR2.filter(x=>x.d===hDay):HR;
+  $("hDays").innerHTML=[["","Grundübungen (12)"],...DAYS.map(d=>[d,DN(d)+(d===today()?" (heute)":"")])].map(([d,l])=>`<button class="chip" aria-pressed="${d===hDay}" data-day="${d}">${l}</button>`).join("");
+  $("hDays").querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{hDay=b.dataset.day;hi=0;hPick=null;hPlays=0;try{speechSynthesis.cancel()}catch(e){}renderListen()});
+  const it=list[hi%list.length];
   if(!it._o)it._o=fixed(it.o);
   const done=hPick!=null,ok=done&&hPick===it.o[0];
-  $("hBody").innerHTML=`<div class="q"><div class="meta"><span>${esc(it.c)}</span><span>Aufgabe ${hi%HR.length+1} / ${HR.length}</span></div>
+  $("hBody").innerHTML=`<div class="q"><div class="meta"><span>${esc(it.c)}</span><span>Aufgabe ${hi%list.length+1} / ${list.length}</span></div>
    <div class="play"><button class="bigplay" id="hPlay" aria-label="Abspielen"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
    <div><b>Hören</b><br><span class="pill">${hPlays===0?"In der Prüfung hörst du jeden Text 1- oder 2-mal.":hPlays===1?"1× gehört":"2× gehört"}</span></div></div>
    <div class="s2" lang="de" style="margin-top:16px;font-weight:700">${esc(it.q)}</div>
