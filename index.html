@@ -139,6 +139,9 @@ textarea:focus-visible{outline:3px solid var(--hi)}
 .bigplay:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
 .chips.small .chip{min-height:40px;font-size:15px}
 .pic{display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1.5px solid var(--line)}
+.photorow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 12px}
+.filebtn{display:inline-flex;align-items:center}
+img.pic{object-fit:cover;aspect-ratio:8/5}
 .scene{background:var(--hi);color:var(--hiink);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .pts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.pts span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700}
 a{color:var(--blue)}
@@ -1224,6 +1227,187 @@ const HR2=[
 {d:"2026-12-17",c:"Teil 2: Durchsage",a:"Liebe Kundinnen und Kunden, heute ist unser Supermarkt ausnahmsweise bis zweiundzwanzig Uhr geöffnet. An der Fleischtheke bekommen Sie heute zwanzig Prozent Rabatt.",q:"Was gibt es heute an der Fleischtheke?",o:["20 Prozent Rabatt","ein Gratis-Geschenk","nichts Besonderes"]},
 {d:"2026-12-17",c:"Teil 3: Gespräch",a:"A: Na, bist du nervös wegen morgen?\nB: Ein bisschen. Ich habe viel gelernt, aber Hören ist für mich am schwersten.\nA: Lies zuerst die Fragen und bleib ruhig. Du schaffst das!\nB: Danke! Ich gehe heute früh ins Bett.",q:"Für die Person ist Hören am schwierigsten.",o:["richtig","falsch"]},
 {d:"2026-12-17",c:"Teil 4: Meinung",a:"Vor einer Prüfung lerne ich am letzten Tag nichts Neues mehr. Ich wiederhole nur ein bisschen, gehe spazieren und schlafe gut. Dann bin ich am nächsten Tag fit.",q:"Was macht die Person am Tag vor der Prüfung?",o:["Sie wiederholt nur ein bisschen und ruht sich aus.","Sie lernt den ganzen Tag.","Sie geht feiern."]}];
+/* ---------- TAGESAUFGABEN 7.12. ---------- */
+WT2.unshift({id:"d07w",d:"2026-12-07",t:"Paket für den Nachbarn",typ:"halbformell",an:"Nachbar Herr Wolf",sit:"Sie haben für Ihren Nachbarn, Herrn Wolf, ein Paket angenommen. Er war nicht zu Hause. Schreiben Sie ihm eine Nachricht.",lp:["Was haben Sie wann angenommen?","Wann kann er das Paket abholen?","Sie sind ab Freitag nicht da: Was machen Sie dann?","Angebot oder Frage am Ende"],
+m:`Lieber Herr Wolf,
+
+heute Vormittag war der Paketbote da. Sie waren leider nicht zu Hause, deshalb habe ich ein großes Paket für Sie angenommen. Es ist ziemlich schwer, vielleicht sind Bücher darin. Sie können das Paket gern heute Abend ab 18 Uhr oder morgen den ganzen Tag bei mir abholen. Klingeln Sie einfach bei Haddad im zweiten Stock. Ab Freitag bin ich leider eine Woche verreist. Wenn Sie bis Donnerstag keine Zeit haben, gebe ich das Paket Frau Schneider im Erdgeschoss. Ist das für Sie in Ordnung?
+
+Viele Grüße
+Karim Haddad`});
+LS2.unshift(
+{id:"d07a",d:"2026-12-07",t:"Teil 2: Anzeigen",intro:"Lesen Sie die Situation und die zwei Anzeigen. Welche Anzeige passt?",q:[
+["Sie möchten nach Feierabend Sport machen. Sie arbeiten bis 18 Uhr.\n\nA: Fitnessstudio „Aktiv“: Montag bis Freitag 6–23 Uhr, ohne Vertrag, 25 € im Monat.\nB: Rückengymnastik für Senioren: dienstags 10 Uhr im Gemeindehaus.",["A","B"],"Abends nach 18 Uhr geöffnet: A."],
+["Ihr Handy ist heruntergefallen, das Display ist kaputt.\n\nA: Handy-Doktor: Displayreparatur in 1 Stunde, ohne Termin.\nB: Neue Handyverträge mit 20 GB Internet ab 9,99 € im Monat.",["A","B"],"Reparatur: A."],
+["Sie suchen für Ihre Mutter (70) eine Hilfe im Haushalt.\n\nA: Reinigungsfirma Blitz: Büroreinigung für Firmen.\nB: Freundliche Haushaltshilfe für ältere Menschen: Einkaufen, Putzen, Kochen. Stundenweise.",["B","A"],"Hilfe für ältere Menschen zu Hause: B."]]},
+{id:"d07b",d:"2026-12-07",t:"Teil 4: Elterninfo Schule",intro:"Lesen Sie die Information. Richtig oder falsch?",text:`Information der Grundschule am Park
+Ab Januar bieten wir an drei Nachmittagen eine Hausaufgabenhilfe an: montags, mittwochs und donnerstags von 13:30 bis 15:00 Uhr. Die Kinder machen ihre Hausaufgaben mit Lehrerinnen und Studentinnen.
+Die Hausaufgabenhilfe ist kostenlos. Ihr Kind kann an einem, zwei oder drei Tagen kommen. Bitte melden Sie Ihr Kind bis 20. Dezember im Sekretariat an.
+Kinder, die bis 16 Uhr bleiben, bekommen um 15 Uhr einen kleinen Snack.`,
+q:[["Die Hausaufgabenhilfe gibt es jeden Tag.",["falsch","richtig"],"Nur montags, mittwochs und donnerstags."],
+["Die Eltern müssen für die Hilfe nichts bezahlen.",["richtig","falsch"],"„Die Hausaufgabenhilfe ist kostenlos.“"],
+["Man muss sein Kind im Sekretariat anmelden.",["richtig","falsch"],"Anmeldung bis 20. Dezember im Sekretariat."]]});
+HR2.unshift(
+{d:"2026-12-07",c:"Teil 1: Ansage am Telefon",a:"Guten Tag, hier ist die Zahnarztpraxis Doktor Berg. Sie haben morgen um vierzehn Uhr einen Termin. Bitte kommen Sie zehn Minuten früher, weil wir noch ein Formular brauchen. Wenn Sie nicht kommen können, sagen Sie bitte bis heute Abend ab.",q:"Warum soll der Patient früher kommen?",o:["Er muss ein Formular ausfüllen.","Der Arzt hat wenig Zeit.","Die Praxis schließt früher."]},
+{d:"2026-12-07",c:"Teil 2: Radio",a:"Eine Meldung aus der Stadt: Ab Montag kostet das Parken in der Innenstadt drei Euro pro Stunde statt zwei Euro. Wer mit Bus und Bahn kommt, kann am Samstag kostenlos fahren.",q:"Was ist am Samstag kostenlos?",o:["Bus und Bahn","das Parken","nichts"]},
+{d:"2026-12-07",c:"Teil 3: Gespräch",a:"A: Hallo Petra, hast du schon ein Geschenk für Ahmet? Er hat am Freitag Geburtstag.\nB: Noch nicht. Ich dachte an ein Buch.\nA: Er liest nicht so gern. Wie wäre es mit Kinokarten?\nB: Gute Idee, die kaufe ich morgen.",q:"Petra kauft ein Buch für Ahmet.",o:["falsch","richtig"]},
+{d:"2026-12-07",c:"Teil 4: Meinung",a:"Ich finde, man sollte Kindern früh Geld geben, zum Beispiel jede Woche ein bisschen Taschengeld. So lernen sie, mit Geld umzugehen und zu sparen.",q:"Warum sollen Kinder Taschengeld bekommen?",o:["Sie lernen, mit Geld umzugehen.","Sie können mehr Süßigkeiten kaufen.","Die Eltern haben dann weniger Arbeit."]});
+/* ---------- TAGESAUFGABEN: SPRECHEN ---------- */
+const SP2D=[
+{d:"2026-12-07",t:"Im Bus",b:"Ein voller gelber Bus, Linie 7. In allen Fenstern sieht man viele Leute.",f:["Was sehen Sie auf dem Bild?","Wie fahren Sie zur Arbeit oder zum Kurs?","Wie ist der Verkehr in Ihrem Heimatland?"],
+m:"Auf dem Bild sehe ich einen Bus. Er ist sehr voll, in allen Fenstern sieht man Leute. Ich glaube, es ist morgens und die Leute fahren zur Arbeit oder zur Schule. Ich fahre jeden Tag mit der Straßenbahn zum Kurs. Das dauert zwanzig Minuten. Morgens ist sie auch oft voll. Ich habe eine Monatskarte, das ist günstiger. In meinem Heimatland fahren viele Leute mit dem Auto oder mit Sammeltaxis. Busse fahren nicht so pünktlich wie hier."},
+{d:"2026-12-08",t:"Kochen zu Hause",b:"Ein Vater und seine Tochter kochen zusammen in der Küche. Auf dem Herd steht ein Topf.",f:["Was sehen Sie auf dem Bild?","Wer kocht bei Ihnen zu Hause?","Was ist ein typisches Essen in Ihrem Heimatland?"],
+m:"Auf dem Bild sind ein Vater und seine Tochter in der Küche. Sie kochen zusammen, vielleicht eine Suppe. Das Mädchen schneidet Gemüse und lacht. Bei uns zu Hause kochen meine Frau und ich abwechselnd. Am Wochenende helfen auch die Kinder. In meinem Heimatland isst man oft Couscous mit Gemüse und Fleisch. Das kochen wir hier auch, aber manche Zutaten sind schwer zu finden."},
+{d:"2026-12-09",t:"Hausaufgaben",b:"Ein Junge sitzt am Schreibtisch und macht Hausaufgaben. Die Mutter sitzt neben ihm und hilft.",f:["Was sehen Sie auf dem Bild?","Helfen Sie Ihren Kindern bei den Hausaufgaben?","Wie war die Schule in Ihrem Heimatland?"],
+m:"Auf dem Bild sitzt ein Junge an einem Schreibtisch. Er macht Hausaufgaben, ich glaube Mathe. Seine Mutter sitzt neben ihm und erklärt ihm etwas. Ich helfe meinem Sohn auch bei den Hausaufgaben, aber Deutsch ist manchmal schwer für mich. Dann geht er zur Hausaufgabenhilfe in der Schule. In meinem Heimatland waren die Klassen sehr groß, oft vierzig Schüler. Hier sind die Klassen kleiner, das finde ich gut."},
+{d:"2026-12-10",t:"Sport im Verein",b:"Junge Leute spielen in einer Sporthalle Basketball. Eine Trainerin pfeift.",f:["Was sehen Sie auf dem Bild?","Machen Sie Sport? Welchen?","Ist Sport in Ihrem Heimatland wichtig?"],
+m:"Auf dem Bild spielen junge Leute Basketball in einer Sporthalle. Eine Trainerin steht am Rand und pfeift. Alle tragen Sportkleidung. Ich spiele gern Fußball. Jeden Sonntag spiele ich mit Freunden im Park. Ich möchte auch in einen Verein gehen, aber ich habe wenig Zeit. In meinem Heimatland ist Fußball sehr wichtig. Fast alle Kinder spielen auf der Straße Fußball."},
+{d:"2026-12-11",t:"Handy und Medien",b:"Eine Familie sitzt auf dem Sofa. Jeder schaut auf sein eigenes Handy, niemand spricht.",f:["Was sehen Sie auf dem Bild?","Wie lange benutzen Sie Ihr Handy am Tag?","Was denken Sie über Handys für Kinder?"],
+m:"Auf dem Bild sitzt eine Familie auf dem Sofa. Alle schauen auf ihr Handy, niemand spricht miteinander. Das finde ich ein bisschen traurig. Ich benutze mein Handy jeden Tag ungefähr zwei Stunden, vor allem für Nachrichten und zum Deutschlernen. Beim Essen legen wir die Handys weg. Ich finde, kleine Kinder brauchen noch kein eigenes Handy. Sie sollen lieber draußen spielen."},
+{d:"2026-12-12",t:"Urlaub",b:"Eine Familie mit Koffern steht am Flughafen und schaut auf die Anzeigetafel.",f:["Was sehen Sie auf dem Bild?","Wohin fahren Sie gern in den Urlaub?","Wie machen Familien in Ihrem Heimatland Urlaub?"],
+m:"Auf dem Bild ist eine Familie am Flughafen. Sie haben große Koffer und schauen auf die Anzeigetafel. Vielleicht suchen sie ihren Flug. Ich fahre im Urlaub meistens in meine Heimat und besuche meine Familie. Der Flug ist oft teuer, deshalb buche ich früh. Letztes Jahr waren wir auch an der Nordsee, das war sehr schön. In meinem Heimatland machen viele Familien Urlaub am Meer bei Verwandten."},
+{d:"2026-12-13",t:"Nachbarn helfen",b:"Ein junger Mann trägt einer älteren Frau die Einkaufstaschen die Treppe hoch.",f:["Was sehen Sie auf dem Bild?","Wie ist der Kontakt zu Ihren Nachbarn?","Wie ist das Leben mit Nachbarn in Ihrem Heimatland?"],
+m:"Auf dem Bild hilft ein junger Mann einer älteren Frau. Er trägt ihre Einkaufstaschen die Treppe hoch. Die Frau lächelt, sie ist bestimmt froh. Ich habe einen guten Kontakt zu meinen Nachbarn. Wir grüßen uns und manchmal nehme ich Pakete für sie an. In meinem Heimatland kennen sich die Nachbarn sehr gut. Man besucht sich oft und hilft sich gegenseitig. Hier ist das ein bisschen anders, die Leute sind mehr allein."},
+{d:"2026-12-14",t:"Im Deutschkurs",b:"Erwachsene sitzen in einem Klassenzimmer. Eine Lehrerin schreibt etwas an die Tafel.",f:["Was sehen Sie auf dem Bild?","Wie lernen Sie Deutsch?","Was ist für Sie am schwersten?"],
+m:"Auf dem Bild ist ein Deutschkurs. Die Teilnehmer sitzen an Tischen und eine Lehrerin schreibt etwas an die Tafel. Ich glaube, sie erklärt die Grammatik. Ich lerne Deutsch im Integrationskurs und zu Hause mit einer App. Außerdem schaue ich deutsche Nachrichten. Am schwersten finde ich die Artikel, der, die, das, und das Hören, weil die Leute schnell sprechen."},
+{d:"2026-12-15",t:"Winter",b:"Kinder bauen im Park einen Schneemann. Es schneit, alle tragen Mützen und Handschuhe.",f:["Was sehen Sie auf dem Bild?","Wie gefällt Ihnen der Winter in Deutschland?","Wie ist das Wetter in Ihrem Heimatland?"],
+m:"Auf dem Bild spielen Kinder im Schnee. Sie bauen einen Schneemann und haben Mützen und Handschuhe an. Es schneit und alles ist weiß. Der Winter in Deutschland ist für mich sehr kalt und dunkel. Um vier Uhr ist es schon dunkel, das mag ich nicht. Aber meine Kinder freuen sich über den Schnee. In meinem Heimatland ist der Winter mild, und es gibt fast nie Schnee."},
+{d:"2026-12-16",t:"Hausarbeit",b:"Ein Mann saugt Staub im Wohnzimmer, eine Frau hängt Wäsche auf.",f:["Was sehen Sie auf dem Bild?","Wer macht bei Ihnen die Hausarbeit?","Wie ist das in Ihrem Heimatland?"],
+m:"Auf dem Bild machen ein Mann und eine Frau Hausarbeit. Der Mann saugt Staub und die Frau hängt Wäsche auf. Sie arbeiten zusammen. Bei uns teilen wir die Hausarbeit auch. Ich koche und gehe einkaufen, meine Frau macht die Wäsche. Am Samstag putzen wir zusammen die Wohnung. In meinem Heimatland machen oft nur die Frauen die Hausarbeit. Aber das ändert sich langsam."},
+{d:"2026-12-17",t:"Beim Amt",b:"Mehrere Leute sitzen in einem Wartebereich im Amt. Oben an der Wand zeigt ein Bildschirm Wartenummern.",f:["Was sehen Sie auf dem Bild?","Welche Erfahrungen haben Sie mit Ämtern in Deutschland?","Wie ist das in Ihrem Heimatland?"],
+m:"Auf dem Bild sieht man einen Wartebereich in einem Amt. Viele Leute sitzen und warten. Oben ist ein Bildschirm mit Nummern. Ich war schon oft beim Amt, zum Beispiel bei der Anmeldung und bei der Ausländerbehörde. Man braucht immer einen Termin und viele Unterlagen. Das war am Anfang schwer für mich. In meinem Heimatland geht man ohne Termin hin, aber man wartet manchmal sehr lange."}];
+const SP3D=[
+{d:"2026-12-07",t:"Nachbarschaftsfest",s:"In Ihrem Haus soll im Sommer ein Fest für alle Nachbarn stattfinden. Planen Sie zusammen.",p:["Wann?","Wo?","Essen und Getränke?","Musik oder Spiele für Kinder?","Wer macht was?"],
+m:`A: Wollen wir ein Fest für alle Nachbarn machen?
+B: Gute Idee! Wann passt es am besten?
+A: Ich schlage einen Samstag im Juni vor, zum Beispiel den 20. Juni.
+B: Einverstanden. Wo feiern wir? Im Hof?
+A: Ja, im Hof ist genug Platz. Wenn es regnet, können wir in den Keller gehen.
+B: Und das Essen? Jeder bringt etwas mit?
+A: Genau, jede Familie bringt ein Gericht aus ihrem Land mit. Das ist international!
+B: Toll. Ich kümmere mich um die Getränke. Und für die Kinder?
+A: Wir können Spiele machen, vielleicht Sackhüpfen. Das organisiere ich.
+B: Gut. Ich schreibe einen Zettel für alle Nachbarn und hänge ihn unten auf.
+A: Also: 20. Juni im Hof, jeder bringt Essen, du machst Getränke und den Zettel, ich die Spiele.`},
+{d:"2026-12-08",t:"Kochabend im Kurs",s:"Ihr Deutschkurs möchte zusammen kochen. Jeder bringt ein Rezept aus seinem Land mit. Planen Sie den Abend.",p:["Wann und wo?","Welche Gerichte?","Einkaufen?","Kosten?","Aufräumen?"],
+m:`A: Wann machen wir den Kochabend? Vielleicht am Freitagabend?
+B: Freitag ist gut. Aber wo? Im Kursraum gibt es keine Küche.
+A: Das Stadtteilzentrum hat eine große Küche. Ich frage, ob wir sie benutzen dürfen.
+B: Super. Was kochen wir? Jeder ein Gericht?
+A: Das ist zu viel. Ich schlage vor, wir machen drei Gerichte: eine Suppe, ein Hauptgericht und einen Nachtisch.
+B: Gute Idee. Wer kauft ein?
+A: Ich kann am Freitagmittag einkaufen gehen, wenn du mitkommst.
+B: Ja, gern. Wie viel kostet das ungefähr?
+A: Ich denke, fünf Euro pro Person reichen.
+B: Okay. Und nach dem Essen räumen alle zusammen auf.
+A: Genau. Also: Freitag im Stadtteilzentrum, drei Gerichte, wir kaufen zusammen ein.`},
+{d:"2026-12-09",t:"Hochzeitsgeschenk für Kollegin",s:"Ihre Kollegin heiratet. Sie möchten zusammen mit den anderen Kollegen ein Geschenk kaufen.",p:["Was schenken?","Wie viel Geld?","Wer sammelt?","Wer kauft?","Karte?"],
+m:`A: Hast du gehört? Anna heiratet nächsten Monat!
+B: Ja, toll! Wollen wir ihr ein Geschenk von allen Kollegen machen?
+A: Unbedingt. Was schenken wir? Vielleicht Geld?
+B: Geld finde ich nicht so persönlich. Wie wäre es mit einem Gutschein für ein schönes Restaurant?
+A: Gute Idee! Wie viel soll jeder geben?
+B: Ich schlage zehn Euro pro Person vor. Wir sind fünfzehn Kollegen.
+A: Dann haben wir hundertfünfzig Euro. Das ist genug. Wer sammelt das Geld?
+B: Das mache ich. Kannst du den Gutschein kaufen?
+A: Ja, ich kaufe ihn am Samstag. Und eine Karte, auf die alle unterschreiben.
+B: Prima. Also: Gutschein für ein Restaurant, ich sammle das Geld, du kaufst Gutschein und Karte.`},
+{d:"2026-12-10",t:"Wohnung streichen",s:"Ihr Freund zieht in eine neue Wohnung. Die Wände müssen gestrichen werden. Planen Sie zusammen, wie Sie helfen.",p:["Wann?","Farbe und Material kaufen?","Wer hilft noch?","Essen?","Wie lange?"],
+m:`A: Unser Freund Samir braucht Hilfe beim Streichen. Wann haben wir Zeit?
+B: Am Samstag kann ich ab neun Uhr.
+A: Ich auch. Wir brauchen Farbe, Pinsel und Rollen. Wer kauft das?
+B: Ich habe ein Auto, ich kann am Freitag in den Baumarkt fahren.
+A: Super. Welche Farbe nehmen wir?
+B: Samir möchte Weiß, nur im Kinderzimmer Hellblau.
+A: Gut. Sollen wir noch jemanden fragen? Zu dritt geht es schneller.
+B: Ich frage Tarek, er hat Erfahrung.
+A: Und das Essen? Ich bringe Brötchen und Getränke mit.
+B: Prima. Ich glaube, wir brauchen einen ganzen Tag.
+A: Also: Samstag ab neun, du kaufst die Farbe, ich bringe das Essen, und du fragst Tarek.`},
+{d:"2026-12-11",t:"Zoo-Ausflug mit Kindern",s:"Sie möchten mit Ihren Kindern und den Kindern Ihres Freundes in den Zoo gehen. Planen Sie zusammen.",p:["Wann?","Wie fahren?","Eintritt?","Essen?","Treffpunkt?"],
+m:`A: Wollen wir mit den Kindern in den Zoo gehen?
+B: Ja, die Kinder freuen sich bestimmt! Wann?
+A: Am Samstag ist Familientag, dann ist der Eintritt für Kinder kostenlos.
+B: Perfekt. Wie fahren wir hin? Mit dem Auto?
+A: Lieber mit der Straßenbahn. Parken am Zoo ist teuer.
+B: Einverstanden. Was machen wir mit dem Essen? Im Zoo ist es teuer.
+A: Wir bringen Brote und Obst mit und machen ein Picknick.
+B: Gute Idee. Ich mache Brote, du bringst Obst und Wasser mit?
+A: Okay. Wo treffen wir uns?
+B: Um zehn Uhr an der Haltestelle Marktplatz.
+A: Abgemacht! Samstag um zehn am Marktplatz, mit der Straßenbahn, und wir picknicken im Zoo.`},
+{d:"2026-12-12",t:"Spielplatz aufräumen",s:"Der Spielplatz in Ihrer Straße ist schmutzig. Sie möchten mit Nachbarn eine Aufräumaktion machen.",p:["Wann?","Wer macht mit?","Was braucht man?","Wohin mit dem Müll?","Danach?"],
+m:`A: Der Spielplatz ist so schmutzig. Wollen wir ihn mit den Nachbarn sauber machen?
+B: Gute Idee. Wann? Vielleicht nächsten Samstagvormittag?
+A: Ja, um zehn Uhr. Wie informieren wir die Nachbarn?
+B: Ich schreibe einen Zettel und hänge ihn in alle Hauseingänge.
+A: Super. Was brauchen wir? Handschuhe und Müllsäcke?
+B: Genau. Ich frage bei der Stadt, ob sie uns Säcke geben.
+A: Und wohin mit dem Müll?
+B: Die Stadt holt die Säcke am Montag ab, wenn wir sie anmelden.
+A: Gut, das melde ich an. Danach können wir zusammen Kaffee trinken.
+B: Schöne Idee! Ich backe einen Kuchen.
+A: Also: Samstag um zehn, du machst den Zettel und den Kuchen, ich melde den Müll bei der Stadt an.`},
+{d:"2026-12-13",t:"Weihnachtsfeier im Kurs",s:"Ihr Deutschkurs möchte vor den Ferien eine kleine Weihnachtsfeier machen. Planen Sie zusammen.",p:["Wann?","Essen und Getränke?","Musik?","Geschenke (Wichteln)?","Wer macht was?"],
+m:`A: Vor den Ferien möchten alle eine kleine Feier machen. Wann passt es?
+B: Am letzten Kurstag, am Freitag, nach der Pause.
+A: Gut. Was essen wir? Jeder bringt etwas mit?
+B: Ja, Plätzchen, Kuchen oder etwas aus seinem Land.
+A: Ich bringe Tee und Saft mit. Sollen wir auch Musik machen?
+B: Gern, ich habe eine kleine Musikbox. Ich mache eine Playlist mit Liedern aus allen Ländern.
+A: Super! Wollen wir auch wichteln?
+B: Was ist das?
+A: Jeder kauft ein kleines Geschenk für eine Person, die er vorher zieht. Maximal fünf Euro.
+B: Lustige Idee! Ich schreibe die Namen auf Zettel.
+A: Also: Freitag nach der Pause, jeder bringt Essen, ich Getränke, du Musik und die Zettel.`},
+{d:"2026-12-14",t:"Lerngruppe für die Prüfung",s:"Sie und ein Kursteilnehmer möchten zusammen für die DTZ-Prüfung lernen. Planen Sie die Lerngruppe.",p:["Wann und wie oft?","Wo?","Was üben?","Wer kommt noch mit?","Material?"],
+m:`A: Die Prüfung ist bald. Wollen wir zusammen lernen?
+B: Ja, sehr gern! Wann hast du Zeit?
+A: Ich schlage vor, dreimal pro Woche, montags, mittwochs und freitags nach dem Kurs.
+B: Zweimal ist besser für mich, ich arbeite am Freitag.
+A: Okay, dann Montag und Mittwoch. Wo treffen wir uns?
+B: In der Stadtbibliothek gibt es kleine Lernräume.
+A: Super. Was üben wir? Ich finde Sprechen am wichtigsten.
+B: Ja, und Briefe schreiben. Wir können unsere Briefe gegenseitig korrigieren.
+A: Gute Idee. Sollen wir noch Fatima fragen?
+B: Ja, zu dritt können wir Teil 3 gut üben. Ich bringe die Übungstests mit.
+A: Also: Montag und Mittwoch in der Bibliothek, Sprechen und Schreiben, du fragst Fatima und bringst die Tests.`},
+{d:"2026-12-15",t:"Neue Kollegin begrüßen",s:"Eine neue Kollegin aus Spanien fängt bei Ihnen in der Firma an. Sie möchten ihr helfen.",p:["Erster Tag?","Firma zeigen?","Mittagessen?","Stadt zeigen?","Hilfe bei Ämtern?"],
+m:`A: Am Montag kommt die neue Kollegin, Lucía. Wie können wir ihr helfen?
+B: Am ersten Tag kann ich ihr die Firma zeigen und die anderen Kollegen vorstellen.
+A: Gute Idee. Und mittags gehen wir zusammen in die Kantine.
+B: Ja. Sie ist neu in der Stadt, oder?
+A: Genau. Wir können ihr am Wochenende die Stadt zeigen.
+B: Am Samstag habe ich Zeit. Wir könnten zum Markt und an den Fluss gehen.
+A: Schön. Sie muss sich bestimmt auch beim Bürgeramt anmelden.
+B: Ich kann ihr erklären, wie man einen Termin bucht. Das war für mich am Anfang schwer.
+A: Prima. Ich gebe ihr meine Handynummer, falls sie Fragen hat.
+B: Also: Ich zeige die Firma, mittags Kantine zusammen, Samstag Stadtrundgang, und ich helfe beim Termin.`},
+{d:"2026-12-16",t:"Picknick im Park",s:"Sie möchten mit Freunden am Sonntag ein Picknick im Park machen. Planen Sie zusammen.",p:["Wann?","Welcher Park?","Essen und Trinken?","Was mitnehmen?","Wenn es regnet?"],
+m:`A: Wollen wir am Sonntag ein Picknick machen?
+B: Ja, gern! Um wie viel Uhr?
+A: Mittags, so um zwölf Uhr.
+B: Okay. In welchen Park gehen wir? Stadtpark oder Rheinpark?
+A: Lieber Rheinpark, dort gibt es einen Spielplatz für die Kinder.
+B: Gute Idee. Was nehmen wir mit?
+A: Ich mache Salat und Brot. Kannst du Obst und Getränke mitbringen?
+B: Klar. Wir brauchen auch eine Decke und Teller.
+A: Die Decke habe ich. Und vielleicht einen Ball für die Kinder.
+B: Und wenn es regnet?
+A: Dann gehen wir zu mir und machen das Picknick im Wohnzimmer.
+B: Schön! Also: Sonntag um zwölf im Rheinpark, du Salat, Brot und Decke, ich Obst und Getränke.`},
+{d:"2026-12-17",t:"Nach der Prüfung feiern",s:"Morgen ist die DTZ-Prüfung. Sie möchten danach mit anderen Kursteilnehmern feiern. Planen Sie zusammen.",p:["Wann?","Wo?","Wen einladen?","Essen?","Kosten?"],
+m:`A: Nach der Prüfung müssen wir feiern! Wann treffen wir uns?
+B: Die Prüfung ist um vierzehn Uhr fertig. Vielleicht um achtzehn Uhr?
+A: Einverstanden. Wo feiern wir? In einem Restaurant?
+B: Ich kenne ein gutes syrisches Restaurant in der Nähe vom Bahnhof. Es ist nicht teuer.
+A: Super. Wen laden wir ein? Den ganzen Kurs?
+B: Ja, und unsere Lehrerin natürlich!
+A: Gute Idee. Wie viele Personen sind das?
+B: Ungefähr fünfzehn. Ich reserviere morgen früh einen Tisch.
+A: Und die Kosten? Jeder zahlt für sich, oder?
+B: Ja, aber das Essen für die Lehrerin bezahlen wir zusammen.
+A: Prima. Ich schreibe es in die Kursgruppe. Also: Freitag um achtzehn Uhr im Restaurant, du reservierst, ich informiere alle.`}];
 
 const DN=d=>{const [y,m,dd]=d.split("-").map(Number);return ["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(y,m-1,dd).getDay()]+" "+dd+"."+m+"."};
 const DAYS=[...new Set(WT2.map(t=>t.d))];
@@ -1234,7 +1418,8 @@ WT.push(...WT2);LS.push(...LS2);
 PL.forEach(([d,lab,items])=>{if(!DAYS.includes(d))return;const w=WT2.find(t=>t.d===d),ls=LS2.filter(s=>s.d===d).map(s=>s.t).join(" + ");
   items.forEach(it=>{if(it[1]==="write")it[2]=`Schreiben: Tagesbrief „${w.t}“ mit 30-Minuten-Timer, dann KI-Feedback`;
     if(it[1]==="read")it[2]=(lab.startsWith("Probe")?it[2]+", danach ":"Lesen: ")+"Tagesaufgaben ("+ls+")";
-    if(it[1]==="listen")it[2]=(lab.startsWith("Probe")?it[2]+", danach ":"Hören: ")+"4 neue Tagesaufgaben (Teil 1 bis 4)";});});
+    if(it[1]==="listen")it[2]=(lab.startsWith("Probe")?it[2]+", danach ":"Hören: ")+"4 neue Tagesaufgaben (Teil 1 bis 4)";
+    if(it[1]==="speak"){const a=SP2D.find(x=>x.d===d),b=SP3D.find(x=>x.d===d);it[2]=(lab.startsWith("Probe")?it[2]+", dann ":"Sprechen: ")+`Teil 2 „${a.t}“ + Teil 3 „${b.t}“`}});});
 
 /* ---------- SHARED HELPERS ---------- */
 const GAST1="https://www.gast.de/fileadmin/gast.de/GAST/5_DTZ/PDF/gast_DTZ_UEbungssatz_1.pdf",GAST2="https://www.gast.de/fileadmin/gast.de/GAST/5_DTZ/PDF/gast_DTZ_UEbungssatz_2.pdf";
@@ -1261,7 +1446,7 @@ function renderPlan(){
     <ul>${items.map(([min,a,txt],i)=>`<li><label><input type="checkbox" data-d="${d}" data-i="${i}"${done.includes(i)?" checked":""}><span class="pm">${min} Min</span><span class="pa">${AREA[a]}</span><span class="px">${esc(txt)}</span></label>${a!=="plan"?`<button class="mini" data-go="${a}" data-d="${d}">Öffnen</button>`:""}</li>`).join("")}</ul></details>`}).join("");
   $("planList").querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{const d=c.dataset.d,i=+c.dataset.i;S.plan[d]=S.plan[d]||[];
     S.plan[d]=c.checked?[...new Set([...S.plan[d],i])]:S.plan[d].filter(x=>x!==i);persist();renderPlan()});
-  $("planList").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{selDay=b.dataset.d;wCur=null;lCur=null;hi=0;hPick=null;hPlays=0;const v={words:"words",gram:"gram",write:"write",read:"read",listen:"listen",speak:"speak",stats:"stats"}[b.dataset.go];show(v);history.replaceState(null,"","#"+v);scrollTo(0,0)});
+  $("planList").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{selDay=b.dataset.d;wCur=null;lCur=null;hi=0;hPick=null;hPlays=0;hDay=null;spDay=null;spI=0;if(b.dataset.go==="speak")spT="2";const v={words:"words",gram:"gram",write:"write",read:"read",listen:"listen",speak:"speak",stats:"stats"}[b.dataset.go];show(v);history.replaceState(null,"","#"+v);scrollTo(0,0)});
 }
 
 /* ---------- SCHREIBEN ---------- */
@@ -1350,7 +1535,7 @@ function renderRead(){
 /* ---------- HÖREN ---------- */
 let hi=0,hPlays=0,hPick=null,hScore=0,hDone=0,hDay=null;
 function renderListen(){
-  if(hDay===null||selDay){const pd=pickDay();hDay=pd||"";selDay=null}
+  if(hDay===null){const pd=pickDay();hDay=pd||""}
   const list=hDay?HR2.filter(x=>x.d===hDay):HR;
   $("hDays").innerHTML=[["","Grundübungen (12)"],...DAYS.map(d=>[d,DN(d)+(d===today()?" (heute)":"")])].map(([d,l])=>`<button class="chip" aria-pressed="${d===hDay}" data-day="${d}">${l}</button>`).join("");
   $("hDays").querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{hDay=b.dataset.day;hi=0;hPick=null;hPlays=0;try{speechSynthesis.cancel()}catch(e){}renderListen()});
@@ -1421,10 +1606,73 @@ const PICS={
  <rect x="20" y="160" width="360" height="22" rx="4" fill="#f5f0e6"/><rect x="20" y="182" width="360" height="68" fill="#7a3d2a"/>
  ${[60,115,170,230,285,340].map(x=>`<ellipse cx="${x}" cy="164" rx="16" ry="5" fill="#fff" stroke="#ddd"/>`).join("")}
  <ellipse cx="200" cy="160" rx="30" ry="10" fill="#e0a040"/><ellipse cx="140" cy="160" rx="16" ry="7" fill="#7cb342"/><ellipse cx="258" cy="160" rx="16" ry="7" fill="#d6402b"/>`};
+Object.assign(PICS,{
+"Im Bus":`<rect width="400" height="250" fill="#cfe3f5"/><rect x="20" y="40" width="360" height="170" rx="18" fill="#f2c230"/><rect x="20" y="180" width="360" height="30" fill="#d9a91f"/>
+ ${[40,120,200,280].map(x=>`<rect x="${x}" y="58" width="70" height="80" rx="6" fill="#bfe3ff"/>`).join("")}
+ ${[[60,"#c0392b",1],[90,"#2c3e50",2],[140,"#8e44ad",0],[170,"#16a085",3],[215,"#e67e22",1],[245,"#2980b9",4],[300,"#7f8c8d",2],[330,"#d35400",0]].map(([x,c,k],i)=>`<g clip-path="url(#bw)">${P(x,170+(i%2)*6,c,{k,s:.95,h:i%3?"#1e1e1e":"#6b4a2a"})}</g>`).join("")}
+ <clipPath id="bw"><rect x="20" y="58" width="360" height="80"/></clipPath>
+
+ <circle cx="90" cy="212" r="20" fill="#333"/><circle cx="310" cy="212" r="20" fill="#333"/><circle cx="90" cy="212" r="8" fill="#aaa"/><circle cx="310" cy="212" r="8" fill="#aaa"/>
+ <rect x="330" y="150" width="40" height="14" rx="3" fill="#fff"/><text x="350" y="161" font-size="11" text-anchor="middle" font-family="sans-serif" fill="#333">Linie 7</text>`,
+"Kochen zu Hause":`<rect width="400" height="250" fill="#fdf1dc"/><rect y="170" width="400" height="80" fill="#b98a5e"/><rect y="160" width="400" height="12" fill="#e9e1d4"/>
+ ${[20,80,140].map(x=>`<rect x="${x}" y="30" width="54" height="40" rx="4" fill="#9fc4a8"/>`).join("")}
+ <rect x="260" y="120" width="110" height="42" fill="#555"/><circle cx="290" cy="128" r="6" fill="#333"/><circle cx="340" cy="128" r="6" fill="#333"/>
+ <rect x="285" y="95" width="50" height="30" rx="4" fill="#c0392b"/><rect x="278" y="92" width="64" height="6" rx="3" fill="#a93226"/>
+ <path d="M300 88 q-5 -12 3 -22 M318 88 q-5 -12 3 -22" stroke="#bbb" stroke-width="3" fill="none"/>
+ ${P(220,200,"#2f6fb5",{k:1,s:1.2})}${P(130,200,"#e84393",{k:1,s:.8,h:"#1e1e1e",extra:`<rect x="-30" y="-36" width="34" height="6" fill="#8d6e63"/><circle cx="-20" cy="-40" r="5" fill="#e67e22"/><circle cx="-10" cy="-40" r="5" fill="#27ae60"/>`})}`,
+"Hausaufgaben":`<rect width="400" height="250" fill="#eaf2e3"/><rect x="250" y="30" width="120" height="80" fill="#fff" stroke="#c9b89a" stroke-width="5"/><path d="M265 90 l25 -30 l20 20 l15 -15 l30 25" stroke="#7cb342" stroke-width="4" fill="none"/>
+ <rect y="200" width="400" height="50" fill="#c8a982"/>
+ <rect x="80" y="140" width="240" height="12" fill="#8d6e63"/><rect x="90" y="152" width="10" height="50" fill="#6d4c41"/><rect x="300" y="152" width="10" height="50" fill="#6d4c41"/>
+ ${P(160,200,"#27ae60",{k:2,s:.9,sit:1})}${P(250,200,"#9b59b6",{k:2,s:1.1,sit:1,h:"#1e1e1e"})}
+ <rect x="150" y="126" width="60" height="14" fill="#fff" stroke="#999"/><path d="M180 126 v14" stroke="#999"/><rect x="215" y="128" width="30" height="5" rx="2" fill="#f1c40f" transform="rotate(-20 230 130)"/>`,
+"Sport im Verein":`<rect width="400" height="250" fill="#f3e3c3"/><rect y="190" width="400" height="60" fill="#d4a35f"/><path d="M0 220 h400" stroke="#fff" stroke-width="3"/><circle cx="200" cy="220" r="30" stroke="#fff" stroke-width="3" fill="none"/>
+ <rect x="345" y="40" width="40" height="30" fill="#fff" stroke="#c0392b" stroke-width="3"/><rect x="360" y="70" width="6" height="120" fill="#888"/><circle cx="350" cy="82" r="12" fill="none" stroke="#e67e22" stroke-width="3"/>
+ ${P(120,205,"#c0392b",{k:1})}${P(190,205,"#2980b9",{k:3,h:"#1e1e1e"})}${P(260,205,"#c0392b",{k:0,h:"#c48a3a"})}${P(55,205,"#2c3e50",{k:4,s:1.1,h:"#6b4a2a",extra:`<rect x="10" y="-62" width="10" height="5" fill="#333"/>`})}
+ <circle cx="230" cy="110" r="13" fill="#e67e22" stroke="#7a3a10" stroke-width="2"/>`,
+"Handy und Medien":`<rect width="400" height="250" fill="#e8e4f3"/><rect y="200" width="400" height="50" fill="#bca98a"/><rect x="280" y="40" width="90" height="60" rx="4" fill="#2c3e50"/>
+ <rect x="50" y="130" width="300" height="70" rx="16" fill="#5d6d7e"/><rect x="40" y="110" width="320" height="40" rx="16" fill="#717d8c"/>
+ ${[[100,"#e74c3c",1,0],[160,"#f1c40f",1,.75],[220,"#3498db",1,0],[285,"#27ae60",1,.75]].map(([x,c,k,sm])=>P(x,185,c,{k,sit:1,s:sm||1,h:"#1e1e1e",extra:`<rect x="-6" y="-58" width="12" height="18" rx="2" fill="#222"/><rect x="-4" y="-56" width="8" height="13" fill="#7fd3ff"/>`})).join("")}`,
+"Urlaub":`<rect width="400" height="250" fill="#eef3f8"/><rect y="200" width="400" height="50" fill="#c5ced6"/>
+ <rect x="40" y="25" width="200" height="80" rx="6" fill="#1d2a44"/>${[0,1,2].map(i=>`<rect x="52" y="${38+i*20}" width="70" height="10" fill="#ffd43b"/><rect x="132" y="${38+i*20}" width="40" height="10" fill="#9be7ff"/><rect x="182" y="${38+i*20}" width="44" height="10" fill="${i===1?"#ff6b6b":"#9be7ff"}"/>`).join("")}
+ <path d="M300 50 l60 -10 l-10 10 l20 12 l-12 2 l-15 -8 l-40 10z" fill="#9aa5b1"/>
+ ${P(130,215,"#2f6fb5",{k:3,s:1.15})}${P(185,215,"#e84393",{k:3,s:1.05,h:"#1e1e1e"})}${P(225,215,"#f39c12",{k:3,s:.65})}
+ <rect x="70" y="170" width="34" height="45" rx="5" fill="#c0392b"/><rect x="82" y="160" width="10" height="12" fill="none" stroke="#333" stroke-width="3"/><rect x="245" y="178" width="30" height="37" rx="5" fill="#16a085"/>`,
+"Nachbarn helfen":`<rect width="400" height="250" fill="#efe6d8"/>${[0,1,2,3,4,5].map(i=>`<rect x="${60+i*45}" y="${210-i*25}" width="${340-i*45}" height="25" fill="${i%2?"#b8a690":"#c9b8a2"}"/>`).join("")}
+ <path d="M60 210 L330 60" stroke="#6d4c41" stroke-width="5"/>
+ ${P(170,160,"#2980b9",{k:2,s:1.1,extra:`<rect x="12" y="-46" width="20" height="24" rx="3" fill="#f5f5f5" stroke="#aaa"/><rect x="-32" y="-46" width="20" height="24" rx="3" fill="#f5f5f5" stroke="#aaa"/><circle cx="22" cy="-48" r="5" fill="#27ae60"/>`})}
+ ${P(250,135,"#8e44ad",{k:0,s:1,h:"#ddd"})}`,
+"Im Deutschkurs":`<rect width="400" height="250" fill="#f6f3ea"/><rect x="40" y="25" width="220" height="100" fill="#2f4f3f" stroke="#8d6e63" stroke-width="6"/>
+ <text x="60" y="60" font-size="18" fill="#fff" font-family="sans-serif">der · die · das</text><text x="60" y="90" font-size="16" fill="#fff" font-family="sans-serif">Ich habe … gemacht.</text>
+ ${P(300,150,"#c0392b",{k:0,s:1.15,h:"#6b4a2a"})}
+ <rect y="215" width="400" height="35" fill="#d2c3a8"/>
+ ${[[60,"#16a085",2],[140,"#e67e22",1],[220,"#2c3e50",3],[300,"#8e44ad",4]].map(([x,c,k])=>P(x,240,c,{k,sit:1,h:"#1e1e1e"})).join("")}
+ ${[60,140,220,300].map(x=>`<rect x="${x-30}" y="205" width="60" height="10" fill="#8d6e63"/>`).join("")}`,
+"Winter":`<rect width="400" height="250" fill="#b9c9dc"/><rect y="170" width="400" height="80" fill="#fafcff"/>
+ <circle cx="200" cy="190" r="32" fill="#fff" stroke="#dde"/><circle cx="200" cy="140" r="23" fill="#fff" stroke="#dde"/><circle cx="192" cy="135" r="3" fill="#222"/><circle cx="208" cy="135" r="3" fill="#222"/><path d="M200 142 l14 4 l-14 3z" fill="#e67e22"/><rect x="186" y="108" width="28" height="14" fill="#333"/><rect x="180" y="120" width="40" height="5" fill="#333"/>
+ ${P(110,215,"#c0392b",{k:4,s:.8,hat:0,extra:`<path d="M-12 -95 a12 12 0 0 1 24 0z" fill="#2980b9"/><circle cx="0" cy="-108" r="4" fill="#fff"/>`})}${P(290,215,"#27ae60",{k:1,s:.75,extra:`<path d="M-12 -95 a12 12 0 0 1 24 0z" fill="#e74c3c"/>`})}
+ ${Array.from({length:40},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*53)%170}" r="${2+(i%3)}" fill="#fff"/>`).join("")}`,
+"Hausarbeit":`<rect width="400" height="250" fill="#f1ede4"/><rect y="200" width="400" height="50" fill="#a1887f"/>
+ <path d="M230 60 h160" stroke="#888" stroke-width="2"/>${[[245,"#e74c3c"],[285,"#3498db"],[325,"#f1c40f"]].map(([x,c])=>`<rect x="${x}" y="60" width="30" height="40" fill="${c}"/>`).join("")}
+ ${P(300,215,"#16a085",{k:3,s:1.05,h:"#1e1e1e"})}
+ ${P(110,215,"#34495e",{k:1,s:1.1,extra:`<path d="M12 -45 L40 20" stroke="#555" stroke-width="4"/><rect x="30" y="16" width="28" height="10" rx="3" fill="#c0392b"/>`})}
+ <rect x="20" y="210" width="60" height="25" rx="5" fill="#c0392b"/><path d="M80 222 q40 -10 50 -12" stroke="#333" stroke-width="3" fill="none"/>`,
+"Beim Amt":`<rect width="400" height="250" fill="#e9eef2"/><rect y="200" width="400" height="50" fill="#b7c2c9"/>
+ <rect x="130" y="20" width="140" height="50" rx="4" fill="#1d2a44"/><text x="200" y="52" font-size="22" text-anchor="middle" fill="#ffd43b" font-family="sans-serif">A 147</text>
+ <rect x="320" y="80" width="60" height="120" fill="#90a4ae"/><text x="350" y="100" font-size="11" text-anchor="middle" fill="#123" font-family="sans-serif">Zimmer 3</text>
+ ${[50,110,170,230].map(x=>`<rect x="${x-18}" y="172" width="40" height="8" rx="3" fill="#78909c"/><rect x="${x-18}" y="140" width="6" height="40" fill="#78909c"/><rect x="${x-16}" y="180" width="4" height="20" fill="#555"/><rect x="${x+16}" y="180" width="4" height="20" fill="#555"/>`).join("")}
+ ${P(50,195,"#c0392b",{k:2,sit:1,h:"#1e1e1e",extra:`<rect x="-6" y="-56" width="20" height="14" fill="#fff" stroke="#999"/>`})}${P(110,195,"#2c3e50",{k:0,sit:1,h:"#ccc"})}${P(230,195,"#8e44ad",{k:3,sit:1,h:"#1e1e1e",extra:`<rect x="-4" y="-55" width="10" height="16" rx="2" fill="#222"/>`})}`});
+
 const pic=t=>PICS[t]?`<svg class="pic" viewBox="0 0 400 250" role="img" aria-label="Bild zum Thema ${esc(t)}">${PICS[t]}</svg>`:"";
 
 /* ---------- SPRECHEN ---------- */
-let spT="1",spI=0;
+let spT="1",spI=0,spDay=null,assetsNS=null;const tmpPhotos={};
+function drawPic(it){const box=$("picBox");if(!box)return;S.photos=S.photos||{};const url=S.photos[it.t]||tmpPhotos[it.t];
+  if(url){box.innerHTML=`<img class="pic" alt="Foto zum Thema">`;box.querySelector("img").src=url;$("photoDel").hidden=false}else{box.innerHTML=pic(it.t);$("photoDel").hidden=true}
+  $("photoDel").onclick=()=>{delete S.photos[it.t];delete tmpPhotos[it.t];persist();drawPic(it)};
+  $("photoIn").onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const n=$("photoNote");
+    tmpPhotos[it.t]=URL.createObjectURL(f);drawPic(it);
+    if(assetsNS){n.textContent="Foto wird gespeichert …";try{const r=await assetsNS.upload(f);S.photos[it.t]=r.url;persist();n.textContent="Foto gespeichert."}catch(err){n.textContent="Foto nur für jetzt (nicht gespeichert)."}}
+    else n.textContent="Foto nur für jetzt (nicht gespeichert).";};}
 function renderSpeak(){
   $("sChips").innerHTML=[["1","Teil 1: Über sich sprechen"],["2","Teil 2: Bild und Erfahrungen"],["3","Teil 3: Gemeinsam planen"]].map(([k,l])=>`<button class="chip" aria-pressed="${spT===k}" data-k="${k}">${l}</button>`).join("");
   $("sChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{spT=b.dataset.k;spI=0;renderSpeak()});
@@ -1440,15 +1688,19 @@ function renderSpeak(){
     const o=$("sOwn");o.value=S.sp1||SP1.tpl;let tm;o.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.sp1=o.value;persist()},800)};
     $("sTpl").onclick=()=>{o.value=SP1.tpl;S.sp1=o.value;persist()};$("sOwnSp").onclick=()=>speakLines(o.value.replace(/_+/g,""));$("sExSp").onclick=()=>speakLines(SP1.ex);
     return}
-  const L=spT==="2"?SP2:SP3,it=L[spI%L.length];
-  B.innerHTML=`<div class="chips small">${L.map((x,i)=>`<button class="chip" aria-pressed="${i===spI}" data-i="${i}">${esc(x.t)}</button>`).join("")}</div>
+  if(spDay===null){spDay=pickDay()||""}
+  const D=spT==="2"?SP2D:SP3D,L=spDay?D.filter(x=>x.d===spDay):(spT==="2"?SP2:SP3),it=L[spI%L.length];
+  const dayRow=`<div class="chips small">${[["","Grundübungen"],...DAYS.map(d=>[d,DN(d)+(d===today()?" (heute)":"")])].map(([d,l])=>`<button class="chip" aria-pressed="${d===spDay}" data-day="${d}">${l}</button>`).join("")}</div>`;
+  B.innerHTML=dayRow+`<div class="chips small">${spDay?"":L.map((x,i)=>`<button class="chip" aria-pressed="${i===spI}" data-i="${i}">${esc(x.t)}</button>`).join("")}</div>
    <div class="grid2"><div class="q"><div class="meta"><span>${spT==="2"?"Teil 2 · etwa 3 Minuten":"Teil 3 · etwa 5 Minuten zu zweit"}</span><span class="timer" id="sTim"></span></div>
-   ${spT==="2"?`${pic(it.t)}<details class="red"><summary>Bild beschreiben: Hilfe</summary><p lang="de" style="margin:0 0 12px">${esc(it.b)}</p></details><ol class="lp">${it.f.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ol>`
+   ${spT==="2"?`${spDay?`<h2 style="font-size:24px;margin:0 0 8px">${esc(it.t)}</h2>`:""}<div id="picBox"></div><div class="photorow"><label class="mini filebtn">Eigenes Foto wählen<input type="file" accept="image/*" id="photoIn" hidden></label><button class="mini" id="photoDel" hidden>Zeichnung zeigen</button><span class="pill" id="photoNote"></span></div><details class="red"><summary>Bild beschreiben: Hilfe</summary><p lang="de" style="margin:0 0 12px">${esc(it.b)}</p></details><ol class="lp">${it.f.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ol>`
    :`<h2 style="font-size:26px;margin:0 0 8px">${esc(it.t)}</h2><p lang="de" style="margin:0 0 10px">${esc(it.s)}</p><div class="pts">${it.p.map(x=>`<span lang="de">${esc(x)}</span>`).join("")}</div>`}
    <p class="note">Sprich laut, ohne zu lesen. Starte den Timer. Danach hörst du ein Beispiel.</p>
    <details class="red" open><summary>Redemittel</summary><ul>${(spT==="2"?SPR2:SPR3).map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ul></details></div>
    <div class="q"><h3 style="font-size:22px;margin-bottom:10px">Beispiel${spT==="3"?" (A und B)":""}</h3><details><summary class="mini" style="display:inline-block">Beispiel zeigen</summary><pre class="letter" lang="de" id="sMod"></pre></details><button class="spk" id="sModSp">Anhören</button></div></div>`;
-  B.querySelectorAll(".chips .chip").forEach(b=>b.onclick=()=>{spI=+b.dataset.i;renderSpeak()});
+  B.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{spI=+b.dataset.i;renderSpeak()});
+  B.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{spDay=b.dataset.day;spI=0;renderSpeak()});
+  if(spT==="2")drawPic(it);
   $("sMod").textContent=it.m;$("sModSp").onclick=()=>speakLines(spT==="2"?it.m.replace(/\. /g,".\n"):it.m);
   mkTimer($("sTim"),spT==="2"?180:300);
 }
@@ -1458,6 +1710,7 @@ function renderSpeak(){
 buildQueue();next();startG();
 note("Fortschritt wird auf diesem Gerät gespeichert.");
 (async()=>{try{if(window.claude&&claude.use){const sm=await claude.use("sample");if(sm)sampleFn=sm}}catch(e){}})();
+(async()=>{try{if(window.claude&&claude.use){const a=await claude.use("assets");if(a)assetsNS=a}}catch(e){}})();
 (async()=>{try{
   if(!window.claude||!claude.use)return;
   const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
