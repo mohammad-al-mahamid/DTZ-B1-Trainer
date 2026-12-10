@@ -181,6 +181,11 @@ a{color:var(--blue)}
 .grade ul{margin:0;padding-left:20px}
 .grade li{margin:4px 0}
 .grade .fx s{color:var(--bad)}.grade .fx b{color:var(--ok)}
+.wtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.wtools .btn{min-height:48px;font-size:16px;flex:1 1 220px}
+#wToolMsg{font-size:15px;color:var(--mute);flex:1 1 100%}
+#wToolAsk{flex:1 1 100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper)}
+#wPhotoPrev{max-height:150px;max-width:100%;border-radius:8px;border:1.5px solid var(--line)}
 </style>
 </head>
 <body>
@@ -1504,6 +1509,8 @@ function renderWrite(){
    <p style="margin:0 0 6px"><b>Schreiben Sie etwas zu allen vier Punkten:</b></p><ol class="lp">${t.lp.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ol>
    <textarea id="wText" lang="de" spellcheck="false" placeholder="Ort, Datum&#10;&#10;Sehr geehrte …">${esc(d)}</textarea>
    <div class="wbar"><span id="wCount"></span><span class="pill">Ziel: 80 bis 120 Wörter</span></div>
+   <div class="wtools"><button class="btn ghost" id="wPhoto">📷 Foto von meinem Brief</button><button class="btn rec" id="wDict">🎤 Brief diktieren</button><input type="file" accept="image/*" id="wPhotoIn" hidden>
+    <span id="wToolMsg" aria-live="polite">Hast du den Brief auf Papier geschrieben? Mach ein Foto oder lies ihn laut vor, dann erscheint er hier im Textfeld.</span><div id="wToolAsk" hidden></div><img id="wPhotoPrev" alt="Dein Foto" hidden></div>
    <div class="acts3"><button class="btn ghost" id="wChk">Checkliste</button><button class="btn show" style="grid-column:auto" id="wAI">KI-Feedback</button><button class="btn ghost" id="wMod">Musterbrief</button></div>
    <div id="wOut"></div></div>`;
   $("wTask").querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{wCur=wAB[b.dataset.ab];renderWrite()});
@@ -1513,6 +1520,7 @@ function renderWrite(){
   $("wChk").onclick=()=>{const o=$("wOut");o.innerHTML=`<div class="expl on"><b>Prüfe deinen Brief:</b><ul class="chk">${CHECK.map((c,i)=>`<li><label><input type="checkbox"> ${esc(c)}${i===6?` (jetzt: ${wc(ta.value)})`:""}</label></li>`).join("")}</ul></div>`};
   $("wMod").onclick=()=>{const o=$("wOut");o.innerHTML=`<div class="expl on"><b>Musterbrief</b> (so kann eine gute B1-Antwort aussehen):<pre class="letter" lang="de"></pre><button class="spk" id="wModSp">Anhören</button></div>`;o.querySelector("pre").textContent=t.m;$("wModSp").onclick=()=>speakLines(t.m.replace(/\n\n/g,"\n"))};
   $("wAI").onclick=()=>aiFeedback(t,ta.value);
+  wTools(t,ta);
   if(!sampleFn)$("wAI").title="Wird geladen …";
 }
 async function aiFeedback(t,txt){
@@ -1526,7 +1534,7 @@ AUFGABE: ${t.sit}
 LEITPUNKTE:
 ${t.lp.map((x,i)=>(i+1)+". "+x).join("\n")}
 ART: ${t.typ} (Empfänger: ${t.an})
-
+${wSrc[t.id]==="foto"?"HINWEIS: Der Text wurde von einem Foto der Handschrift abgeschrieben. Die Abschrift kann einzelne Lesefehler der KI enthalten. Zähle ein Wort, das nur wie ein Lesefehler aussieht, nicht als Fehler des Lerners. Rechtschreibfehler, die klar so geschrieben wurden, zählen.\n":wSrc[t.id]==="diktat"?"HINWEIS: Der Text wurde diktiert (Spracherkennung). Ignoriere Groß- und Kleinschreibung, Zeichensetzung und Rechtschreibung, denn die kann man beim Diktat nicht beurteilen. Sag am Ende kurz, dass die Rechtschreibung nicht geprüft wurde.\n":""}
 BRIEF DES LERNERS:
 """
 ${txt}
@@ -1545,6 +1553,60 @@ VERBESSERTER BRIEF: der ganze Brief korrigiert, auf B1-Niveau, mit den Ideen des
   catch(e){const f=$("fb");if(f)f.textContent=e&&e.code==="rate_limited"?"Zu viele Anfragen. Bitte warte eine Minute.":"Feedback ist gerade nicht möglich. Nutze die Checkliste und den Musterbrief."}
 }
 $("wRed").innerHTML=RED.map(([h,l])=>`<details class="red"><summary>${esc(h)}</summary><ul>${l.map(x=>`<li lang="de">${esc(x)}</li>`).join("")}</ul></details>`).join("");
+
+/* ---------- SCHREIBEN: FOTO UND DIKTAT ---------- */
+const wSrc={};
+async function wShrink(file){
+  try{const bm=await createImageBitmap(file);const m=1800,k=Math.min(1,m/Math.max(bm.width,bm.height));
+    const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+    c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));return b||file}catch(e){return file}}
+function wTools(t,ta){
+  const msg=$("wToolMsg"),say=s=>{if($("wToolMsg"))$("wToolMsg").textContent=s};
+  const put=(txt,src)=>{ta.value=txt;wSrc[t.id]=src;ta.oninput&&ta.oninput();ta.dispatchEvent(new Event("input"))};
+  const apply=(txt,src,label)=>{const prev=ta.value.trim();
+    if(!prev){put(txt,src);say(label);return}
+    say("Fertig.");const box=$("wToolAsk");box.hidden=false;box.innerHTML=`<span>Im Textfeld steht schon ein Text. Was soll mit dem neuen Text passieren?</span> <button class="mini" data-x="r">Ersetzen</button> <button class="mini" data-x="a">Anhängen</button> <button class="mini" data-x="n">Verwerfen</button>`;
+    box.onclick=e=>{const x=e.target.dataset.x;if(!x)return;box.hidden=true;
+      if(x==="r"){put(txt,src);say(label)}else if(x==="a"){put(prev+"\n\n"+txt,src);say(label)}else say("Verworfen.")}};
+  /* Foto */
+  const fi=$("wPhotoIn");
+  $("wPhoto").onclick=()=>fi.click();
+  fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value="";if(!f)return;
+    const pv=$("wPhotoPrev");pv.hidden=false;pv.src=URL.createObjectURL(f);
+    if(!sampleFn){say("Die KI ist hier gerade nicht verfügbar (die App muss über claude.ai geöffnet sein).");return}
+    let ok=false;try{ok=!!(sampleFn.limits&&(await sampleFn.limits()).images)}catch(e){}
+    if(!ok){say("Bilder lesen ist hier nicht verfügbar. Bitte diktiere oder tippe deinen Brief.");return}
+    say("Das Foto wird gelesen … (etwa 10–20 Sekunden)");
+    try{const img=await wShrink(f);
+      const r=await sampleFn(`The image is a photo of a handwritten or printed German letter or e-mail written by a learner of German (level A2-B1). Transcribe it EXACTLY as written, character by character.
+Rules:
+- Do NOT correct anything: keep every spelling mistake, wrong grammar, wrong capitalisation and wrong word as written. Never improve, translate or complete the text.
+- Keep line breaks and paragraphs as in the image. Keep the greeting, the closing and the name.
+- If a word is really unreadable, write [?] in its place.
+- Ignore anything that is not part of the letter (table, paper edges, other notes).
+- Answer ONLY with the transcribed text, nothing else.`,{images:[img],cache:false,modelTier:"default"});
+      const txt=(r.text||"").trim();
+      if(!txt||wc(txt)<3){say("Ich konnte keinen Text lesen. Bitte ein helleres, schärferes Foto machen (Brief flach hinlegen, von oben fotografieren).");return}
+      apply(txt,"foto","Foto gelesen. Bitte vergleiche den Text mit deinem Papier und korrigiere Lesefehler der KI"+(txt.includes("[?]")?" (bei [?] konnte ich das Wort nicht lesen)":"")+".")}
+    catch(e){say(e&&e.code==="rate_limited"?"Gerade zu viele Anfragen. Bitte in einer Minute noch einmal.":e&&e.code==="not_granted"?"Die KI ist für diese Seite nicht erlaubt.":"Das Foto konnte nicht gelesen werden. Bitte noch einmal versuchen.")}};
+  /* Diktat */
+  const mic=$("wDict");
+  if(!(dictNS||SRC)){mic.title="Diktieren geht in Chrome oder Edge, wenn die App über claude.ai geöffnet ist.";}
+  mic.onclick=()=>{
+    if(REC.on){if(REC.key==="w")recStop();return}
+    if(!(dictNS||SRC)){say("Diktieren ist hier nicht verfügbar (es geht in Chrome oder Edge). Du kannst ein Foto hochladen oder tippen.");return}
+    aiHush();const base=ta.value.trim();
+    const ok=recStart("w",e=>{
+      if(e.live){if(base)say("Ich höre zu: …"+e.text.slice(-90));else ta.value=e.text;if(!base)say("Ich höre zu … lies deinen Brief langsam und deutlich vor.");return}
+      mic.classList.remove("on");mic.textContent="🎤 Brief diktieren";
+      if(!base)ta.value="";
+      if(recMsg(e.reason)){say(recMsg(e.reason));return}
+      if(!e.text){say("Ich habe nichts gehört. Bitte noch einmal.");return}
+      apply(e.text,"diktat","Diktat fertig. Prüfe den Text. Rechtschreibung und Großschreibung kann man beim Diktat nicht sehen.")});
+    if(!ok){say("Diktieren ist hier nicht verfügbar. Du kannst ein Foto hochladen oder tippen.");return}
+    mic.classList.add("on");mic.textContent="⏹ Diktat beenden";say("Ich höre zu …")};
+}
 
 /* ---------- LESEN ---------- */
 let lCur=null,lAns={};
