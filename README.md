@@ -10,6 +10,7 @@ The whole app is one file: `index.html`. It works in any modern browser (Safari,
 - **Wörter:** 191 DTZ words. Pick the right German explanation out of four, or use flashcards. Missed words come back sooner.
 - **Grammatik:** 84 questions in 12 topics, with explanations and a round for repeating mistakes.
 - **Schreiben:** 8 DTZ letter tasks with the four points, a 30-minute timer, phrase lists, a checklist, a model letter and AI feedback.
+  - Wrote your letter on paper? Take a photo (the AI copies the handwriting exactly, mistakes included) or dictate it, then get AI feedback as usual.
 - **Lesen:** a directory sign, adverts, short texts and a letter with gaps.
 - **Hören:** 12 phone messages, announcements, conversations and opinions, read aloud by the device's German voice.
 - **Sprechen:** all three parts (introducing yourself, talking about a picture, planning together) with timers, phrases and spoken examples.
