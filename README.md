@@ -13,6 +13,9 @@ The whole app is one file: `index.html`. It works in any modern browser (Safari,
 - **Lesen:** a directory sign, adverts, short texts and a letter with gaps.
 - **Hören:** 12 phone messages, announcements, conversations and opinions, read aloud by the device's German voice.
 - **Sprechen:** all three parts (introducing yourself, talking about a picture, planning together) with timers, phrases and spoken examples.
+  - **Picture (Teil 2):** record your answer with the microphone, answer two follow-up questions from the AI examiner, then get a score on the DTZ scale (B1 from 75 of 100), corrections and an improved version.
+  - **Planning (Teil 3):** talk by voice with an AI partner ("Sara") who makes suggestions and sometimes disagrees, then get a score.
+  - Speech recognition works in Chrome or Edge (and the Claude desktop app) when the app is opened from claude.ai. Elsewhere you can type your answers.
 - **Fortschritt:** progress by topic and study days.
 
 ## Open it on iPad or iPhone
